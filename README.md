@@ -22,10 +22,13 @@ python -B verify.py
 
 ### 权重与下载
 
-网页推理涉及三个可选水印方法。下面的链接指向本次使用的固定上游版本，下载器会检查文件摘要。克隆器不参与网页实时推理，批量合成另按 [GUIDE.md](code/GUIDE.md) 获取上游权重。
+**[从百度网盘下载 VoiceMark_Weights.zip](https://pan.baidu.com/s/1bi6N4wtAlURyDBjS18BMrg?pwd=j8rj)**（约 672 MB），提取码 `j8rj`。
 
-<!-- CLASS_SHARE -->
-本组离线权重包为 `VoiceMark_Weights.zip`（671,831,411 字节）。可从本地归档安装，也可直接从下列上游链接下载。归档 SHA-256 为 `e5d21da5cb4b2992fae3d0b80e8bf7f2f6c30cc8884852be2231f0f8cc0327b3`。
+下载后无需解压。将 ZIP 放在项目文件夹的上一级目录，安装下方运行环境后，在项目根目录执行 `python -B code/prepare.py --all --archive ../VoiceMark_Weights.zip`。也可以按下方步骤直接从上游下载权重。
+
+归档大小为 671,831,411 字节，SHA-256 为 `e5d21da5cb4b2992fae3d0b80e8bf7f2f6c30cc8884852be2231f0f8cc0327b3`。
+
+离线权重包涵盖 VoiceMark、AudioSeal 和 WavMark 的网页推理权重。批量语音克隆所需的权重请按 [分阶段指南](code/GUIDE.md) 另行获取。
 
 | 功能 | 上游权重与完整性依据 |
 |---|---|
