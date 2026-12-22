@@ -143,6 +143,4 @@ bash run.sh 02
 ## 数据与公开来源
 
 - [Li 等，Interspeech 2025](https://www.isca-archive.org/interspeech_2025/li25g_interspeech.pdf) 提供复现目标和报告的论文插图。
-- [作者的 VoiceMark Space](https://huggingface.co/spaces/haiyunli/VoiceMark/tree/a22fdf3a853d75ef0b7ca0096c90a5cd8ffef274) 的模型结构、SpeechTokenizer、推理程序与作者样例原样保留在 `code/assets/voicemark/`，上游说明及许可元数据见该目录的 README.md。实验封装、数据处理、评测和展示代码位于该目录之外。第三方克隆器、基线库及预训练权重按配置下载，安装入口见阶段 00、03 与 extra_env.sh。
 - 语料来源、署名和抽样细节见 [SCALE.md](code/SCALE.md)。代码包含小样本、全部扩展清单与预测，未打包 4,600 条原音、全部中间 WAV、虚拟环境及大型权重。阶段 15 可重新获取并校验扩展集。完整波形按指南重算，打包的前端已经包含本组演示所用音频。
-- 4,600 条是独立抽样的原句检测。克隆主实验每种模型使用相同的 8 对提示。未重新训练模型、执行全文规模的克隆网格或采集 15 人主观听评数据。
