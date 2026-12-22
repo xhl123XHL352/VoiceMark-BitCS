@@ -1,0 +1,155 @@
+{
+  "cosy": {
+    "repo": "FunAudioLLM/CosyVoice-300M",
+    "revision": "24c40509c3c5ea6fe06b5f8790ff99e3714a6bee",
+    "files": [
+      {
+        "rfilename": "campplus.onnx",
+        "blobId": "7b08523b2e28e437cfb1a0312723a5ab0bac287e",
+        "size": 28303423,
+        "lfs": {
+          "sha256": "a6ac6a63997761ae2997373e2ee1c47040854b4b759ea41ec48e4e42df0f4d73",
+          "size": 28303423,
+          "pointerSize": 133
+        }
+      },
+      {
+        "rfilename": "cosyvoice.yaml",
+        "blobId": "b52528953ffbf9155bf79b0668f6ab49611bd887",
+        "size": 6421
+      },
+      {
+        "rfilename": "flow.pt",
+        "blobId": "e975ee34f5955a49b0edad0292d88bb54539a0da",
+        "size": 419900943,
+        "lfs": {
+          "sha256": "fd80b089444a95e52956c57cdf177d7f6017a5af13b8a697717628a1d2be6b55",
+          "size": 419900943,
+          "pointerSize": 134
+        }
+      },
+      {
+        "rfilename": "hift.pt",
+        "blobId": "422ac4fe5753f0a5fa0e0f6c7281a53893ca0d98",
+        "size": 81896716,
+        "lfs": {
+          "sha256": "91e679b6ca1eff71187ffb4f3ab0444935594cdcc20a9bd12afad111ef8d6012",
+          "size": 81896716,
+          "pointerSize": 133
+        }
+      },
+      {
+        "rfilename": "llm.pt",
+        "blobId": "2ec9def5436f0ce4a3a7d28c832df8089fef81b6",
+        "size": 1242994835,
+        "lfs": {
+          "sha256": "59f7eb172d2f33f6c8c02709d829c83960f97876fa9886c7ea232597b51af976",
+          "size": 1242994835,
+          "pointerSize": 135
+        }
+      },
+      {
+        "rfilename": "speech_tokenizer_v1.onnx",
+        "blobId": "3a2ecf5c764ed291c9353d74c06b8bc961e0b483",
+        "size": 522624269,
+        "lfs": {
+          "sha256": "23b5a723ed9143aebfd9ffda14ac4c21231f31c35ef837b6a13bb9e5488abb1e",
+          "size": 522624269,
+          "pointerSize": 134
+        }
+      }
+    ]
+  },
+  "mask": {
+    "repo": "Amphion/MaskGCT",
+    "revision": "265c6cef07625665d0c28d2faafb1415562379dc",
+    "files": [
+      {
+        "rfilename": "acoustic_codec/model.safetensors",
+        "blobId": "306267d4dc7d662906366f3c7fc53b60824f9095",
+        "size": 170172536,
+        "lfs": {
+          "sha256": "2be0eb4c6a526c666584cb0c6ad9dce96e7b29752a39e113249a7e65e17d97d9",
+          "size": 170172536,
+          "pointerSize": 134
+        }
+      },
+      {
+        "rfilename": "acoustic_codec/model_1.safetensors",
+        "blobId": "7fdcfcb3e721cf8d61f0f333709840cba7bc12a3",
+        "size": 512832144,
+        "lfs": {
+          "sha256": "9dbacf8050a4b0d7948eb4224fdc7c61dfe9cb7876d8f32560b93727358256a5",
+          "size": 512832144,
+          "pointerSize": 134
+        }
+      },
+      {
+        "rfilename": "s2a_model/s2a_model_1layer/model.safetensors",
+        "blobId": "ee3240e3acc71e623a3f374e23c1594cebc3ba4e",
+        "size": 1321418200,
+        "lfs": {
+          "sha256": "4d5880e467cb82cac502c6122df2b1242c721c46b8f769161d5f64cf65d9e71c",
+          "size": 1321418200,
+          "pointerSize": 135
+        }
+      },
+      {
+        "rfilename": "s2a_model/s2a_model_full/model.safetensors",
+        "blobId": "1cb2074790347ed6fe7a07aaca4ef0f73e2d1bf1",
+        "size": 1413786096,
+        "lfs": {
+          "sha256": "27518b0ffae8afdeec8d9b6102868ced38d2a93477eb992d381c188383e78cfa",
+          "size": 1413786096,
+          "pointerSize": 135
+        }
+      },
+      {
+        "rfilename": "semantic_codec/model.safetensors",
+        "blobId": "d8fb89f71594050e263aed319b2440b362e2eeef",
+        "size": 177183712,
+        "lfs": {
+          "sha256": "ec947271175d8cad75ec37e83aa487e27c97a0f72a303393772da5ffa84bddf2",
+          "size": 177183712,
+          "pointerSize": 134
+        }
+      },
+      {
+        "rfilename": "t2s_model/model.safetensors",
+        "blobId": "3b06deaa1ae77c1a72d8a2ab060a8598e6e36a3d",
+        "size": 2985622968,
+        "lfs": {
+          "sha256": "543156edd53f533572b751ca2e179c498b51fe96bb8a181e82e31b5ef455230e",
+          "size": 2985622968,
+          "pointerSize": 135
+        }
+      }
+    ]
+  },
+  "w2v": {
+    "repo": "facebook/w2v-bert-2.0",
+    "revision": "da985ba0987f70aaeb84a80f2851cfac8c697a7b",
+    "files": [
+      {
+        "rfilename": "config.json",
+        "blobId": "a383a594dac18459628cd2837168cd276342a31a",
+        "size": 1874
+      },
+      {
+        "rfilename": "model.safetensors",
+        "blobId": "cb7c6d08fe4cc20b2748c5525de64964d50190fa",
+        "size": 2322063736,
+        "lfs": {
+          "sha256": "eb890c9660ed6e3414b6812e27257b8ce5454365d5490d3ad581ea60b93be043",
+          "size": 2322063736,
+          "pointerSize": 135
+        }
+      },
+      {
+        "rfilename": "preprocessor_config.json",
+        "blobId": "5db61951cdf5edab6337fd84ee619500c27aaa3d",
+        "size": 275
+      }
+    ]
+  }
+}

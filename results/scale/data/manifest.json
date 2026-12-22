@@ -1,0 +1,23 @@
+{
+  "vctk": {
+    "samples": 2000,
+    "speakers": 109,
+    "sha256": "cecd4e86b55b6069cfa25177d48e139fa89771f06d4155ff2caea66623c54052",
+    "corpora": {
+      "VCTK-0.92-mic1": 2000
+    }
+  },
+  "libri": {
+    "samples": 2600,
+    "speakers": 41,
+    "sha256": "964c61f10eafa79c945d6bb61a50c8896a63ec3421262c4731f931c1a3ee8a41",
+    "corpora": {
+      "LibriSpeech-test-clean": 2513,
+      "LibriSpeech-test-other": 87
+    }
+  },
+  "samples": 4600,
+  "speakers": 150,
+  "seed": 2025,
+  "author_split": false
+}

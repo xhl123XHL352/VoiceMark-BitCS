@@ -1,0 +1,41 @@
+{
+  "vctk": {
+    "n": 2000,
+    "total": 2000,
+    "complete": true,
+    "speakers": 109,
+    "correct": 31931,
+    "exact": 1971,
+    "bit_acc": 0.99784375,
+    "far_expected": 0.0050416666666666665,
+    "clean_001": 179,
+    "wm_001": 2000,
+    "si_snr": 3.2573783681416724
+  },
+  "libri": {
+    "n": 2600,
+    "total": 2600,
+    "complete": true,
+    "speakers": 41,
+    "correct": 41162,
+    "exact": 2407,
+    "bit_acc": 0.9894711538461538,
+    "far_expected": 0.019205128205128204,
+    "clean_001": 929,
+    "wm_001": 2600,
+    "si_snr": 1.0594355960715431
+  },
+  "overall": {
+    "n": 4600,
+    "total": 4600,
+    "complete": true,
+    "speakers": 150,
+    "correct": 73093,
+    "exact": 4378,
+    "bit_acc": 0.9931114130434783,
+    "far_expected": 0.013047101449275362,
+    "clean_001": 1108,
+    "wm_001": 4600,
+    "si_snr": 2.015062888275947
+  }
+}

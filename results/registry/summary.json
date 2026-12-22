@@ -1,0 +1,231 @@
+{
+  "primary": {
+    "metrics": {
+      "score01": {
+        "ok": 4600,
+        "wrong": 0,
+        "miss": 0,
+        "fp": 1108
+      },
+      "score50": {
+        "ok": 2985,
+        "wrong": 0,
+        "miss": 1615,
+        "fp": 92
+      },
+      "exact": {
+        "ok": 4368,
+        "wrong": 0,
+        "miss": 232,
+        "fp": 0
+      },
+      "one": {
+        "ok": 4417,
+        "wrong": 7,
+        "miss": 176,
+        "fp": 21
+      }
+    },
+    "diagnostics": {
+      "low_exact": 1595,
+      "bit_errors": 222,
+      "collision": 10
+    },
+    "fp_speakers": 92
+  },
+  "corpora": {
+    "vctk": {
+      "metrics": {
+        "score01": {
+          "ok": 2000,
+          "wrong": 0,
+          "miss": 0,
+          "fp": 179
+        },
+        "score50": {
+          "ok": 586,
+          "wrong": 0,
+          "miss": 1414,
+          "fp": 0
+        },
+        "exact": {
+          "ok": 1965,
+          "wrong": 0,
+          "miss": 35,
+          "fp": 0
+        },
+        "one": {
+          "ok": 1972,
+          "wrong": 0,
+          "miss": 28,
+          "fp": 0
+        }
+      },
+      "diagnostics": {
+        "low_exact": 1399,
+        "bit_errors": 29,
+        "collision": 6
+      },
+      "fp_speakers": 57
+    },
+    "libri": {
+      "metrics": {
+        "score01": {
+          "ok": 2600,
+          "wrong": 0,
+          "miss": 0,
+          "fp": 929
+        },
+        "score50": {
+          "ok": 2399,
+          "wrong": 0,
+          "miss": 201,
+          "fp": 92
+        },
+        "exact": {
+          "ok": 2403,
+          "wrong": 0,
+          "miss": 197,
+          "fp": 0
+        },
+        "one": {
+          "ok": 2445,
+          "wrong": 7,
+          "miss": 148,
+          "fp": 21
+        }
+      },
+      "diagnostics": {
+        "bit_errors": 193,
+        "low_exact": 196,
+        "collision": 4
+      },
+      "fp_speakers": 35
+    }
+  },
+  "case_high": {
+    "corpus": "libri",
+    "bank": 14,
+    "position": 63,
+    "id": "8455-210777-0039",
+    "speaker": "8455",
+    "bits": "0010010101110101",
+    "clean_prediction": "0010101001110001",
+    "clean_score": 0.8277918100357056,
+    "prediction": "0010010101110101",
+    "score": 0.8710488080978394,
+    "score01_neg": "false_accept",
+    "score50_neg": "false_accept",
+    "exact_neg": "reject",
+    "one_neg": "reject",
+    "neg_min_distance": 3,
+    "neg_ties": 1,
+    "score01_pos": "pass",
+    "score50_pos": "pass",
+    "exact_pos": "correct",
+    "one_pos": "correct",
+    "pos_min_distance": 0,
+    "pos_ties": 1,
+    "neg_nearest_id": "8230-279154-0004",
+    "pos_nearest_id": "8455-210777-0039"
+  },
+  "case_low": {
+    "corpus": "vctk",
+    "bank": 10,
+    "position": 85,
+    "id": "p308_391",
+    "speaker": "p308",
+    "bits": "1011011101010100",
+    "clean_prediction": "0101001111111110",
+    "clean_score": 1.1619897122727707e-05,
+    "prediction": "1011011101010100",
+    "score": 0.12040174007415771,
+    "score01_neg": "reject",
+    "score50_neg": "reject",
+    "exact_neg": "reject",
+    "one_neg": "reject",
+    "neg_min_distance": 3,
+    "neg_ties": 2,
+    "score01_pos": "pass",
+    "score50_pos": "reject",
+    "exact_pos": "correct",
+    "one_pos": "correct",
+    "pos_min_distance": 0,
+    "pos_ties": 1,
+    "neg_nearest_id": "",
+    "pos_nearest_id": "p308_391"
+  },
+  "replicates": 30,
+  "shuffle_min_median_max": {
+    "exact_fp": [
+      0,
+      1.0,
+      6
+    ],
+    "exact_ok": [
+      4364,
+      4372.5,
+      4377
+    ],
+    "exact_wrong": [
+      0,
+      0.0,
+      2
+    ],
+    "exact_miss": [
+      223,
+      227.0,
+      236
+    ],
+    "one_fp": [
+      17,
+      27.0,
+      37
+    ],
+    "one_ok": [
+      4415,
+      4422.5,
+      4427
+    ],
+    "one_wrong": [
+      2,
+      5.0,
+      9
+    ],
+    "one_miss": [
+      166,
+      173.0,
+      181
+    ]
+  },
+  "clones": {
+    "f5_8": {
+      "correct": 8,
+      "wrong": 0,
+      "fp": 0,
+      "pass01": 8,
+      "pass01clean": 3
+    },
+    "cosy8": {
+      "correct": 0,
+      "wrong": 0,
+      "fp": 0,
+      "pass01": 8,
+      "pass01clean": 2
+    },
+    "mask8": {
+      "correct": 8,
+      "wrong": 0,
+      "fp": 0,
+      "pass01": 8,
+      "pass01clean": 4
+    },
+    "sentences/cosy8": {
+      "correct": 0,
+      "wrong": 0,
+      "fp": 0,
+      "pass01": 8,
+      "pass01clean": 3
+    }
+  }
+}

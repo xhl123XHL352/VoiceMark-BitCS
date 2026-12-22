@@ -1,0 +1,1721 @@
+{
+  "textchecks": {
+    "F5-TTS": {
+      "n": 8,
+      "decoded": 8,
+      "exact": 8,
+      "correct": 128,
+      "bits": 128,
+      "bit_acc": 1.0,
+      "far_expected": 0.0,
+      "far_optimistic": 0,
+      "far_pessimistic": 0
+    },
+    "CosyVoice": {
+      "n": 8,
+      "decoded": 8,
+      "exact": 0,
+      "correct": 66,
+      "bits": 128,
+      "bit_acc": 0.515625,
+      "far_expected": 1,
+      "far_optimistic": 1,
+      "far_pessimistic": 1
+    }
+  },
+  "audits": {
+    "upper": {
+      "F5-TTS 原音提示": {
+        "n": 8,
+        "edits": 141,
+        "words": 132,
+        "cosine": 0.8208061009645462,
+        "others": 0.3802436999976635,
+        "top1": 8
+      },
+      "F5-TTS 水印提示": {
+        "n": 8,
+        "edits": 143,
+        "words": 132,
+        "cosine": 0.6350822597742081,
+        "others": 0.3576838541775942,
+        "top1": 8
+      },
+      "CosyVoice 原音提示": {
+        "n": 8,
+        "edits": 86,
+        "words": 132,
+        "cosine": 0.7750686779618263,
+        "others": 0.37464818730950356,
+        "top1": 8
+      },
+      "CosyVoice 水印提示": {
+        "n": 8,
+        "edits": 138,
+        "words": 132,
+        "cosine": 0.6201967969536781,
+        "others": 0.33127688989043236,
+        "top1": 7
+      },
+      "MaskGCT 原音提示": {
+        "n": 8,
+        "edits": 10,
+        "words": 132,
+        "cosine": 0.7964251264929771,
+        "others": 0.36220552027225494,
+        "top1": 8
+      },
+      "MaskGCT 水印提示": {
+        "n": 8,
+        "edits": 19,
+        "words": 132,
+        "cosine": 0.6207799017429352,
+        "others": 0.3323169909417629,
+        "top1": 7
+      }
+    },
+    "sentence": {
+      "F5-TTS 原音提示": {
+        "n": 8,
+        "edits": 2,
+        "words": 132,
+        "cosine": 0.8282801657915115,
+        "others": 0.41709428653120995,
+        "top1": 8
+      },
+      "F5-TTS 水印提示": {
+        "n": 8,
+        "edits": 2,
+        "words": 132,
+        "cosine": 0.7207048088312149,
+        "others": 0.40694116055965424,
+        "top1": 7
+      },
+      "CosyVoice 原音提示": {
+        "n": 8,
+        "edits": 9,
+        "words": 132,
+        "cosine": 0.772597573697567,
+        "others": 0.3926462084054947,
+        "top1": 8
+      },
+      "CosyVoice 水印提示": {
+        "n": 8,
+        "edits": 11,
+        "words": 132,
+        "cosine": 0.6288598477840424,
+        "others": 0.3500365521758795,
+        "top1": 8
+      }
+    }
+  },
+  "figure3": {
+    "id": "4507-16021-0051",
+    "panels": {
+      "Original": {
+        "sha256": "309a30432a9bc315743a0ae13c442f306c674a444c356be3e1b18af6edb71363",
+        "score": 0.07653436064720154,
+        "samples": 98720
+      },
+      "AudioSeal": {
+        "sha256": "df5b00c378c457a670ba41c66af1d3af952add819d68a4d1e7f2648a2a9adb8b",
+        "score": 0.05230100452899933,
+        "samples": 98720
+      },
+      "WavMark": {
+        "sha256": "1d534d13049d33b8d10e6fd09ec34dfafb9e2ff9c45df452f64c6c0318003a84",
+        "score": 0.2832154631614685,
+        "samples": 98720
+      },
+      "Timbre": {
+        "sha256": "8cb17cee5da10e5ab30ba1b5d1ba94bcc5d10f023d280c18acae572acb8d4667",
+        "score": 0.421703040599823,
+        "samples": 98720
+      },
+      "VoiceMark": {
+        "sha256": "0154e24d170bf88c1e9f5388e5ab0fb41ab6328268f8e8e4db87826197f216b5",
+        "score": 0.9067766070365906,
+        "samples": 98720
+      }
+    },
+    "samples": 98720,
+    "seconds": 6.17,
+    "mel_bins": 80,
+    "n_fft": 512,
+    "win_length": 400,
+    "hop_length": 160,
+    "sr": 16000,
+    "reference_db": 25.389610290527344,
+    "floor_db": -54.610389709472656
+  },
+  "qa": {
+    "libri32": {
+      "VoiceMark": [
+        2.1242618821561337,
+        1.2659129779806824,
+        0.9094214507965969
+      ],
+      "SpeechTokenizer": [
+        2.6328981034457684,
+        1.0294329461115466,
+        0.9212988655975384
+      ],
+      "AudioSeal": [
+        4.442335873842239,
+        27.281151844397375,
+        0.9981261539352222
+      ],
+      "EnCodec": [
+        2.755688488483429,
+        5.029865815653494,
+        0.9373648045054187
+      ]
+    },
+    "vctk12": {
+      "VoiceMark": [
+        2.306201050678889,
+        3.2262228247093114,
+        0.8790674529072224
+      ],
+      "SpeechTokenizer": [
+        2.7407676776250205,
+        2.940825747260248,
+        0.8885414244175798
+      ],
+      "AudioSeal": [
+        4.242532293001811,
+        26.394101029997998,
+        0.9898388732953787
+      ],
+      "EnCodec": [
+        2.8947930932044983,
+        6.62633467523803,
+        0.8955822306260581
+      ]
+    }
+  },
+  "vctk": {
+    "n": 12,
+    "decoded": 12,
+    "exact": 12,
+    "correct": 192,
+    "bits": 192,
+    "bit_acc": 1.0,
+    "far_expected": 0.0,
+    "far_optimistic": 0,
+    "far_pessimistic": 0,
+    "speakers": 6,
+    "scores": [
+      [
+        4.709350469056517e-05,
+        0.10627918690443039,
+        5.283034624881111e-05,
+        4.479004928725772e-06,
+        9.039873111760244e-05,
+        2.8736387321259826e-05,
+        5.275804142002016e-05,
+        6.959828897379339e-05,
+        0.0004487317055463791,
+        0.00022883396013639867,
+        0.0007940727518871427,
+        1.34530127979815e-05
+      ],
+      [
+        0.34293651580810547,
+        0.5094238519668579,
+        0.3673083782196045,
+        0.4059418737888336,
+        0.4408279061317444,
+        0.4365469515323639,
+        0.36126676201820374,
+        0.3544965982437134,
+        0.5985100269317627,
+        0.6837510466575623,
+        0.480875700712204,
+        0.5362963676452637
+      ],
+      [
+        1.399844950356055e-05,
+        0.002064100466668606,
+        9.134096217167098e-06,
+        3.316253923912882e-06,
+        1.40874790304224e-05,
+        7.680592716496903e-06,
+        1.5812591300345957e-05,
+        9.397152098244987e-06,
+        3.0834311473881826e-05,
+        1.2650933967961464e-05,
+        0.0010414469288662076,
+        4.8353627789765596e-05
+      ]
+    ],
+    "quality": {
+      "SpeechTokenizer": {
+        "n": 12,
+        "pesq": 2.7407676776250205,
+        "si_snr_db": 2.940825747260248,
+        "stoi": 0.8885414244175798
+      },
+      "VoiceMark": {
+        "n": 12,
+        "pesq": 2.306201050678889,
+        "si_snr_db": 3.226222824709311,
+        "stoi": 0.8790674529072223
+      }
+    }
+  },
+  "extra": {
+    "CosyVoice": {
+      "n": 8,
+      "decoded": 8,
+      "exact": 0,
+      "correct": 64,
+      "bits": 128,
+      "bit_acc": 0.5,
+      "far_expected": 1,
+      "far_optimistic": 1,
+      "far_pessimistic": 1,
+      "scores": [
+        [
+          0.006596079561859369,
+          0.058941181749105453,
+          3.0961567972553894e-05,
+          0.0018876802641898394,
+          4.92906963245332e-07,
+          0.16360843181610107,
+          2.7814337499876274e-06,
+          0.0032135152723640203
+        ],
+        [
+          0.8804442286491394,
+          0.39387691020965576,
+          0.40434393286705017,
+          0.7533338665962219,
+          0.5829479694366455,
+          0.6247654557228088,
+          0.05019998922944069,
+          0.705913782119751
+        ]
+      ]
+    },
+    "MaskGCT": {
+      "n": 8,
+      "decoded": 8,
+      "exact": 8,
+      "correct": 128,
+      "bits": 128,
+      "bit_acc": 1.0,
+      "far_expected": 0.0,
+      "far_optimistic": 0,
+      "far_pessimistic": 0,
+      "scores": [
+        [
+          0.4351280629634857,
+          0.00033231417182832956,
+          0.009202093817293644,
+          0.42729315161705017,
+          1.2025087698930292e-06,
+          0.2135218232870102,
+          2.69468341684842e-06,
+          0.32051047682762146
+        ],
+        [
+          0.8428714871406555,
+          0.7390741109848022,
+          0.8196889758110046,
+          0.796008825302124,
+          0.7802550792694092,
+          0.9495787620544434,
+          0.9163532257080078,
+          0.765291690826416
+        ]
+      ]
+    }
+  },
+  "pairs": [
+    {
+      "id": "4507-16021-0051",
+      "tracks": [
+        {
+          "sha256": "309a30432a9bc315743a0ae13c442f306c674a444c356be3e1b18af6edb71363",
+          "score": 0.07653430849313736,
+          "pred": "1100010111111011",
+          "seconds": 6.17
+        },
+        {
+          "sha256": "0154e24d170bf88c1e9f5388e5ab0fb41ab6328268f8e8e4db87826197f216b5",
+          "score": 0.906776487827301,
+          "pred": "1110000010011111",
+          "seconds": 6.17,
+          "bit_acc": 0.875,
+          "message_exact": 0,
+          "bit_errors": 2,
+          "far_expected": 0.0,
+          "far_optimistic": 0,
+          "far_pessimistic": 0,
+          "candidate_tie": 0,
+          "candidate_count": 100
+        },
+        {
+          "sha256": "ee2fa9ec47ed3b16d0b1cc9ae7c03afa640ce99b3bc5f1ca746f105c5b8d39e4",
+          "score": 0.5791252255439758,
+          "pred": "1001010100011110",
+          "seconds": 6.0906875,
+          "audit": {
+            "id": "4507-16021-0051",
+            "tag": "f5_8",
+            "positive": false,
+            "sha256": "ee2fa9ec47ed3b16d0b1cc9ae7c03afa640ce99b3bc5f1ca746f105c5b8d39e4",
+            "target": "BUT NOW HERE IS A SUBJECT OF WHICH YOU WILL WONDER AT FIRST WHY TURNER DREW IT AT ALL",
+            "text": "Beauty now we ask the Superj's ATO for BHEO, we'll with RAT for RS-WA 10R DRB-I-T-T-L-L.",
+            "edits": 21,
+            "words": 19,
+            "cosine": 0.7898218631744385,
+            "others": 0.30594709515571594,
+            "nearest": "4507-16021-0051"
+          },
+          "sentence": false
+        },
+        {
+          "sha256": "9e1a86df76b3d1d2c1197c490c141c37bbcf691c16fe67ed723f3de3da26c4b0",
+          "score": 0.8175792694091797,
+          "pred": "1011000010011111",
+          "seconds": 6.101375,
+          "bit_acc": 1.0,
+          "message_exact": 1,
+          "bit_errors": 0,
+          "far_expected": 0.0,
+          "far_optimistic": 0,
+          "far_pessimistic": 0,
+          "candidate_tie": 0,
+          "candidate_count": 100,
+          "audit": {
+            "id": "4507-16021-0051",
+            "tag": "f5_8",
+            "positive": true,
+            "sha256": "9e1a86df76b3d1d2c1197c490c141c37bbcf691c16fe67ed723f3de3da26c4b0",
+            "target": "BUT NOW HERE IS A SUBJECT OF WHICH YOU WILL WONDER AT FIRST WHY TURNER DREW IT AT ALL",
+            "text": "Beauty Nowhere, I assume JSA's SBUH URL 1DRs, FFSY TURN, DURUIT, ATL",
+            "edits": 19,
+            "words": 19,
+            "cosine": 0.5785617828369141,
+            "others": 0.29282432794570923,
+            "nearest": "4507-16021-0051"
+          },
+          "sentence": false
+        }
+      ]
+    },
+    {
+      "id": "2300-131720-0041",
+      "tracks": [
+        {
+          "sha256": "dda49b3e4f87f895ff5bfdd01a7f3376eeff8f442e6d2b491d428eccbc3f3ee9",
+          "score": 2.124845650541829e-06,
+          "pred": "0101101010010110",
+          "seconds": 3.75
+        },
+        {
+          "sha256": "c5cc78b056f698d2f6f9e23957eb634916c3247cc9f803ba50692d86a2ea6205",
+          "score": 0.6805694103240967,
+          "pred": "0000100001000001",
+          "seconds": 3.75,
+          "bit_acc": 1.0,
+          "message_exact": 1,
+          "bit_errors": 0,
+          "far_expected": 0.0,
+          "far_optimistic": 0,
+          "far_pessimistic": 0,
+          "candidate_tie": 0,
+          "candidate_count": 100
+        },
+        {
+          "sha256": "f6fd4520b8220305380c9a9ef6de887d9d1cf63271728db596c3f574424d5f26",
+          "score": 4.348378752183635e-06,
+          "pred": "0000111111110110",
+          "seconds": 3.9146875,
+          "audit": {
+            "id": "2300-131720-0041",
+            "tag": "f5_8",
+            "positive": false,
+            "sha256": "f6fd4520b8220305380c9a9ef6de887d9d1cf63271728db596c3f574424d5f26",
+            "target": "A WORD SHOULD NOW BE SAID ABOUT THE ORIGIN OF LUTHER'S COMMENTARY ON GALATIANS",
+            "text": "Well, for our DCODU-DU, BCS with a budget and off-eletoraskan I'm Gail T.S.",
+            "edits": 16,
+            "words": 14,
+            "cosine": 0.8421272039413452,
+            "others": 0.3159204125404358,
+            "nearest": "2300-131720-0041"
+          },
+          "sentence": false
+        },
+        {
+          "sha256": "9e5aae1a9077c8f90acb22214eabf4678d101b9c18338ca74ed69b096a1d5889",
+          "score": 0.7286658883094788,
+          "pred": "0000100001000001",
+          "seconds": 3.925375,
+          "bit_acc": 1.0,
+          "message_exact": 1,
+          "bit_errors": 0,
+          "far_expected": 0.0,
+          "far_optimistic": 0,
+          "far_pessimistic": 0,
+          "candidate_tie": 0,
+          "candidate_count": 100,
+          "audit": {
+            "id": "2300-131720-0041",
+            "tag": "f5_8",
+            "positive": true,
+            "sha256": "9e5aae1a9077c8f90acb22214eabf4678d101b9c18338ca74ed69b096a1d5889",
+            "target": "A WORD SHOULD NOW BE SAID ABOUT THE ORIGIN OF LUTHER'S COMMENTARY ON GALATIANS",
+            "text": "So our DCO dude in Obisa is the budget of my genov to boss can I'm on gala too yes",
+            "edits": 17,
+            "words": 14,
+            "cosine": 0.48612743616104126,
+            "others": 0.16151173412799835,
+            "nearest": "2300-131720-0041"
+          },
+          "sentence": false
+        }
+      ]
+    },
+    {
+      "id": "2094-142345-0048",
+      "tracks": [
+        {
+          "sha256": "4562983604301f004e606c72da855d3d9de0cda2cfacf328f2594edcf0fd2195",
+          "score": 1.8567043298389763e-06,
+          "pred": "0001001000111001",
+          "seconds": 6.39
+        },
+        {
+          "sha256": "b1363b84a99e617d34c0fbc6e98043ccd7854e1ef41f2391203d9881999a6b22",
+          "score": 0.8461785316467285,
+          "pred": "1100011110111010",
+          "seconds": 6.39,
+          "bit_acc": 1.0,
+          "message_exact": 1,
+          "bit_errors": 0,
+          "far_expected": 0.0,
+          "far_optimistic": 0,
+          "far_pessimistic": 0,
+          "candidate_tie": 0,
+          "candidate_count": 100
+        },
+        {
+          "sha256": "22cbcfbc94f7e3b3279f50aa4d771e81e6d74b0e476b7a260d52df57ff8a9cd4",
+          "score": 0.0003522312908899039,
+          "pred": "0001000011110111",
+          "seconds": 3.9146875,
+          "audit": {
+            "id": "2094-142345-0048",
+            "tag": "f5_8",
+            "positive": false,
+            "sha256": "22cbcfbc94f7e3b3279f50aa4d771e81e6d74b0e476b7a260d52df57ff8a9cd4",
+            "target": "SLOW TO WORLD GREETINGS QUICK WITH ITS O LIST WHEN THE ANGELS SPEAK",
+            "text": "Cell to world the U.I.G. and Squizkiki, IT solace to a TA Gagell Spieggy.",
+            "edits": 14,
+            "words": 13,
+            "cosine": 0.856943666934967,
+            "others": 0.45968443155288696,
+            "nearest": "2094-142345-0048"
+          },
+          "sentence": false
+        },
+        {
+          "sha256": "25a2bbeed69c904bbd1907e4947ac1206395d690d34c89324fa1afcd4f2dbd18",
+          "score": 0.7459157705307007,
+          "pred": "1100011110111010",
+          "seconds": 3.925375,
+          "bit_acc": 1.0,
+          "message_exact": 1,
+          "bit_errors": 0,
+          "far_expected": 0.0,
+          "far_optimistic": 0,
+          "far_pessimistic": 0,
+          "candidate_tie": 0,
+          "candidate_count": 100,
+          "audit": {
+            "id": "2094-142345-0048",
+            "tag": "f5_8",
+            "positive": true,
+            "sha256": "25a2bbeed69c904bbd1907e4947ac1206395d690d34c89324fa1afcd4f2dbd18",
+            "target": "SLOW TO WORLD GREETINGS QUICK WITH ITS O LIST WHEN THE ANGELS SPEAK",
+            "text": "Sell to order the Gojans coin and T Addisoulas T at the Egegale Spique.",
+            "edits": 12,
+            "words": 13,
+            "cosine": 0.7129722833633423,
+            "others": 0.3901028633117676,
+            "nearest": "2094-142345-0048"
+          },
+          "sentence": false
+        }
+      ]
+    },
+    {
+      "id": "8555-284449-0020",
+      "tracks": [
+        {
+          "sha256": "cc16780b56c2b7e254aba2fa19eceae36125c8a9283ff3203cf54b7ffffc92f1",
+          "score": 0.009939170442521572,
+          "pred": "1001101001011010",
+          "seconds": 5.095
+        },
+        {
+          "sha256": "f4edb4c518352b56745072abf4b976a4e6c3a5977975e1277afde8c09ad7f243",
+          "score": 0.8339991569519043,
+          "pred": "0100110110100010",
+          "seconds": 5.095,
+          "bit_acc": 1.0,
+          "message_exact": 1,
+          "bit_errors": 0,
+          "far_expected": 0.0,
+          "far_optimistic": 0,
+          "far_pessimistic": 0,
+          "candidate_tie": 0,
+          "candidate_count": 100
+        },
+        {
+          "sha256": "a4f8c8d57b2576868d43f3162d9947819bb84a70bda70d22d118399256352f80",
+          "score": 0.619073212146759,
+          "pred": "1001100101011011",
+          "seconds": 6.4426875,
+          "audit": {
+            "id": "8555-284449-0020",
+            "tag": "f5_8",
+            "positive": false,
+            "sha256": "a4f8c8d57b2576868d43f3162d9947819bb84a70bda70d22d118399256352f80",
+            "target": "VERY CAREFULLY THE MAGICIAN REMOVED THIS POWDER PLACING IT ALL TOGETHER IN A GOLDEN DISH WHERE HE MIXED IT WITH A GOLDEN SPOON",
+            "text": "Vera que l'aufame a chuain amauvites, I po' d'air pelsi, I ta'i ta'i a'a'a'a'a'a'a'a'a'a'a'a'a'a'a'a'a'a'a'a'a'a'a'a'a'a'a'a'a'a'a'a'a'a'a'a'a'a'a'a'a'a'a'a'a'a'a'a'a'a'a'a'a'a'a'a'a'a'a'a'a'a'a'a'a'a'a'a'a'a'a'a'a'a'a'a'a'a'a'a'a'a'a'a'a'a'a'a'a'a'a'a'a'a'a",
+            "edits": 22,
+            "words": 23,
+            "cosine": 0.823029100894928,
+            "others": 0.338180810213089,
+            "nearest": "8555-284449-0020"
+          },
+          "sentence": false
+        },
+        {
+          "sha256": "2503708bf638af531ac89c396f30a6b3d9f12481e47b0c54ff44d0f78fc44097",
+          "score": 0.8057543039321899,
+          "pred": "0100110110100010",
+          "seconds": 6.464,
+          "bit_acc": 1.0,
+          "message_exact": 1,
+          "bit_errors": 0,
+          "far_expected": 0.0,
+          "far_optimistic": 0,
+          "far_pessimistic": 0,
+          "candidate_tie": 0,
+          "candidate_count": 100,
+          "audit": {
+            "id": "8555-284449-0020",
+            "tag": "f5_8",
+            "positive": true,
+            "sha256": "2503708bf638af531ac89c396f30a6b3d9f12481e47b0c54ff44d0f78fc44097",
+            "target": "VERY CAREFULLY THE MAGICIAN REMOVED THIS POWDER PLACING IT ALL TOGETHER IN A GOLDEN DISH WHERE HE MIXED IT WITH A GOLDEN SPOON",
+            "text": "Verica, we film a like is mine, Robertine, I poke their pelcy, I glide to Eora, and I go to the Svioni Max, the YT win a spill.",
+            "edits": 28,
+            "words": 23,
+            "cosine": 0.6954454183578491,
+            "others": 0.40960294008255005,
+            "nearest": "8555-284449-0020"
+          },
+          "sentence": false
+        }
+      ]
+    },
+    {
+      "id": "237-134500-0016",
+      "tracks": [
+        {
+          "sha256": "3a0b1dfbabc90998467d18581117e88918c47e0b3cb214590c89c5e7bebc7745",
+          "score": 1.2911474414067925e-06,
+          "pred": "0101010111011011",
+          "seconds": 3.16
+        },
+        {
+          "sha256": "808b150a1123aaa62474a844622ff00d06283db698d084949cfac19b1d853618",
+          "score": 0.613564133644104,
+          "pred": "0000010100001001",
+          "seconds": 3.16,
+          "bit_acc": 1.0,
+          "message_exact": 1,
+          "bit_errors": 0,
+          "far_expected": 0.0,
+          "far_optimistic": 0,
+          "far_pessimistic": 0,
+          "candidate_tie": 0,
+          "candidate_count": 100
+        },
+        {
+          "sha256": "1794c7d38cf1cc318650338c60c3adb2b9828ecf89a2915ce48eab83badb6fc9",
+          "score": 3.518488483678084e-06,
+          "pred": "1101010110010001",
+          "seconds": 5.141375,
+          "audit": {
+            "id": "237-134500-0016",
+            "tag": "f5_8",
+            "positive": false,
+            "sha256": "1794c7d38cf1cc318650338c60c3adb2b9828ecf89a2915ce48eab83badb6fc9",
+            "target": "SAID CAPTAIN DONNITHORNE SEATING HIMSELF WHERE HE COULD SEE ALONG THE SHORT PASSAGE TO THE OPEN DAIRY DOOR",
+            "text": "So I have kept fighting around, turned out unsafe, but he could have done his own Cisco Pass identity, open and die away to us.",
+            "edits": 22,
+            "words": 18,
+            "cosine": 0.7570270299911499,
+            "others": 0.4421103000640869,
+            "nearest": "237-134500-0016"
+          },
+          "sentence": false
+        },
+        {
+          "sha256": "85a1e1299e7751cc71438b2086c1f3ad8a61223577b97c2748b23ebb97aea7e5",
+          "score": 0.7502785325050354,
+          "pred": "0000010100001001",
+          "seconds": 5.141375,
+          "bit_acc": 1.0,
+          "message_exact": 1,
+          "bit_errors": 0,
+          "far_expected": 0.0,
+          "far_optimistic": 0,
+          "far_pessimistic": 0,
+          "candidate_tie": 0,
+          "candidate_count": 100,
+          "audit": {
+            "id": "237-134500-0016",
+            "tag": "f5_8",
+            "positive": true,
+            "sha256": "85a1e1299e7751cc71438b2086c1f3ad8a61223577b97c2748b23ebb97aea7e5",
+            "target": "SAID CAPTAIN DONNITHORNE SEATING HIMSELF WHERE HE COULD SEE ALONG THE SHORT PASSAGE TO THE OPEN DAIRY DOOR",
+            "text": "So I can't understand that you are not going to be able to see the this is a very difficult situation. Open and direct video.",
+            "edits": 23,
+            "words": 18,
+            "cosine": 0.5938460230827332,
+            "others": 0.39369532465934753,
+            "nearest": "237-134500-0016"
+          },
+          "sentence": false
+        }
+      ]
+    },
+    {
+      "id": "1284-1181-0011",
+      "tracks": [
+        {
+          "sha256": "328767843180b5b225b3ad0bce20ead3f3c5c890ad8fbf4c341d5374a892f23a",
+          "score": 0.0947982519865036,
+          "pred": "0001001111001101",
+          "seconds": 7.75
+        },
+        {
+          "sha256": "723731e8791e20bdfb5f1774dd617078e896ee0b773b2a5a24b0af131c75e557",
+          "score": 0.9280027151107788,
+          "pred": "1101011011000110",
+          "seconds": 7.75,
+          "bit_acc": 1.0,
+          "message_exact": 1,
+          "bit_errors": 0,
+          "far_expected": 0.0,
+          "far_optimistic": 0,
+          "far_pessimistic": 0,
+          "candidate_tie": 0,
+          "candidate_count": 100
+        },
+        {
+          "sha256": "9904932ca3aa38949640105570950eae018ca3f3b56c700407fac95a94539a7c",
+          "score": 3.684750708998763e-06,
+          "pred": "1111101111001101",
+          "seconds": 4.928,
+          "audit": {
+            "id": "1284-1181-0011",
+            "tag": "f5_8",
+            "positive": false,
+            "sha256": "9904932ca3aa38949640105570950eae018ca3f3b56c700407fac95a94539a7c",
+            "target": "THIS IS THE EXPLANATION OF THE SHALLOWS WHICH ARE FOUND IN THAT PART OF THE ATLANTIC OCEAN",
+            "text": "Teach IST Extraman to no sell of US which in a DFA Parve Tia Teigo Phibin.",
+            "edits": 16,
+            "words": 17,
+            "cosine": 0.8249547481536865,
+            "others": 0.37466874718666077,
+            "nearest": "1284-1181-0011"
+          },
+          "sentence": false
+        },
+        {
+          "sha256": "4069aec72fa88a020afc930515c6b506c763b908e396490c2ea585dd93f053e9",
+          "score": 0.8399705290794373,
+          "pred": "1101011011000110",
+          "seconds": 4.928,
+          "bit_acc": 1.0,
+          "message_exact": 1,
+          "bit_errors": 0,
+          "far_expected": 0.0,
+          "far_optimistic": 0,
+          "far_pessimistic": 0,
+          "candidate_tie": 0,
+          "candidate_count": 100,
+          "audit": {
+            "id": "1284-1181-0011",
+            "tag": "f5_8",
+            "positive": true,
+            "sha256": "4069aec72fa88a020afc930515c6b506c763b908e396490c2ea585dd93f053e9",
+            "target": "THIS IS THE EXPLANATION OF THE SHALLOWS WHICH ARE FOUND IN THAT PART OF THE ATLANTIC OCEAN",
+            "text": "ATI ST-X-T-O-T-L-O-GOBYX in Fode F8-PAIR-FT-AT-Y-O-FIMAN",
+            "edits": 18,
+            "words": 17,
+            "cosine": 0.6439146995544434,
+            "others": 0.4534769356250763,
+            "nearest": "1284-1181-0011"
+          },
+          "sentence": false
+        }
+      ]
+    },
+    {
+      "id": "3575-170457-0010",
+      "tracks": [
+        {
+          "sha256": "992fbe3c9a91d39dfc9c40293a9bde16cbb243319696a798bb8312d58df5227c",
+          "score": 8.180960548997973e-07,
+          "pred": "0110110010011011",
+          "seconds": 4.79
+        },
+        {
+          "sha256": "2c9e0ce75b3d83ec7a3500c55c6e277cc5d12858fc2072de37718dac46121718",
+          "score": 0.875890851020813,
+          "pred": "0111000110111101",
+          "seconds": 4.79,
+          "bit_acc": 1.0,
+          "message_exact": 1,
+          "bit_errors": 0,
+          "far_expected": 0.0,
+          "far_optimistic": 0,
+          "far_pessimistic": 0,
+          "candidate_tie": 0,
+          "candidate_count": 100
+        },
+        {
+          "sha256": "9580926440303566118613e14e20689c32fa35897b66d518c38a4c00ca96d965",
+          "score": 0.024910403415560722,
+          "pred": "0001111111011001",
+          "seconds": 5.0346875,
+          "audit": {
+            "id": "3575-170457-0010",
+            "tag": "f5_8",
+            "positive": false,
+            "sha256": "9580926440303566118613e14e20689c32fa35897b66d518c38a4c00ca96d965",
+            "target": "IF THE COUNT WERE ON BOARD A STRANGE FATALITY WAS BRINGING HIM TO THE PRESENCE OF HIS RIVAL",
+            "text": "I have to hit you and you know what but I'm already terrified to have a wuss beer giant teach BPCC OF F-Test rival.",
+            "edits": 22,
+            "words": 18,
+            "cosine": 0.8397912979125977,
+            "others": 0.4355647563934326,
+            "nearest": "3575-170457-0010"
+          },
+          "sentence": false
+        },
+        {
+          "sha256": "eb619c3544fcc060c8aca5ed12978e01556bd03fca1087125f0c21a65803a20e",
+          "score": 0.9512413740158081,
+          "pred": "0111000110111101",
+          "seconds": 5.0346875,
+          "bit_acc": 1.0,
+          "message_exact": 1,
+          "bit_errors": 0,
+          "far_expected": 0.0,
+          "far_optimistic": 0,
+          "far_pessimistic": 0,
+          "candidate_tie": 0,
+          "candidate_count": 100,
+          "audit": {
+            "id": "3575-170457-0010",
+            "tag": "f5_8",
+            "positive": true,
+            "sha256": "eb619c3544fcc060c8aca5ed12978e01556bd03fca1087125f0c21a65803a20e",
+            "target": "IF THE COUNT WERE ON BOARD A STRANGE FATALITY WAS BRINGING HIM TO THE PRESENCE OF HIS RIVAL",
+            "text": "I've Tia Cunibua, Belay Star and Fennen Viteville, West Beergen, and Sheech Pisa's COF-TIS-Rivell.",
+            "edits": 18,
+            "words": 18,
+            "cosine": 0.7094602584838867,
+            "others": 0.42159733176231384,
+            "nearest": "3575-170457-0010"
+          },
+          "sentence": false
+        }
+      ]
+    },
+    {
+      "id": "1995-1836-0000",
+      "tracks": [
+        {
+          "sha256": "2b303566458a45efbdb80d5ac0ba335fbcfd46b7f69643cd3619eecd1d013a39",
+          "score": 0.3176150321960449,
+          "pred": "0010101000110111",
+          "seconds": 8.955
+        },
+        {
+          "sha256": "1eda07d5258f725cc672b048bf9c0d41a84174d288d51e6d277624c3bd32ab00",
+          "score": 0.7874981164932251,
+          "pred": "1000010001011100",
+          "seconds": 8.955,
+          "bit_acc": 1.0,
+          "message_exact": 1,
+          "bit_errors": 0,
+          "far_expected": 0.0,
+          "far_optimistic": 0,
+          "far_pessimistic": 0,
+          "candidate_tie": 0,
+          "candidate_count": 100
+        },
+        {
+          "sha256": "a1eb87c05e085192211d52b768f217cf9e7335e3bd62d930b17906e3b8fd3e08",
+          "score": 0.009159775450825691,
+          "pred": "0110000100111000",
+          "seconds": 2.5706875,
+          "audit": {
+            "id": "1995-1836-0000",
+            "tag": "f5_8",
+            "positive": false,
+            "sha256": "a1eb87c05e085192211d52b768f217cf9e7335e3bd62d930b17906e3b8fd3e08",
+            "target": "I AM AFRAID THERE ARE NO SIGNS HERE SAID HE",
+            "text": "I am Afri, TR and Osajian S. which is...",
+            "edits": 8,
+            "words": 10,
+            "cosine": 0.8327538967132568,
+            "others": 0.369873046875,
+            "nearest": "1995-1836-0000"
+          },
+          "sentence": false
+        },
+        {
+          "sha256": "43aa2efbac3acc7c48eb81396aba98bd54e0c34ea9244621bf093f35230dcd15",
+          "score": 0.7315990924835205,
+          "pred": "1000010001011100",
+          "seconds": 2.5706875,
+          "bit_acc": 1.0,
+          "message_exact": 1,
+          "bit_errors": 0,
+          "far_expected": 0.0,
+          "far_optimistic": 0,
+          "far_pessimistic": 0,
+          "candidate_tie": 0,
+          "candidate_count": 100,
+          "audit": {
+            "id": "1995-1836-0000",
+            "tag": "f5_8",
+            "positive": true,
+            "sha256": "43aa2efbac3acc7c48eb81396aba98bd54e0c34ea9244621bf093f35230dcd15",
+            "target": "I AM AFRAID THERE ARE NO SIGNS HERE SAID HE",
+            "text": "I am Afriath's TR on Osajian S4G.",
+            "edits": 8,
+            "words": 10,
+            "cosine": 0.6603301763534546,
+            "others": 0.3386593759059906,
+            "nearest": "1995-1836-0000"
+          },
+          "sentence": false
+        }
+      ]
+    }
+  ],
+  "base": {
+    "n": 32,
+    "decoded": 32,
+    "exact": 31,
+    "correct": 510,
+    "bits": 512,
+    "bit_acc": 0.99609375,
+    "far_expected": 0.0,
+    "far_optimistic": 0,
+    "far_pessimistic": 0
+  },
+  "clone": {
+    "n": 8,
+    "decoded": 8,
+    "exact": 8,
+    "correct": 128,
+    "bits": 128,
+    "bit_acc": 1.0,
+    "far_expected": 0.0,
+    "far_optimistic": 0,
+    "far_pessimistic": 0
+  },
+  "scores": [
+    [
+      0.07653429359197617,
+      2.124845195794478e-06,
+      1.8567043298389763e-06,
+      0.009939153678715229,
+      1.2911465319120907e-06,
+      0.09479821473360062,
+      8.180962822734728e-07,
+      0.3176151216030121,
+      0.025069423019886017,
+      0.3114461898803711,
+      1.9299857285659527e-06,
+      0.0001703164743958041,
+      1.0160363217437407e-06,
+      0.41305139660835266,
+      1.4653711843948258e-07,
+      0.3550888001918793,
+      0.0034501536283642054,
+      1.9780229649768444e-06,
+      0.3965093791484833,
+      1.9942257495131344e-05,
+      0.12112158536911011,
+      0.06413749605417252,
+      2.1224506781436503e-05,
+      8.859522495185956e-05,
+      0.013806134462356567,
+      0.1901831030845642,
+      0.034900784492492676,
+      0.0384228453040123,
+      0.13530762493610382,
+      0.00015523626643698663,
+      7.35703770260443e-06,
+      5.257468728814274e-05
+    ],
+    [
+      0.9067766070365906,
+      0.6805694103240967,
+      0.8461786508560181,
+      0.8339991569519043,
+      0.613564133644104,
+      0.9280027151107788,
+      0.875890851020813,
+      0.7874981164932251,
+      0.7723962664604187,
+      0.5969974994659424,
+      0.5717490315437317,
+      0.7262713313102722,
+      0.627058744430542,
+      0.7589846253395081,
+      0.702347457408905,
+      0.6802396178245544,
+      0.981346070766449,
+      0.5505660176277161,
+      0.7790703177452087,
+      0.8841046690940857,
+      0.9430758953094482,
+      0.7223236560821533,
+      0.8793026208877563,
+      0.6012479662895203,
+      0.8894612193107605,
+      0.6412304043769836,
+      0.6171716451644897,
+      0.8607048988342285,
+      0.8612987399101257,
+      0.6123749017715454,
+      0.6253636479377747,
+      0.6622122526168823
+    ],
+    [
+      0.24864992499351501,
+      2.9760458346572705e-06,
+      2.5378832901878923e-07,
+      0.0001661658607190475,
+      1.3463680943459622e-06,
+      0.0001543046673759818,
+      2.603092070785351e-07,
+      0.00012077221617801115,
+      0.0013348808279260993,
+      0.0016079464694485068,
+      1.4754659787286073e-06,
+      1.3965508287583361e-06,
+      6.285727636168303e-07,
+      0.29543164372444153,
+      1.98948825413936e-07,
+      0.004549454897642136,
+      0.0010500273201614618,
+      1.632882799640356e-06,
+      0.02221502549946308,
+      1.999469304792001e-06,
+      0.00488381739705801,
+      0.00023925401910673827,
+      1.586222424521111e-05,
+      3.219206519133877e-06,
+      0.000636100594419986,
+      6.759233656339347e-05,
+      0.0015329867601394653,
+      2.9984270440763794e-05,
+      0.16274814307689667,
+      1.4087082490732428e-05,
+      1.3285767863635556e-06,
+      5.425712879514322e-05
+    ]
+  ],
+  "n": 8,
+  "table": {
+    "VoiceMark": {
+      "identity": {
+        "n": 8,
+        "decoded": 8,
+        "exact": 7,
+        "correct": 126,
+        "bits": 128,
+        "bit_acc": 0.984375,
+        "far_expected": 0.0,
+        "far_optimistic": 0,
+        "far_pessimistic": 0
+      },
+      "encodec": {
+        "n": 8,
+        "decoded": 8,
+        "exact": 3,
+        "correct": 120,
+        "bits": 128,
+        "bit_acc": 0.9375,
+        "far_expected": 0.0625,
+        "far_optimistic": 0,
+        "far_pessimistic": 0.125
+      },
+      "mp3": {
+        "n": 8,
+        "decoded": 8,
+        "exact": 5,
+        "correct": 121,
+        "bits": 128,
+        "bit_acc": 0.9453125,
+        "far_expected": 0.09375,
+        "far_optimistic": 0,
+        "far_pessimistic": 0.125
+      },
+      "resample": {
+        "n": 8,
+        "decoded": 8,
+        "exact": 7,
+        "correct": 125,
+        "bits": 128,
+        "bit_acc": 0.9765625,
+        "far_expected": 0.09375,
+        "far_optimistic": 0,
+        "far_pessimistic": 0.125
+      },
+      "boost": {
+        "n": 8,
+        "decoded": 8,
+        "exact": 7,
+        "correct": 126,
+        "bits": 128,
+        "bit_acc": 0.984375,
+        "far_expected": 0.0,
+        "far_optimistic": 0,
+        "far_pessimistic": 0
+      },
+      "duck": {
+        "n": 8,
+        "decoded": 8,
+        "exact": 7,
+        "correct": 126,
+        "bits": 128,
+        "bit_acc": 0.984375,
+        "far_expected": 0.0,
+        "far_optimistic": 0,
+        "far_pessimistic": 0
+      },
+      "low": {
+        "n": 8,
+        "decoded": 8,
+        "exact": 8,
+        "correct": 128,
+        "bits": 128,
+        "bit_acc": 1.0,
+        "far_expected": 0.0,
+        "far_optimistic": 0,
+        "far_pessimistic": 0
+      },
+      "high": {
+        "n": 8,
+        "decoded": 8,
+        "exact": 8,
+        "correct": 128,
+        "bits": 128,
+        "bit_acc": 1.0,
+        "far_expected": 0.0,
+        "far_optimistic": 0,
+        "far_pessimistic": 0
+      },
+      "band": {
+        "n": 8,
+        "decoded": 8,
+        "exact": 8,
+        "correct": 128,
+        "bits": 128,
+        "bit_acc": 1.0,
+        "far_expected": 0.0,
+        "far_optimistic": 0,
+        "far_pessimistic": 0
+      },
+      "white": {
+        "n": 8,
+        "decoded": 8,
+        "exact": 7,
+        "correct": 126,
+        "bits": 128,
+        "bit_acc": 0.984375,
+        "far_expected": 0.0,
+        "far_optimistic": 0,
+        "far_pessimistic": 0
+      },
+      "f5": {
+        "n": 8,
+        "decoded": 8,
+        "exact": 8,
+        "correct": 128,
+        "bits": 128,
+        "bit_acc": 1.0,
+        "far_expected": 0.0,
+        "far_optimistic": 0,
+        "far_pessimistic": 0
+      },
+      "cosy": {
+        "n": 8,
+        "decoded": 8,
+        "exact": 0,
+        "correct": 64,
+        "bits": 128,
+        "bit_acc": 0.5,
+        "far_expected": 1,
+        "far_optimistic": 1,
+        "far_pessimistic": 1
+      },
+      "mask": {
+        "n": 8,
+        "decoded": 8,
+        "exact": 8,
+        "correct": 128,
+        "bits": 128,
+        "bit_acc": 1.0,
+        "far_expected": 0.0,
+        "far_optimistic": 0,
+        "far_pessimistic": 0
+      }
+    },
+    "AudioSeal": {
+      "identity": {
+        "n": 8,
+        "decoded": 8,
+        "exact": 8,
+        "correct": 128,
+        "bits": 128,
+        "bit_acc": 1.0,
+        "far_expected": 0.0,
+        "far_optimistic": 0,
+        "far_pessimistic": 0
+      },
+      "encodec": {
+        "n": 8,
+        "decoded": 8,
+        "exact": 0,
+        "correct": 82,
+        "bits": 128,
+        "bit_acc": 0.640625,
+        "far_expected": 0.6875,
+        "far_optimistic": 0.625,
+        "far_pessimistic": 0.75
+      },
+      "mp3": {
+        "n": 8,
+        "decoded": 8,
+        "exact": 8,
+        "correct": 128,
+        "bits": 128,
+        "bit_acc": 1.0,
+        "far_expected": 0.0,
+        "far_optimistic": 0,
+        "far_pessimistic": 0
+      },
+      "resample": {
+        "n": 8,
+        "decoded": 8,
+        "exact": 8,
+        "correct": 128,
+        "bits": 128,
+        "bit_acc": 1.0,
+        "far_expected": 0.0,
+        "far_optimistic": 0,
+        "far_pessimistic": 0
+      },
+      "boost": {
+        "n": 8,
+        "decoded": 8,
+        "exact": 8,
+        "correct": 128,
+        "bits": 128,
+        "bit_acc": 1.0,
+        "far_expected": 0.0,
+        "far_optimistic": 0,
+        "far_pessimistic": 0
+      },
+      "duck": {
+        "n": 8,
+        "decoded": 8,
+        "exact": 8,
+        "correct": 128,
+        "bits": 128,
+        "bit_acc": 1.0,
+        "far_expected": 0.0,
+        "far_optimistic": 0,
+        "far_pessimistic": 0
+      },
+      "low": {
+        "n": 8,
+        "decoded": 8,
+        "exact": 8,
+        "correct": 128,
+        "bits": 128,
+        "bit_acc": 1.0,
+        "far_expected": 0.0,
+        "far_optimistic": 0,
+        "far_pessimistic": 0
+      },
+      "high": {
+        "n": 8,
+        "decoded": 8,
+        "exact": 8,
+        "correct": 128,
+        "bits": 128,
+        "bit_acc": 1.0,
+        "far_expected": 0.0,
+        "far_optimistic": 0,
+        "far_pessimistic": 0
+      },
+      "band": {
+        "n": 8,
+        "decoded": 8,
+        "exact": 8,
+        "correct": 128,
+        "bits": 128,
+        "bit_acc": 1.0,
+        "far_expected": 0.0,
+        "far_optimistic": 0,
+        "far_pessimistic": 0
+      },
+      "white": {
+        "n": 8,
+        "decoded": 8,
+        "exact": 8,
+        "correct": 128,
+        "bits": 128,
+        "bit_acc": 1.0,
+        "far_expected": 0.0,
+        "far_optimistic": 0,
+        "far_pessimistic": 0
+      },
+      "f5": {
+        "n": 8,
+        "decoded": 8,
+        "exact": 0,
+        "correct": 65,
+        "bits": 128,
+        "bit_acc": 0.5078125,
+        "far_expected": 1,
+        "far_optimistic": 1,
+        "far_pessimistic": 1
+      },
+      "cosy": {
+        "n": 8,
+        "decoded": 8,
+        "exact": 0,
+        "correct": 71,
+        "bits": 128,
+        "bit_acc": 0.5546875,
+        "far_expected": 0.9404761904761905,
+        "far_optimistic": 0.75,
+        "far_pessimistic": 1
+      },
+      "mask": {
+        "n": 8,
+        "decoded": 8,
+        "exact": 0,
+        "correct": 64,
+        "bits": 128,
+        "bit_acc": 0.5,
+        "far_expected": 1,
+        "far_optimistic": 1,
+        "far_pessimistic": 1
+      }
+    },
+    "Timbre": {
+      "identity": {
+        "n": 8,
+        "decoded": 8,
+        "exact": 8,
+        "correct": 80,
+        "bits": 80,
+        "bit_acc": 1.0,
+        "far_expected": 0.0,
+        "far_optimistic": 0,
+        "far_pessimistic": 0
+      },
+      "encodec": {
+        "n": 8,
+        "decoded": 8,
+        "exact": 0,
+        "correct": 45,
+        "bits": 80,
+        "bit_acc": 0.5625,
+        "far_expected": 0.975,
+        "far_optimistic": 0.875,
+        "far_pessimistic": 1
+      },
+      "mp3": {
+        "n": 8,
+        "decoded": 8,
+        "exact": 8,
+        "correct": 80,
+        "bits": 80,
+        "bit_acc": 1.0,
+        "far_expected": 0.0,
+        "far_optimistic": 0,
+        "far_pessimistic": 0
+      },
+      "resample": {
+        "n": 8,
+        "decoded": 8,
+        "exact": 8,
+        "correct": 80,
+        "bits": 80,
+        "bit_acc": 1.0,
+        "far_expected": 0.0,
+        "far_optimistic": 0,
+        "far_pessimistic": 0
+      },
+      "boost": {
+        "n": 8,
+        "decoded": 8,
+        "exact": 8,
+        "correct": 80,
+        "bits": 80,
+        "bit_acc": 1.0,
+        "far_expected": 0.0,
+        "far_optimistic": 0,
+        "far_pessimistic": 0
+      },
+      "duck": {
+        "n": 8,
+        "decoded": 8,
+        "exact": 8,
+        "correct": 80,
+        "bits": 80,
+        "bit_acc": 1.0,
+        "far_expected": 0.0,
+        "far_optimistic": 0,
+        "far_pessimistic": 0
+      },
+      "low": {
+        "n": 8,
+        "decoded": 8,
+        "exact": 8,
+        "correct": 80,
+        "bits": 80,
+        "bit_acc": 1.0,
+        "far_expected": 0.0,
+        "far_optimistic": 0,
+        "far_pessimistic": 0
+      },
+      "high": {
+        "n": 8,
+        "decoded": 8,
+        "exact": 8,
+        "correct": 80,
+        "bits": 80,
+        "bit_acc": 1.0,
+        "far_expected": 0.0,
+        "far_optimistic": 0,
+        "far_pessimistic": 0
+      },
+      "band": {
+        "n": 8,
+        "decoded": 8,
+        "exact": 8,
+        "correct": 80,
+        "bits": 80,
+        "bit_acc": 1.0,
+        "far_expected": 0.0,
+        "far_optimistic": 0,
+        "far_pessimistic": 0
+      },
+      "white": {
+        "n": 8,
+        "decoded": 8,
+        "exact": 8,
+        "correct": 80,
+        "bits": 80,
+        "bit_acc": 1.0,
+        "far_expected": 0.0,
+        "far_optimistic": 0,
+        "far_pessimistic": 0
+      },
+      "f5": {
+        "n": 8,
+        "decoded": 8,
+        "exact": 5,
+        "correct": 77,
+        "bits": 80,
+        "bit_acc": 0.9625,
+        "far_expected": 0.27083333333333337,
+        "far_optimistic": 0.125,
+        "far_pessimistic": 0.375
+      },
+      "cosy": {
+        "n": 8,
+        "decoded": 8,
+        "exact": 0,
+        "correct": 32,
+        "bits": 80,
+        "bit_acc": 0.4,
+        "far_expected": 1,
+        "far_optimistic": 1,
+        "far_pessimistic": 1
+      },
+      "mask": {
+        "n": 8,
+        "decoded": 8,
+        "exact": 0,
+        "correct": 43,
+        "bits": 80,
+        "bit_acc": 0.5375,
+        "far_expected": 0.9791666666666666,
+        "far_optimistic": 0.875,
+        "far_pessimistic": 1
+      }
+    },
+    "WavMark": {
+      "identity": {
+        "n": 8,
+        "decoded": 8,
+        "exact": 8,
+        "correct": 128,
+        "bits": 128,
+        "bit_acc": 1.0,
+        "far_expected": 0.0,
+        "far_optimistic": 0,
+        "far_pessimistic": 0
+      },
+      "encodec": {
+        "n": 8,
+        "decoded": 0,
+        "exact": 0,
+        "correct": 0,
+        "bits": 0,
+        "bit_acc": null,
+        "far_expected": null,
+        "far_optimistic": null,
+        "far_pessimistic": null
+      },
+      "mp3": {
+        "n": 8,
+        "decoded": 8,
+        "exact": 8,
+        "correct": 128,
+        "bits": 128,
+        "bit_acc": 1.0,
+        "far_expected": 0.0,
+        "far_optimistic": 0,
+        "far_pessimistic": 0
+      },
+      "resample": {
+        "n": 8,
+        "decoded": 8,
+        "exact": 8,
+        "correct": 128,
+        "bits": 128,
+        "bit_acc": 1.0,
+        "far_expected": 0.0,
+        "far_optimistic": 0,
+        "far_pessimistic": 0
+      },
+      "boost": {
+        "n": 8,
+        "decoded": 8,
+        "exact": 8,
+        "correct": 128,
+        "bits": 128,
+        "bit_acc": 1.0,
+        "far_expected": 0.0,
+        "far_optimistic": 0,
+        "far_pessimistic": 0
+      },
+      "duck": {
+        "n": 8,
+        "decoded": 8,
+        "exact": 8,
+        "correct": 128,
+        "bits": 128,
+        "bit_acc": 1.0,
+        "far_expected": 0.0,
+        "far_optimistic": 0,
+        "far_pessimistic": 0
+      },
+      "low": {
+        "n": 8,
+        "decoded": 8,
+        "exact": 8,
+        "correct": 128,
+        "bits": 128,
+        "bit_acc": 1.0,
+        "far_expected": 0.0,
+        "far_optimistic": 0,
+        "far_pessimistic": 0
+      },
+      "high": {
+        "n": 8,
+        "decoded": 8,
+        "exact": 8,
+        "correct": 128,
+        "bits": 128,
+        "bit_acc": 1.0,
+        "far_expected": 0.0,
+        "far_optimistic": 0,
+        "far_pessimistic": 0
+      },
+      "band": {
+        "n": 8,
+        "decoded": 8,
+        "exact": 8,
+        "correct": 128,
+        "bits": 128,
+        "bit_acc": 1.0,
+        "far_expected": 0.0,
+        "far_optimistic": 0,
+        "far_pessimistic": 0
+      },
+      "white": {
+        "n": 8,
+        "decoded": 8,
+        "exact": 8,
+        "correct": 128,
+        "bits": 128,
+        "bit_acc": 1.0,
+        "far_expected": 0.0,
+        "far_optimistic": 0,
+        "far_pessimistic": 0
+      },
+      "f5": {
+        "n": 8,
+        "decoded": 0,
+        "exact": 0,
+        "correct": 0,
+        "bits": 0,
+        "bit_acc": null,
+        "far_expected": null,
+        "far_optimistic": null,
+        "far_pessimistic": null
+      },
+      "cosy": {
+        "n": 8,
+        "decoded": 0,
+        "exact": 0,
+        "correct": 0,
+        "bits": 0,
+        "bit_acc": null,
+        "far_expected": null,
+        "far_optimistic": null,
+        "far_pessimistic": null
+      },
+      "mask": {
+        "n": 8,
+        "decoded": 0,
+        "exact": 0,
+        "correct": 0,
+        "bits": 0,
+        "bit_acc": null,
+        "far_expected": null,
+        "far_optimistic": null,
+        "far_pessimistic": null
+      }
+    }
+  },
+  "q": {
+    "VoiceMark": [
+      2.269588530063629,
+      4.539227180121824,
+      0.9149388939817978
+    ],
+    "SpeechTokenizer": [
+      2.7686406075954437,
+      4.306191715068082,
+      0.929208416578072
+    ],
+    "AudioSeal": [
+      4.404926061630249,
+      29.586286917273046,
+      0.9980538942664294
+    ],
+    "EnCodec": [
+      2.658113032579422,
+      8.113623655241035,
+      0.9439016031834881
+    ]
+  },
+  "full": {
+    "AudioSeal": {
+      "n": 8,
+      "pesq": 4.404926061630249,
+      "si_snr_db": 29.58628691727305,
+      "stoi": 0.9980538942664294
+    },
+    "EnCodec": {
+      "n": 8,
+      "pesq": 2.658113032579422,
+      "si_snr_db": 8.113623655241035,
+      "stoi": 0.9439016031834881
+    },
+    "SpeechTokenizer": {
+      "n": 32,
+      "pesq": 2.6328981034457684,
+      "si_snr_db": 1.0294329461115463,
+      "stoi": 0.9212988655975384
+    },
+    "VoiceMark": {
+      "n": 32,
+      "pesq": 2.1242618821561337,
+      "si_snr_db": 1.2659129779806824,
+      "stoi": 0.909421450796597
+    }
+  },
+  "plan": 8,
+  "final": true,
+  "scale": {
+    "vctk": {
+      "n": 2000,
+      "total": 2000,
+      "complete": true,
+      "speakers": 109,
+      "correct": 31931,
+      "exact": 1971,
+      "bit_acc": 0.99784375,
+      "far_expected": 0.0050416666666666665,
+      "clean_001": 179,
+      "wm_001": 2000,
+      "si_snr": 3.2573783681416724
+    },
+    "libri": {
+      "n": 2600,
+      "total": 2600,
+      "complete": true,
+      "speakers": 41,
+      "correct": 41162,
+      "exact": 2407,
+      "bit_acc": 0.9894711538461538,
+      "far_expected": 0.019205128205128204,
+      "clean_001": 929,
+      "wm_001": 2600,
+      "si_snr": 1.0594355960715431
+    },
+    "overall": {
+      "n": 4600,
+      "total": 4600,
+      "complete": true,
+      "speakers": 150,
+      "correct": 73093,
+      "exact": 4378,
+      "bit_acc": 0.9931114130434783,
+      "far_expected": 0.013047101449275362,
+      "clean_001": 1108,
+      "wm_001": 4600,
+      "si_snr": 2.015062888275947
+    }
+  }
+}

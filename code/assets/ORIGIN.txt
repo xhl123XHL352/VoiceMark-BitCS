@@ -1,0 +1,2 @@
+Unmodified files from https://huggingface.co/spaces/haiyunli/VoiceMark/tree/a22fdf3a853d75ef0b7ca0096c90a5cd8ffef274
+Original README with upstream license metadata is preserved. SHA256/git-blob checks in configs/assets.lock.json.

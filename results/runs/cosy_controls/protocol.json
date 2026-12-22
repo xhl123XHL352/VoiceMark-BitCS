@@ -1,0 +1,88 @@
+{
+  "backend": "cosy",
+  "assets": {
+    "repo": "FunAudioLLM/CosyVoice-300M",
+    "revision": "24c40509c3c5ea6fe06b5f8790ff99e3714a6bee",
+    "files": [
+      {
+        "rfilename": "campplus.onnx",
+        "blobId": "7b08523b2e28e437cfb1a0312723a5ab0bac287e",
+        "size": 28303423,
+        "lfs": {
+          "sha256": "a6ac6a63997761ae2997373e2ee1c47040854b4b759ea41ec48e4e42df0f4d73",
+          "size": 28303423,
+          "pointerSize": 133
+        }
+      },
+      {
+        "rfilename": "cosyvoice.yaml",
+        "blobId": "b52528953ffbf9155bf79b0668f6ab49611bd887",
+        "size": 6421
+      },
+      {
+        "rfilename": "flow.pt",
+        "blobId": "e975ee34f5955a49b0edad0292d88bb54539a0da",
+        "size": 419900943,
+        "lfs": {
+          "sha256": "fd80b089444a95e52956c57cdf177d7f6017a5af13b8a697717628a1d2be6b55",
+          "size": 419900943,
+          "pointerSize": 134
+        }
+      },
+      {
+        "rfilename": "hift.pt",
+        "blobId": "422ac4fe5753f0a5fa0e0f6c7281a53893ca0d98",
+        "size": 81896716,
+        "lfs": {
+          "sha256": "91e679b6ca1eff71187ffb4f3ab0444935594cdcc20a9bd12afad111ef8d6012",
+          "size": 81896716,
+          "pointerSize": 133
+        }
+      },
+      {
+        "rfilename": "llm.pt",
+        "blobId": "2ec9def5436f0ce4a3a7d28c832df8089fef81b6",
+        "size": 1242994835,
+        "lfs": {
+          "sha256": "59f7eb172d2f33f6c8c02709d829c83960f97876fa9886c7ea232597b51af976",
+          "size": 1242994835,
+          "pointerSize": 135
+        }
+      },
+      {
+        "rfilename": "speech_tokenizer_v1.onnx",
+        "blobId": "3a2ecf5c764ed291c9353d74c06b8bc961e0b483",
+        "size": 522624269,
+        "lfs": {
+          "sha256": "23b5a723ed9143aebfd9ffda14ac4c21231f31c35ef837b6a13bb9e5488abb1e",
+          "size": 522624269,
+          "pointerSize": 134
+        }
+      }
+    ]
+  },
+  "source": {
+    "complete": true,
+    "samples": 32,
+    "rows": 96,
+    "results_sha256": "1b3c7e4ca1cda8c7fc0d59399fd10bf08d29d32555bdc4af3016c66a0d22aae3",
+    "protocol_sha256": "66b1e8c07693cbde7b18ff28f1091ca8f8d97895a9afd74a243f3d79c1ca1863"
+  },
+  "ids": [
+    "4507-16021-0051",
+    "2300-131720-0041",
+    "2094-142345-0048",
+    "8555-284449-0020",
+    "237-134500-0016",
+    "1284-1181-0011",
+    "3575-170457-0010",
+    "1995-1836-0000"
+  ],
+  "methods": [
+    "AudioSeal",
+    "Timbre",
+    "WavMark"
+  ],
+  "code": "55ff71ba650dd13398be76eb3f843c4264c8b10d46e5e305340a9b3264e13a67",
+  "repo_target": "06becc8476ae40d1cb9afe8143e7311e650a301c"
+}

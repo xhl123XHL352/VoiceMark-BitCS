@@ -1,0 +1,80 @@
+{
+  "health": {
+    "status": "ok",
+    "available": [
+      "VoiceMark",
+      "AudioSeal",
+      "WavMark"
+    ],
+    "version": 1
+  },
+  "input_sha256": "cb97a4d6a89ce3cfff4d504de24ef4d79658cc68cc765da7c905b30ecb5e9f1d",
+  "runs": {
+    "VoiceMark": {
+      "embed": {
+        "method": "VoiceMark",
+        "mode": "embed",
+        "input_seconds": 5.0,
+        "clipping_fraction": 0.0,
+        "score": 0.7718295454978943,
+        "bits": "1000010001011100",
+        "correct": 16,
+        "registry_row": 1
+      },
+      "detect": {
+        "method": "VoiceMark",
+        "mode": "detect",
+        "input_seconds": 5.0,
+        "score": 0.7718295454978943,
+        "bits": "1000010001011100",
+        "correct": 16,
+        "registry_row": 1
+      },
+      "out_sha256": "1e939b28cc37c4a8ecedc8d7f645dc8ac5fd3b956257764ac6251b864a98cb89"
+    },
+    "AudioSeal": {
+      "embed": {
+        "method": "AudioSeal",
+        "mode": "embed",
+        "input_seconds": 5.0,
+        "clipping_fraction": 0.0,
+        "score": 1.0,
+        "bits": "1000010001011100",
+        "correct": 16,
+        "registry_row": null
+      },
+      "detect": {
+        "method": "AudioSeal",
+        "mode": "detect",
+        "input_seconds": 5.0,
+        "score": 1.0,
+        "bits": "1000010001011100",
+        "correct": 16,
+        "registry_row": null
+      },
+      "out_sha256": "d844a8ec2cfdf688c04564b989c9cc1bd6c03357258913ba4861bf94a91e883b"
+    },
+    "WavMark": {
+      "embed": {
+        "method": "WavMark",
+        "mode": "embed",
+        "input_seconds": 5.0,
+        "clipping_fraction": 0.0,
+        "score": null,
+        "bits": "1000010001011100",
+        "correct": 16,
+        "registry_row": null
+      },
+      "detect": {
+        "method": "WavMark",
+        "mode": "detect",
+        "input_seconds": 5.0,
+        "score": null,
+        "bits": "1000010001011100",
+        "correct": 16,
+        "registry_row": null
+      },
+      "out_sha256": "3a6ad95e0b007b936d94deec725a6fb5996eb59de612f6ad312cb62a7c27d884"
+    }
+  }
+}

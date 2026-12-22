@@ -1,0 +1,63 @@
+{
+  "count": 32,
+  "methods": [
+    "Original",
+    "AudioSeal"
+  ],
+  "conditions": [
+    "identity",
+    "encodec"
+  ],
+  "code": "a3bf6925d47d387deb0a4d0f4cb92bb30765873942824930e287801dc897d20b",
+  "source": {
+    "complete": true,
+    "samples": 32,
+    "rows": 96,
+    "results_sha256": "1b3c7e4ca1cda8c7fc0d59399fd10bf08d29d32555bdc4af3016c66a0d22aae3",
+    "protocol_sha256": "66b1e8c07693cbde7b18ff28f1091ca8f8d97895a9afd74a243f3d79c1ca1863"
+  },
+  "seed": 2025,
+  "bandwidth_kbps": 6,
+  "mp3": "ffmpeg libmp3lame 128k",
+  "filters_hz": [
+    5000,
+    500,
+    [
+      300,
+      8000
+    ]
+  ],
+  "white_std": 0.001,
+  "resample_hz": 32000,
+  "gains": [
+    1.2,
+    0.8
+  ],
+  "weights": {
+    "encodec_24khz-d7cc33bc.th": [
+      "https://dl.fbaipublicfiles.com/encodec/v0/encodec_24khz-d7cc33bc.th",
+      "d7cc33bcf1aad7f2dad9836f36431530744abeace3ca033005e3290ed4fa47bf"
+    ],
+    "step59000_snr39.99_pesq4.35_BERP_none0.30_mean1.81_std1.81.model.pkl": [
+      "https://huggingface.co/M4869/WavMark/resolve/0ad3c7b74f641bddb61f6b85cdf2de0d93a5bfef/step59000_snr39.99_pesq4.35_BERP_none0.30_mean1.81_std1.81.model.pkl",
+      "7a3d873d115c2c644685fb4cf109bdb299718296b88c871d3cf1c8e4cbc13144"
+    ],
+    "generator_base.pth": [
+      "https://huggingface.co/facebook/audioseal/resolve/3c19eba53390776cf2cc9ed5f6c9ac67ce72ecba/generator_base.pth",
+      "7a845b5fbe9364a63a3909d8ab3fe064d13a76ae4c2e983573e08c69b7b51748"
+    ],
+    "detector_base.pth": [
+      "https://huggingface.co/facebook/audioseal/resolve/3c19eba53390776cf2cc9ed5f6c9ac67ce72ecba/detector_base.pth",
+      "8a78e8a83584113523e161fc599fcab10fd0e94c04d2eb9d2fa1e9ec91ab69d9"
+    ],
+    "watermarking_model/model/blocks.py": [
+      "https://raw.githubusercontent.com/TimbreWatermarking/TimbreWatermarking/c41e7d75637f162d462ef2159acc5149b6c8071a/watermarking_model/model/blocks.py",
+      "2a30d2d17fcb36344720d03b3082c277eaed04b1c396374a630365ba12d6fd69"
+    ],
+    "watermarking_model/results/ckpt/pth/compressed_none-conv2_ep_20_2023-01-17_23_01_01.pth.tar": [
+      "https://raw.githubusercontent.com/TimbreWatermarking/TimbreWatermarking/c41e7d75637f162d462ef2159acc5149b6c8071a/watermarking_model/results/ckpt/pth/compressed_none-conv2_ep_20_2023-01-17_23_01_01.pth.tar",
+      "5a52dad52607ca7e00c6498c142fbeb3d450acb3dbcbe5fba08962fd2114eaf4"
+    ]
+  },
+  "reference": "facebookresearch/audiocraft@896ec7c47f5e5d1e5aa1e4b260c4405328bf009d"
+}

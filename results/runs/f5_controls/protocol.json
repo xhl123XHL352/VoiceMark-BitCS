@@ -1,0 +1,12 @@
+{
+  "code": "97b6fb7e9a00be2b152e426488c649d51cb0288a0796b9287349a2de384f5dcd",
+  "base": "24ab7a2ec325e043027c49e57ab645144f85ee4bbb6d0c3f344a259d9ae9804b",
+  "edit_settings": "9b36ca0e49ce5c9720ccc7f3751d2bb8bbfb6776481e75764d65eafc2f12267e",
+  "device": "cpu",
+  "methods": [
+    "AudioSeal",
+    "Timbre",
+    "WavMark"
+  ],
+  "prompt_policy": "identity WAV from compare.py; reuse paired clean synth from f5_8; same speaker, prompt text, target text and seed"
+}

@@ -1,0 +1,223 @@
+{
+  "source": "https://www.isca-archive.org/interspeech_2025/li25g_interspeech.pdf#page=4",
+  "pdf_sha256": "9fc4ffdd23a10e1c661e90f8fec3a88e4117474f61519ec48e2049e47fed1ad2",
+  "metrics": {
+    "table1": [
+      "bit_acc",
+      "far"
+    ],
+    "table2": [
+      "bit_acc",
+      "far"
+    ],
+    "table3": [
+      "pesq",
+      "si_snr_db",
+      "stoi",
+      "smos",
+      "smos_plus_minus"
+    ]
+  },
+  "table1": {
+    "AudioSeal": {
+      "CosyVoice": [
+        0.508,
+        0.979
+      ],
+      "F5-TTS": [
+        0.513,
+        0.977
+      ],
+      "MaskGCT": [
+        0.506,
+        0.973
+      ],
+      "encodec": [
+        0.936,
+        0.052
+      ],
+      "resample": [
+        1.0,
+        0.0
+      ],
+      "amplitude": [
+        1.0,
+        0.0
+      ],
+      "filter": [
+        1.0,
+        0.0
+      ],
+      "white": [
+        1.0,
+        0.0
+      ],
+      "mp3": [
+        1.0,
+        0.0
+      ]
+    },
+    "WavMark": {
+      "CosyVoice": [
+        0.499,
+        1.0
+      ],
+      "F5-TTS": [
+        0.499,
+        1.0
+      ],
+      "MaskGCT": [
+        0.499,
+        1.0
+      ],
+      "encodec": [
+        0.498,
+        1.0
+      ],
+      "resample": [
+        1.0,
+        0.0
+      ],
+      "amplitude": [
+        1.0,
+        0.0
+      ],
+      "filter": [
+        0.711,
+        0.289
+      ],
+      "white": [
+        0.938,
+        0.058
+      ],
+      "mp3": [
+        1.0,
+        0.0
+      ]
+    },
+    "Timbre": {
+      "CosyVoice": [
+        0.499,
+        0.981
+      ],
+      "F5-TTS": [
+        0.539,
+        0.954
+      ],
+      "MaskGCT": [
+        0.527,
+        0.966
+      ],
+      "encodec": [
+        0.696,
+        0.726
+      ],
+      "resample": [
+        1.0,
+        0.0
+      ],
+      "amplitude": [
+        1.0,
+        0.0
+      ],
+      "filter": [
+        0.989,
+        0.022
+      ],
+      "white": [
+        1.0,
+        0.0
+      ],
+      "mp3": [
+        1.0,
+        0.0
+      ]
+    },
+    "VoiceMark": {
+      "CosyVoice": [
+        0.964,
+        0.112
+      ],
+      "F5-TTS": [
+        0.979,
+        0.07
+      ],
+      "MaskGCT": [
+        0.957,
+        0.141
+      ],
+      "encodec": [
+        0.985,
+        0.044
+      ],
+      "resample": [
+        0.988,
+        0.049
+      ],
+      "amplitude": [
+        0.995,
+        0.014
+      ],
+      "filter": [
+        0.987,
+        0.036
+      ],
+      "white": [
+        0.965,
+        0.109
+      ],
+      "mp3": [
+        0.973,
+        0.102
+      ]
+    }
+  },
+  "table2": {
+    "AS-Emb + VM-Dec": [
+      0.663,
+      0.906
+    ],
+    "VoiceMark": [
+      0.964,
+      0.112
+    ],
+    "w/o VAD-base Loss": [
+      0.478,
+      0.98
+    ],
+    "w/o Augmentation": [
+      0.626,
+      0.924
+    ]
+  },
+  "table3": {
+    "AudioSeal": [
+      4.32,
+      26.69,
+      0.99,
+      4.67,
+      0.1
+    ],
+    "EnCodec": [
+      1.62,
+      -0.62,
+      0.8,
+      2.21,
+      0.15
+    ],
+    "SpeechTokenizer": [
+      2.58,
+      1.64,
+      0.89,
+      4.63,
+      0.1
+    ],
+    "VoiceMark": [
+      2.2,
+      2.01,
+      0.89,
+      4.25,
+      0.13
+    ]
+  }
+}

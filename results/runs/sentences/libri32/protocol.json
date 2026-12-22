@@ -1,0 +1,278 @@
+{
+  "version": 1,
+  "code_sha256": {
+    "__init__.py": "695189ad68f276155844be4e5754a92cb3783b01a574ef65fcff88f9af04465c",
+    "assets.py": "4a99e48c4a15207a797566a6da98a3f8e779d1bd9b12f89451476cabc7b8331c",
+    "attacks.py": "0f806769e336ed71874dde8d52eae6289112812111a61825e63bbcd8c2c2db9d",
+    "clone.py": "47a6d113597abbbbe0b4525bb4d4e8069fe7193190e60bcec56b31b7410dac36",
+    "collect.py": "58dafa97f0552a63e974667cdcb312934bb99270944452a1b7d135142f98cfdf",
+    "common.py": "e2f7cd9c82d227008dd91f63b74f1ce620d7fb7c7964ea7b1dd0d033035fc551",
+    "data.py": "bb4e469d6404348d3696124ce8c305f01179ea392afe05bdf0fda4256e325a0b",
+    "decode_clones.py": "cc1545b4e85b44478157645bd96688c42aec2d852ee2d467dd76a475064084df",
+    "download_data.py": "f0f07a85820c99835fea3a323c8f16102b9efe55bc3f02e4dddb87dfc7580300",
+    "evaluate.py": "a2bdee73db5a78188622ea94b62bd7db38be0b12b7e9dfe323e810661d018a34",
+    "metrics.py": "34db836d6acc6c0f100f00076b6ac587754a2afccd6958ed3152122987af91d0",
+    "model.py": "4fdbfacb6b9ad9b32c44029d07fd8424799f13da9396c0c7c785abd461b2e4e7",
+    "report.py": "f0bd2af96bf44f6bef9f41cec47b0cd04080d9dcfc12660e6564b344c458e051"
+  },
+  "manifest": [
+    {
+      "id": "4507-16021-0051",
+      "audio": "data/flac/4507-16021-0051.flac",
+      "ref_text": "In this world evidently the vestibule of another there are no fortunate.",
+      "speaker": "4507",
+      "duration": 6.17,
+      "source": "LibriSpeech-test-clean-subset",
+      "watermark": "1011000010011111",
+      "target_text": "But now here is a subject of which you will wonder at first why turner drew it at all.",
+      "target_id": "1188-133604-0038",
+      "audio_sha256": "dc499f883aaa8b9c12474d169dcfad8e08022da27644f55011dc3b1a3d4e3444"
+    },
+    {
+      "id": "2300-131720-0041",
+      "audio": "data/flac/2300-131720-0041.flac",
+      "ref_text": "We had meters in which there were two bottles of liquid.",
+      "speaker": "2300",
+      "duration": 3.75,
+      "source": "LibriSpeech-test-clean-subset",
+      "watermark": "0000100001000001",
+      "target_text": "A word should now be said about the origin of luther's commentary on galatians.",
+      "target_id": "2830-3979-0006",
+      "audio_sha256": "4ede50e44cbe5dfb258311f80fd68b7efe2e080265efa5e6bc07aea531a22e28"
+    },
+    {
+      "id": "2094-142345-0048",
+      "audio": "data/flac/2094-142345-0048.flac",
+      "ref_text": "Said captain donnithorne seating himself where he could see along the short passage to the open dairy door.",
+      "speaker": "2094",
+      "duration": 6.39,
+      "source": "LibriSpeech-test-clean-subset",
+      "watermark": "1100011110111010",
+      "target_text": "Slow to world greetings quick with its o list when the angels speak.",
+      "target_id": "908-31957-0013",
+      "audio_sha256": "4f37778ff97fae686f4936e266aad88c934d9dfb5a133df1fc505b152b3d8aed"
+    },
+    {
+      "id": "8555-284449-0020",
+      "audio": "data/flac/8555-284449-0020.flac",
+      "ref_text": "The combined bands of both the countries played the music and a fine supper was served.",
+      "speaker": "8555",
+      "duration": 5.095,
+      "source": "LibriSpeech-test-clean-subset",
+      "watermark": "0100110110100010",
+      "target_text": "Very carefully the magician removed this powder placing it all together in a golden dish where he mixed it with a golden spoon.",
+      "target_id": "1284-1181-0011",
+      "audio_sha256": "5703c01afc67c6eb161bd9fe7fe92f5b373e9331629f60d1c163e5d893c97d7a"
+    },
+    {
+      "id": "237-134500-0016",
+      "audio": "data/flac/237-134500-0016.flac",
+      "ref_text": "I don't know all of them but i know lindens are.",
+      "speaker": "237",
+      "duration": 3.16,
+      "source": "LibriSpeech-test-clean-subset",
+      "watermark": "0000010100001001",
+      "target_text": "Said captain donnithorne seating himself where he could see along the short passage to the open dairy door.",
+      "target_id": "2094-142345-0048",
+      "audio_sha256": "847c794bbd2e6d147ec08156a034fccc7253e0393d22d8cdda5ce26ae40ba0c0"
+    },
+    {
+      "id": "1284-1181-0011",
+      "audio": "data/flac/1284-1181-0011.flac",
+      "ref_text": "Very carefully the magician removed this powder placing it all together in a golden dish where he mixed it with a golden spoon.",
+      "speaker": "1284",
+      "duration": 7.75,
+      "source": "LibriSpeech-test-clean-subset",
+      "watermark": "1101011011000110",
+      "target_text": "This is the explanation of the shallows which are found in that part of the atlantic ocean.",
+      "target_id": "2961-961-0020",
+      "audio_sha256": "485bcdd8a9dc983c3288d85a7e85aabd44618b631d41423ac1f099148f578b48"
+    },
+    {
+      "id": "3575-170457-0010",
+      "audio": "data/flac/3575-170457-0010.flac",
+      "ref_text": "I am not depreciating it when i say that in these times it is not rare.",
+      "speaker": "3575",
+      "duration": 4.79,
+      "source": "LibriSpeech-test-clean-subset",
+      "watermark": "0111000110111101",
+      "target_text": "If the count were on board a strange fatality was bringing him to the presence of his rival.",
+      "target_id": "5105-28240-0004",
+      "audio_sha256": "32df92eb3dce9f3abd925287fdc450db0a0f72c69ad56c39600a62b41cec073f"
+    },
+    {
+      "id": "1995-1836-0000",
+      "audio": "data/flac/1995-1836-0000.flac",
+      "ref_text": "The hon charles smith miss sarah's brother was walking swiftly uptown from mister easterly's wall street office and his face was pale.",
+      "speaker": "1995",
+      "duration": 8.955,
+      "source": "LibriSpeech-test-clean-subset",
+      "watermark": "1000010001011100",
+      "target_text": "I am afraid there are no signs here said he.",
+      "target_id": "1580-141083-0022",
+      "audio_sha256": "8120c55c7231b13d3d497b04b2fe3d999cfdac785a0134eb0fc9e41aa90ce591"
+    }
+  ],
+  "seed": 2025,
+  "attacks": [
+    "identity"
+  ],
+  "parameters": {
+    "protocol": "a021-light-v1",
+    "sample_rate": 16000,
+    "resample8k": "16000->8000->16000 scipy polyphase",
+    "gain05": 0.5,
+    "gain12": 1.2,
+    "filters": "6th order Butterworth zero-phase",
+    "noise30db": "Gaussian, power SNR 30 dB, per-sample fixed seed",
+    "mp3_64k": "ffmpeg libmp3lame 64 kbps mono"
+  },
+  "quality": "basic",
+  "device": "cpu",
+  "torch": "2.5.1+cpu",
+  "max_seconds": 30,
+  "assets": {
+    "repo": "haiyunli/VoiceMark",
+    "repo_type": "space",
+    "revision": "a22fdf3a853d75ef0b7ca0096c90a5cd8ffef274",
+    "files": [
+      {
+        "path": "README.md",
+        "size": 310,
+        "git_blob": "892883c05dde4e31fbd21349642716e77f442232"
+      },
+      {
+        "path": "app.py",
+        "size": 5875,
+        "git_blob": "67a22b56d8a18a42cf87a69af18d291ded4639f7"
+      },
+      {
+        "path": "audios/1.wav",
+        "size": 160078,
+        "sha256": "cb97a4d6a89ce3cfff4d504de24ef4d79658cc68cc765da7c905b30ecb5e9f1d"
+      },
+      {
+        "path": "audios/2.wav",
+        "size": 152078,
+        "sha256": "d5cf698739bad50c02ab96375bed49594a0b1a4421406b6ed10edc432f09dc94"
+      },
+      {
+        "path": "audios/3.wav",
+        "size": 160078,
+        "sha256": "4673c2f94dec181e7603df7564af0778d6589a7d7f4878f30a9c42bdfc2324f7"
+      },
+      {
+        "path": "audios/4.wav",
+        "size": 98750,
+        "sha256": "10c63ef8e2866b7e4b98d15cbbc084da667b350ab4d084f338b656661b619ceb"
+      },
+      {
+        "path": "audios/5.wav",
+        "size": 63072,
+        "sha256": "049b7061915306d541d2d8c059c6c9599502997562bc32120f16a873a55e499e"
+      },
+      {
+        "path": "infer.py",
+        "size": 5971,
+        "git_blob": "0a5d0cfe9fea48e7e12659d77d5ca5a6673e758d"
+      },
+      {
+        "path": "models.py",
+        "size": 11678,
+        "git_blob": "c197b7824e64a92834f53810468c5c67534b62d9"
+      },
+      {
+        "path": "requirements.txt",
+        "size": 69,
+        "git_blob": "33ed9c82ae07835a23a7adcf57ea070a741d967b"
+      },
+      {
+        "path": "speechtokenizer/__init__.py",
+        "size": 57,
+        "git_blob": "390bd890dffbf95ce01d141eb5013177dcea468c"
+      },
+      {
+        "path": "speechtokenizer/model.py",
+        "size": 6590,
+        "git_blob": "cec8a020639e1107b283268c70e5305d288da46c"
+      },
+      {
+        "path": "speechtokenizer/modules/__init__.py",
+        "size": 471,
+        "git_blob": "8d61ab031045422c4000cf26388f24d072572089"
+      },
+      {
+        "path": "speechtokenizer/modules/conv.py",
+        "size": 10731,
+        "git_blob": "f37963901118e10bfe009e3c6d27e47be06be7cc"
+      },
+      {
+        "path": "speechtokenizer/modules/lstm.py",
+        "size": 946,
+        "git_blob": "ba669aef7249f84f8944b2f2079bf29ff34235e0"
+      },
+      {
+        "path": "speechtokenizer/modules/norm.py",
+        "size": 843,
+        "git_blob": "19970e0a21ea1c10461cb56d776619dd5f64ff36"
+      },
+      {
+        "path": "speechtokenizer/modules/seanet.py",
+        "size": 14730,
+        "git_blob": "a2456a2c2fee8de888af6138ef121d3b4dde81c9"
+      },
+      {
+        "path": "speechtokenizer/pretrained_model/SpeechTokenizer.pt",
+        "size": 481906997,
+        "sha256": "d04593b6c9a4b475f91ca481141a6ef5b23e6ac112f347dd2b2717f193c1c728"
+      },
+      {
+        "path": "speechtokenizer/pretrained_model/speechtokenizer_hubert_avg_config.json",
+        "size": 905,
+        "git_blob": "fd35d63489d9b631f4bb419fcba5f74d1f76aa40"
+      },
+      {
+        "path": "speechtokenizer/quantization/__init__.py",
+        "size": 271,
+        "git_blob": "bfabe52b8cb6f260cdda6137b34df2f4736bd02f"
+      },
+      {
+        "path": "speechtokenizer/quantization/ac.py",
+        "size": 12953,
+        "git_blob": "f0f3e5dcd385cd273a145effa3f53ce7ccfdc74c"
+      },
+      {
+        "path": "speechtokenizer/quantization/core_vq.py",
+        "size": 13624,
+        "git_blob": "c8f32ab303e884a120863f5e360e2af95c98429f"
+      },
+      {
+        "path": "speechtokenizer/quantization/distrib.py",
+        "size": 4150,
+        "git_blob": "4edc88a532c9cf842bd2ee9a56f2c0b5dcb7c83d"
+      },
+      {
+        "path": "speechtokenizer/quantization/vq.py",
+        "size": 4542,
+        "git_blob": "5f6e65f99c2743b5b1a1ca507ce57ad4e9132da1"
+      },
+      {
+        "path": "voicemark.pth",
+        "size": 86430822,
+        "sha256": "ff9975b18ee175ad05ac0edac88583db468fd56867b3bcdd2efa6584de85bfe4"
+      }
+    ]
+  },
+  "candidate_policy": "99 unique random nontruth; per-sample fixed; ties uniformly random in expectation",
+  "presence_threshold": 0.01,
+  "threshold_source": "demo heuristic, not calibrated",
+  "source": {
+    "complete": true,
+    "samples": 32,
+    "rows": 96,
+    "results_sha256": "1b3c7e4ca1cda8c7fc0d59399fd10bf08d29d32555bdc4af3016c66a0d22aae3",
+    "protocol_sha256": "66b1e8c07693cbde7b18ff28f1091ca8f8d97895a9afd74a243f3d79c1ca1863"
+  },
+  "text_policy": "sentence case and terminal period, both reference and target",
+  "adapter": "896c024a8bed2a57b03ef94fef5f2c758226fc4619dc559b3524b60ead875333"
+}

@@ -1,0 +1,73 @@
+{
+  "code_sha256": {
+    "__init__.py": "695189ad68f276155844be4e5754a92cb3783b01a574ef65fcff88f9af04465c",
+    "assets.py": "4a99e48c4a15207a797566a6da98a3f8e779d1bd9b12f89451476cabc7b8331c",
+    "attacks.py": "0f806769e336ed71874dde8d52eae6289112812111a61825e63bbcd8c2c2db9d",
+    "clone.py": "47a6d113597abbbbe0b4525bb4d4e8069fe7193190e60bcec56b31b7410dac36",
+    "collect.py": "58dafa97f0552a63e974667cdcb312934bb99270944452a1b7d135142f98cfdf",
+    "common.py": "e2f7cd9c82d227008dd91f63b74f1ce620d7fb7c7964ea7b1dd0d033035fc551",
+    "data.py": "bb4e469d6404348d3696124ce8c305f01179ea392afe05bdf0fda4256e325a0b",
+    "decode_clones.py": "cc1545b4e85b44478157645bd96688c42aec2d852ee2d467dd76a475064084df",
+    "download_data.py": "f0f07a85820c99835fea3a323c8f16102b9efe55bc3f02e4dddb87dfc7580300",
+    "evaluate.py": "a2bdee73db5a78188622ea94b62bd7db38be0b12b7e9dfe323e810661d018a34",
+    "metrics.py": "34db836d6acc6c0f100f00076b6ac587754a2afccd6958ed3152122987af91d0",
+    "model.py": "4fdbfacb6b9ad9b32c44029d07fd8424799f13da9396c0c7c785abd461b2e4e7",
+    "report.py": "f0bd2af96bf44f6bef9f41cec47b0cd04080d9dcfc12660e6564b344c458e051"
+  },
+  "f5_model": "F5TTS_Base",
+  "f5_package": "1.1.4",
+  "f5_assets": {
+    "repo": "SWivid/F5-TTS",
+    "repo_type": "model",
+    "revision": "84e5a410d9cead4de2f847e7c9369a6440bdfaca",
+    "files": [
+      {
+        "path": "F5TTS_Base/model_1200000.safetensors",
+        "size": 1348645281,
+        "sha256": "4180310f91d592cee4bc14998cd37c781f779cf105e8ca8744d9bd48ca7046ae"
+      },
+      {
+        "path": "F5TTS_Base/vocab.txt",
+        "size": 13800,
+        "git_blob": "cd934390e8f4b3ce98eb319ae618c084d01504b5"
+      }
+    ]
+  },
+  "vocos_assets": {
+    "repo": "charactr/vocos-mel-24khz",
+    "repo_type": "model",
+    "revision": "0feb3fdd929bcd6649e0e7c5a688cf7dd012ef21",
+    "files": [
+      {
+        "path": "config.yaml",
+        "size": 461,
+        "git_blob": "538262138a8b43863802f279909f26ec31c766b3"
+      },
+      {
+        "path": "pytorch_model.bin",
+        "size": 54365991,
+        "sha256": "97ec976ad1fd67a33ab2682d29c0ac7df85234fae875aefcc5fb215681a91b2a"
+      }
+    ]
+  },
+  "embed_protocol_sha256": "73a70fa024a62cf795f6379e307042300778ac9c58510f09e854592c595276ae",
+  "seed": 2025,
+  "steps": 32,
+  "device": "cpu",
+  "torch": "2.5.1+cpu",
+  "ids": [
+    "4507-16021-0051",
+    "2300-131720-0041",
+    "2094-142345-0048",
+    "8555-284449-0020",
+    "237-134500-0016",
+    "1284-1181-0011",
+    "3575-170457-0010",
+    "1995-1836-0000"
+  ],
+  "preprocessing": "official F5 API silence clipping, RMS normalization and resampling; transcripts supplied; no ASR",
+  "speed": 1.0,
+  "cfg_strength": 2.0,
+  "sway_sampling_coef": -1.0,
+  "target_rms": 0.1
+}

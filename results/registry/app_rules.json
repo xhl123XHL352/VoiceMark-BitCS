@@ -1,0 +1,29 @@
+{
+  "all": {
+    "clean_fp": 1082,
+    "clean_reject": 3518,
+    "marked_ok": 4491,
+    "marked_wrong": 109,
+    "neg_exact10": 1,
+    "neg_public10": 483,
+    "neg_score": 1108
+  },
+  "libri": {
+    "clean_fp": 912,
+    "clean_reject": 1688,
+    "marked_ok": 2510,
+    "marked_wrong": 90,
+    "neg_exact10": 1,
+    "neg_public10": 416,
+    "neg_score": 929
+  },
+  "vctk": {
+    "clean_fp": 170,
+    "clean_reject": 1830,
+    "marked_ok": 1981,
+    "marked_wrong": 19,
+    "neg_exact10": 0,
+    "neg_public10": 67,
+    "neg_score": 179
+  }
+}

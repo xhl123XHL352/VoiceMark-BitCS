@@ -1,0 +1,548 @@
+{
+  "gpu": "NVIDIA A800-SXM4-80GB",
+  "cpu_protocol": {
+    "corpus": "vctk",
+    "manifest": {
+      "samples": 2000,
+      "speakers": 109,
+      "sha256": "cecd4e86b55b6069cfa25177d48e139fa89771f06d4155ff2caea66623c54052",
+      "corpora": {
+        "VCTK-0.92-mic1": 2000
+      }
+    },
+    "torch": "2.5.1+cpu",
+    "device": "cpu",
+    "threads": 3,
+    "model": {
+      "repo": "haiyunli/VoiceMark",
+      "repo_type": "space",
+      "revision": "a22fdf3a853d75ef0b7ca0096c90a5cd8ffef274",
+      "files": [
+        {
+          "path": "README.md",
+          "size": 310,
+          "git_blob": "892883c05dde4e31fbd21349642716e77f442232"
+        },
+        {
+          "path": "app.py",
+          "size": 5875,
+          "git_blob": "67a22b56d8a18a42cf87a69af18d291ded4639f7"
+        },
+        {
+          "path": "audios/1.wav",
+          "size": 160078,
+          "sha256": "cb97a4d6a89ce3cfff4d504de24ef4d79658cc68cc765da7c905b30ecb5e9f1d"
+        },
+        {
+          "path": "audios/2.wav",
+          "size": 152078,
+          "sha256": "d5cf698739bad50c02ab96375bed49594a0b1a4421406b6ed10edc432f09dc94"
+        },
+        {
+          "path": "audios/3.wav",
+          "size": 160078,
+          "sha256": "4673c2f94dec181e7603df7564af0778d6589a7d7f4878f30a9c42bdfc2324f7"
+        },
+        {
+          "path": "audios/4.wav",
+          "size": 98750,
+          "sha256": "10c63ef8e2866b7e4b98d15cbbc084da667b350ab4d084f338b656661b619ceb"
+        },
+        {
+          "path": "audios/5.wav",
+          "size": 63072,
+          "sha256": "049b7061915306d541d2d8c059c6c9599502997562bc32120f16a873a55e499e"
+        },
+        {
+          "path": "infer.py",
+          "size": 5971,
+          "git_blob": "0a5d0cfe9fea48e7e12659d77d5ca5a6673e758d"
+        },
+        {
+          "path": "models.py",
+          "size": 11678,
+          "git_blob": "c197b7824e64a92834f53810468c5c67534b62d9"
+        },
+        {
+          "path": "requirements.txt",
+          "size": 69,
+          "git_blob": "33ed9c82ae07835a23a7adcf57ea070a741d967b"
+        },
+        {
+          "path": "speechtokenizer/__init__.py",
+          "size": 57,
+          "git_blob": "390bd890dffbf95ce01d141eb5013177dcea468c"
+        },
+        {
+          "path": "speechtokenizer/model.py",
+          "size": 6590,
+          "git_blob": "cec8a020639e1107b283268c70e5305d288da46c"
+        },
+        {
+          "path": "speechtokenizer/modules/__init__.py",
+          "size": 471,
+          "git_blob": "8d61ab031045422c4000cf26388f24d072572089"
+        },
+        {
+          "path": "speechtokenizer/modules/conv.py",
+          "size": 10731,
+          "git_blob": "f37963901118e10bfe009e3c6d27e47be06be7cc"
+        },
+        {
+          "path": "speechtokenizer/modules/lstm.py",
+          "size": 946,
+          "git_blob": "ba669aef7249f84f8944b2f2079bf29ff34235e0"
+        },
+        {
+          "path": "speechtokenizer/modules/norm.py",
+          "size": 843,
+          "git_blob": "19970e0a21ea1c10461cb56d776619dd5f64ff36"
+        },
+        {
+          "path": "speechtokenizer/modules/seanet.py",
+          "size": 14730,
+          "git_blob": "a2456a2c2fee8de888af6138ef121d3b4dde81c9"
+        },
+        {
+          "path": "speechtokenizer/pretrained_model/SpeechTokenizer.pt",
+          "size": 481906997,
+          "sha256": "d04593b6c9a4b475f91ca481141a6ef5b23e6ac112f347dd2b2717f193c1c728"
+        },
+        {
+          "path": "speechtokenizer/pretrained_model/speechtokenizer_hubert_avg_config.json",
+          "size": 905,
+          "git_blob": "fd35d63489d9b631f4bb419fcba5f74d1f76aa40"
+        },
+        {
+          "path": "speechtokenizer/quantization/__init__.py",
+          "size": 271,
+          "git_blob": "bfabe52b8cb6f260cdda6137b34df2f4736bd02f"
+        },
+        {
+          "path": "speechtokenizer/quantization/ac.py",
+          "size": 12953,
+          "git_blob": "f0f3e5dcd385cd273a145effa3f53ce7ccfdc74c"
+        },
+        {
+          "path": "speechtokenizer/quantization/core_vq.py",
+          "size": 13624,
+          "git_blob": "c8f32ab303e884a120863f5e360e2af95c98429f"
+        },
+        {
+          "path": "speechtokenizer/quantization/distrib.py",
+          "size": 4150,
+          "git_blob": "4edc88a532c9cf842bd2ee9a56f2c0b5dcb7c83d"
+        },
+        {
+          "path": "speechtokenizer/quantization/vq.py",
+          "size": 4542,
+          "git_blob": "5f6e65f99c2743b5b1a1ca507ce57ad4e9132da1"
+        },
+        {
+          "path": "voicemark.pth",
+          "size": 86430822,
+          "sha256": "ff9975b18ee175ad05ac0edac88583db468fd56867b3bcdd2efa6584de85bfe4"
+        }
+      ]
+    },
+    "code": "169a6e3b2fd68e89bab7bdb7bc7ce6a70a47a76729b31be39d94eaa33ded321b",
+    "core": {
+      "__init__.py": "695189ad68f276155844be4e5754a92cb3783b01a574ef65fcff88f9af04465c",
+      "assets.py": "4a99e48c4a15207a797566a6da98a3f8e779d1bd9b12f89451476cabc7b8331c",
+      "attacks.py": "0f806769e336ed71874dde8d52eae6289112812111a61825e63bbcd8c2c2db9d",
+      "clone.py": "47a6d113597abbbbe0b4525bb4d4e8069fe7193190e60bcec56b31b7410dac36",
+      "collect.py": "58dafa97f0552a63e974667cdcb312934bb99270944452a1b7d135142f98cfdf",
+      "common.py": "e2f7cd9c82d227008dd91f63b74f1ce620d7fb7c7964ea7b1dd0d033035fc551",
+      "data.py": "bb4e469d6404348d3696124ce8c305f01179ea392afe05bdf0fda4256e325a0b",
+      "decode_clones.py": "cc1545b4e85b44478157645bd96688c42aec2d852ee2d467dd76a475064084df",
+      "download_data.py": "f0f07a85820c99835fea3a323c8f16102b9efe55bc3f02e4dddb87dfc7580300",
+      "evaluate.py": "a2bdee73db5a78188622ea94b62bd7db38be0b12b7e9dfe323e810661d018a34",
+      "metrics.py": "34db836d6acc6c0f100f00076b6ac587754a2afccd6958ed3152122987af91d0",
+      "model.py": "4fdbfacb6b9ad9b32c44029d07fd8424799f13da9396c0c7c785abd461b2e4e7",
+      "report.py": "f0bd2af96bf44f6bef9f41cec47b0cd04080d9dcfc12660e6564b344c458e051"
+    },
+    "seed": 2025,
+    "policy": "One full utterance at a time, 16 kHz PCM16 WAV roundtrip, 100 candidates, 99 unique distractors"
+  },
+  "gpu_protocol": {
+    "corpus": "libri",
+    "manifest": {
+      "samples": 2600,
+      "speakers": 41,
+      "sha256": "964c61f10eafa79c945d6bb61a50c8896a63ec3421262c4731f931c1a3ee8a41",
+      "corpora": {
+        "LibriSpeech-test-clean": 2513,
+        "LibriSpeech-test-other": 87
+      }
+    },
+    "torch": "2.7.1+cu128",
+    "device": "cuda",
+    "threads": 3,
+    "model": {
+      "repo": "haiyunli/VoiceMark",
+      "repo_type": "space",
+      "revision": "a22fdf3a853d75ef0b7ca0096c90a5cd8ffef274",
+      "files": [
+        {
+          "path": "README.md",
+          "size": 310,
+          "git_blob": "892883c05dde4e31fbd21349642716e77f442232"
+        },
+        {
+          "path": "app.py",
+          "size": 5875,
+          "git_blob": "67a22b56d8a18a42cf87a69af18d291ded4639f7"
+        },
+        {
+          "path": "audios/1.wav",
+          "size": 160078,
+          "sha256": "cb97a4d6a89ce3cfff4d504de24ef4d79658cc68cc765da7c905b30ecb5e9f1d"
+        },
+        {
+          "path": "audios/2.wav",
+          "size": 152078,
+          "sha256": "d5cf698739bad50c02ab96375bed49594a0b1a4421406b6ed10edc432f09dc94"
+        },
+        {
+          "path": "audios/3.wav",
+          "size": 160078,
+          "sha256": "4673c2f94dec181e7603df7564af0778d6589a7d7f4878f30a9c42bdfc2324f7"
+        },
+        {
+          "path": "audios/4.wav",
+          "size": 98750,
+          "sha256": "10c63ef8e2866b7e4b98d15cbbc084da667b350ab4d084f338b656661b619ceb"
+        },
+        {
+          "path": "audios/5.wav",
+          "size": 63072,
+          "sha256": "049b7061915306d541d2d8c059c6c9599502997562bc32120f16a873a55e499e"
+        },
+        {
+          "path": "infer.py",
+          "size": 5971,
+          "git_blob": "0a5d0cfe9fea48e7e12659d77d5ca5a6673e758d"
+        },
+        {
+          "path": "models.py",
+          "size": 11678,
+          "git_blob": "c197b7824e64a92834f53810468c5c67534b62d9"
+        },
+        {
+          "path": "requirements.txt",
+          "size": 69,
+          "git_blob": "33ed9c82ae07835a23a7adcf57ea070a741d967b"
+        },
+        {
+          "path": "speechtokenizer/__init__.py",
+          "size": 57,
+          "git_blob": "390bd890dffbf95ce01d141eb5013177dcea468c"
+        },
+        {
+          "path": "speechtokenizer/model.py",
+          "size": 6590,
+          "git_blob": "cec8a020639e1107b283268c70e5305d288da46c"
+        },
+        {
+          "path": "speechtokenizer/modules/__init__.py",
+          "size": 471,
+          "git_blob": "8d61ab031045422c4000cf26388f24d072572089"
+        },
+        {
+          "path": "speechtokenizer/modules/conv.py",
+          "size": 10731,
+          "git_blob": "f37963901118e10bfe009e3c6d27e47be06be7cc"
+        },
+        {
+          "path": "speechtokenizer/modules/lstm.py",
+          "size": 946,
+          "git_blob": "ba669aef7249f84f8944b2f2079bf29ff34235e0"
+        },
+        {
+          "path": "speechtokenizer/modules/norm.py",
+          "size": 843,
+          "git_blob": "19970e0a21ea1c10461cb56d776619dd5f64ff36"
+        },
+        {
+          "path": "speechtokenizer/modules/seanet.py",
+          "size": 14730,
+          "git_blob": "a2456a2c2fee8de888af6138ef121d3b4dde81c9"
+        },
+        {
+          "path": "speechtokenizer/pretrained_model/SpeechTokenizer.pt",
+          "size": 481906997,
+          "sha256": "d04593b6c9a4b475f91ca481141a6ef5b23e6ac112f347dd2b2717f193c1c728"
+        },
+        {
+          "path": "speechtokenizer/pretrained_model/speechtokenizer_hubert_avg_config.json",
+          "size": 905,
+          "git_blob": "fd35d63489d9b631f4bb419fcba5f74d1f76aa40"
+        },
+        {
+          "path": "speechtokenizer/quantization/__init__.py",
+          "size": 271,
+          "git_blob": "bfabe52b8cb6f260cdda6137b34df2f4736bd02f"
+        },
+        {
+          "path": "speechtokenizer/quantization/ac.py",
+          "size": 12953,
+          "git_blob": "f0f3e5dcd385cd273a145effa3f53ce7ccfdc74c"
+        },
+        {
+          "path": "speechtokenizer/quantization/core_vq.py",
+          "size": 13624,
+          "git_blob": "c8f32ab303e884a120863f5e360e2af95c98429f"
+        },
+        {
+          "path": "speechtokenizer/quantization/distrib.py",
+          "size": 4150,
+          "git_blob": "4edc88a532c9cf842bd2ee9a56f2c0b5dcb7c83d"
+        },
+        {
+          "path": "speechtokenizer/quantization/vq.py",
+          "size": 4542,
+          "git_blob": "5f6e65f99c2743b5b1a1ca507ce57ad4e9132da1"
+        },
+        {
+          "path": "voicemark.pth",
+          "size": 86430822,
+          "sha256": "ff9975b18ee175ad05ac0edac88583db468fd56867b3bcdd2efa6584de85bfe4"
+        }
+      ]
+    },
+    "code": "169a6e3b2fd68e89bab7bdb7bc7ce6a70a47a76729b31be39d94eaa33ded321b",
+    "core": {
+      "__init__.py": "695189ad68f276155844be4e5754a92cb3783b01a574ef65fcff88f9af04465c",
+      "assets.py": "4a99e48c4a15207a797566a6da98a3f8e779d1bd9b12f89451476cabc7b8331c",
+      "attacks.py": "0f806769e336ed71874dde8d52eae6289112812111a61825e63bbcd8c2c2db9d",
+      "clone.py": "47a6d113597abbbbe0b4525bb4d4e8069fe7193190e60bcec56b31b7410dac36",
+      "collect.py": "58dafa97f0552a63e974667cdcb312934bb99270944452a1b7d135142f98cfdf",
+      "common.py": "e2f7cd9c82d227008dd91f63b74f1ce620d7fb7c7964ea7b1dd0d033035fc551",
+      "data.py": "bb4e469d6404348d3696124ce8c305f01179ea392afe05bdf0fda4256e325a0b",
+      "decode_clones.py": "cc1545b4e85b44478157645bd96688c42aec2d852ee2d467dd76a475064084df",
+      "download_data.py": "f0f07a85820c99835fea3a323c8f16102b9efe55bc3f02e4dddb87dfc7580300",
+      "evaluate.py": "a2bdee73db5a78188622ea94b62bd7db38be0b12b7e9dfe323e810661d018a34",
+      "metrics.py": "34db836d6acc6c0f100f00076b6ac587754a2afccd6958ed3152122987af91d0",
+      "model.py": "4fdbfacb6b9ad9b32c44029d07fd8424799f13da9396c0c7c785abd461b2e4e7",
+      "report.py": "f0bd2af96bf44f6bef9f41cec47b0cd04080d9dcfc12660e6564b344c458e051"
+    },
+    "seed": 2025,
+    "policy": "One full utterance at a time, 16 kHz PCM16 WAV roundtrip, 100 candidates, 99 unique distractors"
+  },
+  "pairs": [
+    {
+      "cpu": {
+        "id": "p265_120",
+        "index": 0,
+        "speaker": "p265",
+        "corpus": "vctk",
+        "input_sha256": "96723176ec3f342c197cb702ce403e702eba52b311f109723c15424ae3b3baef",
+        "original_sha256": "d6d76d69c1c9a488bebc34411352a2e62c694466c3dcfd777df84e358d89061f",
+        "wm_sha256": "9061ddea0e2d82a298966a2c02fe428b7946afe61830687c09cb67d7b4b99c0b",
+        "watermark": "0111100111100001",
+        "prediction": "0111100111100001",
+        "score": 0.34488120675086975,
+        "clean_prediction": "0111010111110111",
+        "clean_score": 1.2135477845731657e-05,
+        "si_snr": 4.918380136321174,
+        "seconds": 18.610000000000582,
+        "bit_acc": 1.0,
+        "message_exact": 1,
+        "bit_errors": 0,
+        "far_expected": 0.0,
+        "far_optimistic": 0,
+        "far_pessimistic": 0,
+        "candidate_tie": 0,
+        "candidate_count": 100
+      },
+      "gpu": {
+        "id": "p265_120",
+        "index": 0,
+        "speaker": "p265",
+        "corpus": "vctk",
+        "input_sha256": "96723176ec3f342c197cb702ce403e702eba52b311f109723c15424ae3b3baef",
+        "original_sha256": "d6d76d69c1c9a488bebc34411352a2e62c694466c3dcfd777df84e358d89061f",
+        "wm_sha256": "2da80baaafc843fc44aed21e1eb7c8d725dc9c29caae0042fcc773dcfa29d734",
+        "watermark": "0111100111100001",
+        "prediction": "0111100111100001",
+        "score": 0.3448519706726074,
+        "clean_prediction": "0111010111110111",
+        "clean_score": 1.2276082998141646e-05,
+        "si_snr": 4.929614199823051,
+        "seconds": 4.344157245010138,
+        "bit_acc": 1.0,
+        "message_exact": 1,
+        "bit_errors": 0,
+        "far_expected": 0.0,
+        "far_optimistic": 0,
+        "far_pessimistic": 0,
+        "candidate_tie": 0,
+        "candidate_count": 100
+      }
+    },
+    {
+      "cpu": {
+        "id": "p263_418",
+        "index": 1,
+        "speaker": "p263",
+        "corpus": "vctk",
+        "input_sha256": "845f903f9b62875de5509ddf5ba9bd3f48ffbdbc8e96f275f0f569351d2d58ad",
+        "original_sha256": "8611b448b43f8cb128affe60bf71925ee29f690d0cbfc60ec79b444049f23722",
+        "wm_sha256": "9816e081f0402327f3e6d9ee71c4bf632c7267fad2946db94423ceed716dd381",
+        "watermark": "1011011011010101",
+        "prediction": "1011011011010101",
+        "score": 0.5499076247215271,
+        "clean_prediction": "1100011110101001",
+        "clean_score": 0.25450968742370605,
+        "si_snr": 4.376570230814568,
+        "seconds": 13.360000000000582,
+        "bit_acc": 1.0,
+        "message_exact": 1,
+        "bit_errors": 0,
+        "far_expected": 0.0,
+        "far_optimistic": 0,
+        "far_pessimistic": 0,
+        "candidate_tie": 0,
+        "candidate_count": 100
+      },
+      "gpu": {
+        "id": "p263_418",
+        "index": 1,
+        "speaker": "p263",
+        "corpus": "vctk",
+        "input_sha256": "845f903f9b62875de5509ddf5ba9bd3f48ffbdbc8e96f275f0f569351d2d58ad",
+        "original_sha256": "8611b448b43f8cb128affe60bf71925ee29f690d0cbfc60ec79b444049f23722",
+        "wm_sha256": "336a6dec3d79632071ff4a0e5817d940b4103b9ab387f7040600d5bcef55b4ca",
+        "watermark": "1011011011010101",
+        "prediction": "1011011011010101",
+        "score": 0.5465415716171265,
+        "clean_prediction": "1100011110101001",
+        "clean_score": 0.25421762466430664,
+        "si_snr": 4.7925741508887025,
+        "seconds": 0.13961384259164333,
+        "bit_acc": 1.0,
+        "message_exact": 1,
+        "bit_errors": 0,
+        "far_expected": 0.0,
+        "far_optimistic": 0,
+        "far_pessimistic": 0,
+        "candidate_tie": 0,
+        "candidate_count": 100
+      }
+    },
+    {
+      "cpu": {
+        "id": "p313_096",
+        "index": 2,
+        "speaker": "p313",
+        "corpus": "vctk",
+        "input_sha256": "23f130615ef9b3fc9fe006156ec8b64ae7103c6b58462490bcd0343a2db25be9",
+        "original_sha256": "cd9990f0aa0f845645cebbc54e0995e31c0fac17502c7e482b89dfe0ec5b179b",
+        "wm_sha256": "c4b54956cff1d2e9c04902ab10ec9c12e2d86a2124420d3a0255e19c7fa7f83c",
+        "watermark": "0011000000111111",
+        "prediction": "0011000000111111",
+        "score": 0.18088661134243011,
+        "clean_prediction": "0101111001001101",
+        "clean_score": 2.8231010219315067e-05,
+        "si_snr": 3.9239399580062297,
+        "seconds": 21.218999999997322,
+        "bit_acc": 1.0,
+        "message_exact": 1,
+        "bit_errors": 0,
+        "far_expected": 0.0,
+        "far_optimistic": 0,
+        "far_pessimistic": 0,
+        "candidate_tie": 0,
+        "candidate_count": 100
+      },
+      "gpu": {
+        "id": "p313_096",
+        "index": 2,
+        "speaker": "p313",
+        "corpus": "vctk",
+        "input_sha256": "23f130615ef9b3fc9fe006156ec8b64ae7103c6b58462490bcd0343a2db25be9",
+        "original_sha256": "cd9990f0aa0f845645cebbc54e0995e31c0fac17502c7e482b89dfe0ec5b179b",
+        "wm_sha256": "241c7eb58cfb34a05f273774a42eedf4dfd1480addfebd18572da78b0ed60394",
+        "watermark": "0011000000111111",
+        "prediction": "0011000000111111",
+        "score": 0.18162471055984497,
+        "clean_prediction": "0101111001001101",
+        "clean_score": 2.805756957968697e-05,
+        "si_snr": 3.91433511919623,
+        "seconds": 0.16692412178963423,
+        "bit_acc": 1.0,
+        "message_exact": 1,
+        "bit_errors": 0,
+        "far_expected": 0.0,
+        "far_optimistic": 0,
+        "far_pessimistic": 0,
+        "candidate_tie": 0,
+        "candidate_count": 100
+      }
+    },
+    {
+      "cpu": {
+        "id": "p316_199",
+        "index": 3,
+        "speaker": "p316",
+        "corpus": "vctk",
+        "input_sha256": "b5c5fa92f89b563fac589a32affcbc87d0d33989351f1baba09833747541670a",
+        "original_sha256": "ffe96073563089f34980f6e48e761b135efce77d1196afebc185cbc11ccb06b1",
+        "wm_sha256": "cbbac222fb71caa5c6dd41a03ffa317969c853356149cbc7a2ed68ed09637730",
+        "watermark": "1011001110101001",
+        "prediction": "1011001110101001",
+        "score": 0.48775842785835266,
+        "clean_prediction": "0010101011111101",
+        "clean_score": 1.72232080331014e-06,
+        "si_snr": 5.636286833642305,
+        "seconds": 4.514999999999418,
+        "bit_acc": 1.0,
+        "message_exact": 1,
+        "bit_errors": 0,
+        "far_expected": 0.0,
+        "far_optimistic": 0,
+        "far_pessimistic": 0,
+        "candidate_tie": 0,
+        "candidate_count": 100
+      },
+      "gpu": {
+        "id": "p316_199",
+        "index": 3,
+        "speaker": "p316",
+        "corpus": "vctk",
+        "input_sha256": "b5c5fa92f89b563fac589a32affcbc87d0d33989351f1baba09833747541670a",
+        "original_sha256": "ffe96073563089f34980f6e48e761b135efce77d1196afebc185cbc11ccb06b1",
+        "wm_sha256": "71c9394242053db7d8f513cc6dfef1a7661e4329dbeb6a396cedb7be9c599c93",
+        "watermark": "1011001110101001",
+        "prediction": "1011001110101001",
+        "score": 0.487417072057724,
+        "clean_prediction": "0010101011111101",
+        "clean_score": 1.7243989987036912e-06,
+        "si_snr": 5.637137802531008,
+        "seconds": 0.16781962011009455,
+        "bit_acc": 1.0,
+        "message_exact": 1,
+        "bit_errors": 0,
+        "far_expected": 0.0,
+        "far_optimistic": 0,
+        "far_pessimistic": 0,
+        "candidate_tie": 0,
+        "candidate_count": 100
+      }
+    }
+  ],
+  "libri": {
+    "n": 2600,
+    "total": 2600,
+    "complete": true,
+    "speakers": 41,
+    "correct": 41162,
+    "exact": 2407,
+    "bit_acc": 0.9894711538461538,
+    "far_expected": 0.019205128205128204,
+    "clean_001": 929,
+    "wm_001": 2600,
+    "si_snr": 1.0594355960715431
+  },
+  "transfer_sha256": "9c6d2adcfea70ae7b51f565ce3fa46e49365e89379f4a9d122589b7f0aacf74e"
+}

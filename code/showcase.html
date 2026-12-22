@@ -1,0 +1,453 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark"><title>VoiceMark · 声音里的水印</title>
+<style>
+:root{--bg:#0d1017;--panel:#171b25;--ink:#f8f6ef;--dim:#a9afbf;--rule:#343947;--hot:#ff946d;--mint:#8fe5d1;--iris:#bbadff;--mono:Consolas,"Courier New",monospace}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:clamp(14px,1.15vw,19px)/1.65 "Segoe UI","Microsoft YaHei",sans-serif}a{color:var(--mint);text-underline-offset:5px}button,select,input{font:inherit;color:inherit;accent-color:var(--hot);cursor:pointer}button,select{border:0;background:none;padding:0}button,select,a{transition:.2s}button:hover,a:hover{color:var(--hot)}button:disabled{opacity:.32;cursor:default}button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--mint);outline-offset:4px}select{background:var(--panel);padding:.38em .8em;border-radius:5px;border:1px solid var(--rule);max-width:100%;font-size:.88em}b{font-weight:600}small,.sub{color:var(--dim);font-size:.88em}p{margin:.55em 0;color:var(--dim)}.code,.eyebrow,.mono,output{font-family:var(--mono);font-variant-numeric:tabular-nums}.code,.eyebrow{text-transform:uppercase;letter-spacing:.13em;font-size:.78em}.eyebrow,.orange{color:var(--hot)}.mint{color:var(--mint)}.iris{color:var(--iris)}.site{min-height:100svh;display:flex;flex-direction:column;width:min(100%,1900px);margin:auto;padding:0 5.2vw;overflow:hidden}.row,.top,nav,footer,.brand,.switch,.pager{display:flex;align-items:center;gap:1em}.between,.top,footer{justify-content:space-between}.top,footer{min-height:clamp(68px,10vh,106px);position:relative;z-index:5}.top{border-bottom:1px solid var(--rule)}.brand{font-size:1.18em;font-weight:700;letter-spacing:-.04em;gap:.58em}.mark{display:flex;align-items:center;gap:3px;height:1.5em}.mark i{width:3px;height:35%;background:var(--hot);border-radius:5px}.mark i:nth-child(2){height:74%}.mark i:nth-child(3){height:100%}.mark i:nth-child(4){height:60%}nav{gap:clamp(15px,2.4vw,48px)}nav button{position:relative;font-size:.88em;color:var(--dim)}nav button.on{color:var(--ink)}nav button.on:after{content:"";position:absolute;height:2px;background:var(--hot);left:0;right:0;bottom:-.7em}.icon{display:inline-grid;place-items:center;border:1px solid var(--rule);border-radius:50%;width:2.65em;height:2.65em;flex:none}.icon svg,svg.ico{width:1.3em;height:1.3em;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}.icon:hover{border-color:var(--hot)}.top .row{gap:.55em}main{flex:1;display:grid;position:relative;align-items:center}section{display:none;min-width:0;padding:clamp(23px,4vh,56px) 0;position:relative}section.active{display:block;animation:enter .5s ease both}@keyframes enter{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}h1,h2,h3{margin:0;line-height:1.18;font-weight:600}h1{font-family:Arial,sans-serif;font-size:clamp(76px,9.45vw,180px);letter-spacing:-.085em;margin:.16em 0 .12em -.055em}h2{font-size:clamp(30px,3.35vw,66px);letter-spacing:-.04em;margin-top:.2em}h3{font-size:clamp(19px,1.72vw,32px);letter-spacing:-.025em}.head{margin-bottom:clamp(18px,3.8vh,45px)}.hero{isolation:isolate}.hero h3{font-size:clamp(24px,2.28vw,46px);letter-spacing:.02em;margin:.65em 0}.hero p{font-size:1.07em}.cover{padding:5vh 0;position:relative;z-index:2;pointer-events:none}.cover button{pointer-events:auto}.heroArt{position:absolute;top:50%;transform:translateY(-50%);right:-6vw;width:62%;height:min(77vh,60vw);z-index:-1}.heroArt canvas{width:100%;height:100%;display:block}.heroArt .tag{position:absolute;bottom:3%;left:39%;color:#c5c5d6;font:.77em var(--mono);letter-spacing:.26em}.heroArt .tag:before{content:"";display:inline-block;width:.56em;height:.56em;background:var(--mint);border-radius:50%;margin-right:1em}.btn,.alt{display:inline-flex;align-items:center;justify-content:center;gap:.7em;padding:.83em 1.55em;border:1px solid var(--rule);border-radius:999px;font-size:.96em;font-weight:600}.btn{background:var(--hot);color:#171315;border-color:transparent}.btn:hover{background:#ffb69c;color:#171315;transform:translateY(-2px)}.alt:hover{border-color:var(--hot)}.hero .row{margin-top:2.5em}.eyebrow{display:flex;gap:1.1em;align-items:center}.eyebrow:before{content:"";width:2.7em;height:1px;background:currentColor}.hero .eyebrow{font-size:.86em}.tagline{margin-top:3.2em;color:var(--dim);letter-spacing:.08em;font-size:.79em}.tagline em{font-style:normal;color:var(--mint)}footer{border-top:1px solid var(--rule);gap:2em}.pager{gap:.7em}.progress{display:flex;gap:5px;flex:1;max-width:40vw}.progress button{height:24px;flex:1;display:flex;align-items:center}.progress button:after{content:"";width:100%;height:3px;border-radius:4px;background:var(--rule)}.progress button.done:after{background:#925e51}.progress button.on:after,.progress button:hover:after{background:var(--hot)}.counter{color:var(--dim);display:flex;align-items:center;gap:.65em;min-width:9em;font-size:.87em}.counter strong{color:var(--ink);font-size:1.3em}.pager .next{background:var(--ink);color:var(--bg);border:none}.pager .next:hover{background:var(--hot)}.topic{font-size:.86em;color:var(--dim)}.panel{border-radius:16px;background:var(--panel);border:1px solid #2e3341;padding:clamp(16px,2vw,42px);min-width:0}.two{display:grid;grid-template-columns:1.12fr 1fr;gap:clamp(18px,3.5vw,72px);align-items:center}.two>*{min-width:0}.switch{gap:4px;background:#10131b;border:1px solid var(--rule);padding:4px;border-radius:9px;flex-wrap:wrap;width:fit-content}.switch button{font-size:.86em;padding:.45em 1.1em;color:var(--dim);border-radius:5px}.switch button.on,.switch button[aria-pressed=true]{background:#313746;color:var(--ink)}.switch button:hover{color:var(--hot)}.bits{display:flex;gap:clamp(2px,.28vw,6px)}.bits i{display:grid;place-items:center;border-radius:4px;flex:1;aspect-ratio:.82;background:#2d3544;font:clamp(13px,1.3vw,23px) var(--mono);color:var(--ink);font-style:normal}.bits i:nth-child(4n):not(:last-child){margin-right:1.5%}.bits.match i{color:var(--mint);background:#203d3c}.bits i.bad{color:var(--hot);background:#502f2b;box-shadow:inset 0 0 0 1px #ff946da8}.bitlabel{display:flex;justify-content:space-between;align-items:center;font-size:.84em;color:var(--dim);margin:1.3em 0 .5em}.bitlabel strong{color:var(--ink)}.hint{font-size:.82em;color:var(--dim);line-height:1.65;margin:1.3em 0 0}.note{background:#ff946d12;border-left:2px solid var(--hot);padding:.6em 1em;margin-top:1em;color:#ffceb9;font-size:.89em}.steps{display:grid;gap:.45em}.step{display:grid;grid-template-columns:2em auto;gap:.7em;text-align:left;padding:.85em 1em;border-left:2px solid var(--rule);color:var(--dim)}.step strong{font-weight:600;font-size:1.1em}.step span{display:block;font-size:.87em;margin-top:.24em}.step.on{color:var(--ink);border-color:var(--hot);background:linear-gradient(90deg,#ff946d12,transparent)}.step.on .mono{color:var(--hot)}.step.on span{color:#c8c9d1}.scheme{display:block;width:100%;margin:.7em 0}.scheme text{font-family:var(--mono);font-size:14px;fill:var(--dim)}.scheme .flow{stroke-dasharray:6 7;animation:move 1s linear infinite}@keyframes move{to{stroke-dashoffset:-26}}.labgrid{display:grid;grid-template-columns:1.32fr 1fr;align-items:start;gap:3vw}.labgrid>div{min-width:0}.labgrid .switch{width:100%;flex-wrap:nowrap}.labgrid button[data-k]{flex:1;padding:.55em .2em;white-space:nowrap}.plot{position:relative;margin:1.15em 0 .55em;cursor:crosshair}.plot canvas{display:block;width:100%;height:clamp(145px,24vh,320px);background:#121722;border-radius:6px}.playline{position:absolute;width:1.5px;height:100%;top:0;background:#fff;pointer-events:none;box-shadow:0 0 4px #000}.playline:before{content:"";position:absolute;top:-3px;left:-4px;background:white;width:9px;height:9px;border-radius:50%}.legend{font-size:.78em;color:var(--dim)}.play{display:flex;gap:1em;align-items:center;margin-top:.9em}.play .icon{background:var(--hot);color:#14161b}.play input{flex:1;width:100%;min-width:50px}.play output{font-size:.84em;color:#d5d7df}.quote{font:clamp(15px,1.23vw,24px)/1.44 Georgia,serif;color:var(--ink);margin-top:.8em;min-height:3em}.labStats{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--rule);padding-top:1em;margin-top:1.25em}.labStats div+div{border-left:1px solid var(--rule);padding-left:1.5em}.num{font:500 clamp(30px,3.55vw,68px)/1.2 Arial,sans-serif;letter-spacing:-.045em}.big{font-size:clamp(40px,5.25vw,104px)}.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:2em;margin:1.4em 0 1.8em}.metrics div+div{padding-left:2em;border-left:1px solid var(--rule)}.metrics .num{display:block;margin:.08em 0}.barrow{display:grid;grid-template-columns:7.2em 1fr 4em;align-items:center;gap:1em;font-size:.88em;margin-top:.85em}.bar{background:#292e3b;height:9px;border-radius:2px;overflow:hidden}.bar span{display:block;height:100%;background:var(--mint);transition:width .35s}.barrow output{text-align:right}.lead{font-size:1.2em;line-height:1.65;margin:.65em 0 0;color:var(--ink)}.threshold{width:100%;display:block;margin:1.2em 0}.ruled{border-top:1px solid var(--rule);padding-top:1em;margin-top:1em}table{width:100%;border-collapse:collapse;text-align:right;white-space:nowrap;font:1em/1.3 var(--mono)}th{text-align:right;color:var(--dim);font-weight:400;font-size:.9em}td,th{padding:.65em .8em;border-bottom:1px solid var(--rule)}td:first-child,th:first-child{padding-left:.1em;text-align:left;font-family:inherit}tr:last-child td{border:none}.scroll{overflow-x:auto}.matrix td,.matrix th{padding:.36em .8em}.matrix td:first-child{font-family:inherit}.heat{font:1em var(--mono);padding:.23em .6em;min-width:6em;text-align:right;border-radius:4px}.gridEdit{display:grid;grid-template-columns:2.2fr 1fr;gap:3vw;align-items:center}.gridEdit>*{min-width:0}.detail{line-height:1.65}.detail .num{margin:.24em 0}.qtable td,.qtable th{padding:1em .75em}.qtable tr:first-child{color:var(--mint)}.qlab{display:flex;flex-wrap:wrap;gap:.5em;margin-top:1.5em}.qlab button{border-radius:40px;font-size:.9em;padding:.48em .96em;border:1px solid var(--rule)}.qlab button.on{color:#0d1720;background:var(--mint)}.sources{display:flex;gap:1.8em;flex-wrap:wrap;margin-top:1.5em;font-size:.85em}.item{display:flex;gap:1.1em;border-bottom:1px solid var(--rule);padding:.95em 0;align-items:flex-start}.item:last-child{border:0}.item i{font:1.05em var(--mono);color:var(--hot)}.item p{margin:.16em 0 0;font-size:.9em}.badge{color:var(--hot);border:1px solid #ff946d55;border-radius:4px;padding:.15em .5em}.light{color:var(--ink)}#msg{position:fixed;bottom:12vh;left:50%;transform:translateX(-50%);background:#323947;border-radius:8px;padding:.7em 1.3em;font-size:14px;z-index:20}#msg:empty{display:none}
+@media(min-width:1000px) and (max-height:805px){body{font-size:clamp(13px,1vw,16px)}.top,footer{min-height:60px}.head{margin-bottom:17px}section{padding:20px 0}.panel{padding:1.3em}.metrics{margin:1em 0}.num.big{font-size:4.7vw}.matrix td,.matrix th{padding:.34em .6em}.hint{margin-top:1em}.step{padding:.65em 1em}.scheme{max-height:32vh}.cover{padding:3vh 0}.heroArt{height:73vh}.plot canvas{height:22vh}}
+@media(max-width:1000px){.site{padding:0 4vw}.two,.gridEdit,.labgrid{grid-template-columns:1fr;gap:1.4em}.heroArt{height:62vw}.matrix{font-size:.93em}.hero h1{font-size:10vw}.cover{padding:6vh 0}.step{padding:.6em .9em}.scheme{max-height:240px}.metrics{gap:1em}.metrics div+div{padding-left:1em}.hero p{max-width:48vw}.hero .row{gap:.6em}.matrix td,.matrix th{padding:.36em .52em}.plot canvas{height:22vh}.topic{display:none}.brand{font-size:1em}.top nav{gap:1.3em}.labStats{margin-top:.9em;padding-top:.75em}.bits i{max-height:45px}.head{flex-wrap:wrap}.qtable{font-size:.95em}}
+@media(max-width:720px){.site{padding:0 5vw}.top{height:auto;min-height:58px;flex-wrap:wrap;gap:.6em;padding:12px 0}.top nav{order:3;width:100%;justify-content:space-between;gap:4px}.top nav button{font-size:12px}.head .row select{font-size:11px;padding:.45em}.top .icon{width:2.2em;height:2.2em}.top .brand{font-size:16px}.top nav button.on:after{bottom:-.5em}.hero h1{font-size:18vw}.hero h3{font-size:5.5vw}.hero .eyebrow{font-size:10px}.hero p{max-width:none;font-size:14px}.hero .row{margin-top:1.3em}.heroArt{position:relative;width:100%;height:min(71vw,36vh);top:0;right:0;transform:none}.heroArt .tag{bottom:0;left:50%;transform:translateX(-50%);white-space:nowrap}.hero .tagline{display:none}.cover{padding:1em 0 .55em}.btn,.alt{padding:.74em 1.2em}.progress{gap:3px;max-width:none}footer{gap:1em;min-height:65px}.counter{min-width:auto}.counter .topic{display:none}.pager{gap:.5em}.play output{font-size:.78em}.metrics{grid-template-columns:1fr 1fr;gap:1em}.metrics div+div{padding-left:0;border:none}.metrics div:nth-child(3){grid-column:span 2}.num.big{font-size:35px}.metrics small{font-size:11px}.head h2{font-size:28px}.switch button{padding:.43em .8em}.labgrid .switch{flex-wrap:wrap}.labgrid button[data-k]{min-width:40%}.labgrid .panel{padding:14px}.legend{font-size:11px}.matrix{font-size:12px}.matrix td,.matrix th{padding:.45em .42em}.heat{min-width:4.4em;padding:.3em .25em}.qtable{font-size:12px}.qtable td,.qtable th{padding:.82em .42em}.sources{gap:1em}.code,.eyebrow{font-size:11px}.bitlabel{margin-top:1em}.barrow{grid-template-columns:6em 1fr 4em}.row.head{gap:12px}.labStats{font-size:13px}.quote{font-size:17px}.hint{font-size:12px}.hero{padding-top:14px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+.frow{display:grid;grid-template-columns:9em minmax(0,1fr) 6em;align-items:center;gap:1.1em;padding:.37em 0;border-bottom:1px solid var(--rule)}.frow canvas{display:block;width:100%;height:clamp(56px,8.5vh,112px);cursor:crosshair}.frow output{font-size:1.15em;text-align:right;font-variant-numeric:tabular-nums}.frow small{display:block;color:var(--dim);font-weight:400;font-size:.76em;margin-top:.32em}.flabel{font-size:.85em;color:var(--dim);padding-top:0}.flabel span:last-child{text-align:right}.legend{display:flex;align-items:center;gap:.6em}.flabel i{height:.64em;border-radius:4px;background:linear-gradient(to right,#3d7de3,#eee7e2,#f84836);width:min(9em,16vw)}#ft{font-variant-numeric:tabular-nums}#flens{width:100%;accent-color:var(--hot);cursor:ew-resize}.ftrack{width:100%;position:relative;min-width:0}.ftrack i{position:absolute;inset:0 auto 0 0;display:block;width:1px;pointer-events:none;box-shadow:0 0 5px #000;background:white}.frow:last-child{border:0}
+@media(max-width:720px){.frow{grid-template-columns:6.2em minmax(0,1fr) 3.1em;gap:.4em;font-size:12px;padding:.58em 0}.frow canvas{height:76px}.frow output{font-size:1em}.flabel .legend{font-size:11px;gap:.3em}.flabel .legend i{width:8vw}.frow small{font-size:.85em}.flabel .legend b{display:none}}
+#plusBox{width:min(960px,94vw);max-height:92vh;margin:auto;background:var(--bg);color:var(--ink);border:1px solid #494f5c;border-radius:18px;padding:clamp(18px,3.2vw,38px);overflow:auto;font-size:clamp(14px,1.05vw,17px);line-height:1.6;box-shadow:0 22px 100px #0009}#plusBox::backdrop{background:#02040ace}
+#plusBox [hidden]{display:none!important}.plusTop,.pills,.pQuick{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.plusTop{justify-content:space-between}.plusTop h2{margin:4px 0 0;font-size:1.8em}.pills{margin:12px 0}.pills button,#closePlus{padding:.52em 1em;border:1px solid #414b5b;border-radius:8px;background:#171b25;color:var(--ink);font-size:.96em}
+#plusBox p{font-size:1em;margin:.78em 0;color:#d6dce3;max-width:unset}#plusBox .hint,#regDetails p{font-size:.93em;color:#acb9c8}#plusBox button:hover,.pQuick button:hover{color:var(--hot)}
+#plusBox .pills button.on,#plusBox #putWM:not(:disabled){background:#92e7d4;color:#122c26;border-color:#92e7d4;font-weight:600}
+.plusCounts,.liveGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:16px 0}.plusCounts>div,.uploadPart,#benchPanel article{background:var(--panel);padding:1em;border-radius:12px}.plusCounts strong{display:block;font:600 1.8em var(--mono);color:var(--hot)}.plusCounts #keptN{color:var(--mint)}
+.plusCounts meter{display:block;width:100%;height:10px;appearance:none;background:#292d3c;border:none}.plusCounts meter::-webkit-meter-bar{border:none;background:#303546}.plusCounts meter::-webkit-meter-optimum-value{background:var(--hot)}#keepBar::-webkit-meter-optimum-value{background:var(--mint)}
+#caseRows>div{display:flex;gap:12px;justify-content:space-between;flex-wrap:wrap;border-top:1px solid var(--rule);padding:.6em 0}#caseRows span{font-family:var(--mono)}.pQuick{margin-top:1.2em;gap:1.4em}.pQuick button,.plusLink{color:var(--mint);font-weight:600;padding:3px 0;border-bottom:1px solid #597a77;pointer-events:auto}.liveGrid{grid-template-columns:1fr 1fr}
+.uploadPart{min-width:0}.uploadPart>label{display:block;margin:.6em 0 .25em}.uploadPart select,.uploadPart input,.uploadPart textarea{width:100%;padding:.6em;background:#0e121b;color:var(--ink);border:1px solid #454f61;border-radius:6px;font:inherit}#plusBox audio{display:block;width:100%;height:44px;margin:12px 0}#plusBox #expectedBits,#liveBits{font:1.25em var(--mono);letter-spacing:.06em}#liveBits{color:var(--mint)}#plusBox details,#takeSample{margin-top:12px}#plusBox summary{cursor:pointer}#plusBox #status{white-space:pre-wrap;overflow-wrap:anywhere;color:var(--mint)}#plusBox button:disabled{opacity:.53;cursor:default}
+@media(max-width:730px){.liveGrid{grid-template-columns:1fr}.plusCounts{gap:6px}.plusCounts>div{padding:.65em}.plusCounts strong{font-size:1.35em}.pQuick{gap:.9em}.plusTop h2{font-size:1.5em}#plusBox .pills button{padding:.48em .65em}}
+</style></head>
+<body>
+<div class="site">
+<header class="top"><button class="brand" onclick="go(0)"><span class="mark"><i></i><i></i><i></i><i></i><i></i></span>VoiceMark</button>
+<nav id="nav" aria-label="章节"></nav>
+<div class="row"><button class="icon" id="motion" title="暂停动效" aria-label="暂停动效"></button><button class="icon" id="full" title="全屏 F" aria-label="全屏"><svg viewBox="0 0 24 24"><path d="M3 9V3h6M15 3h6v6M21 15v6h-6M9 21H3v-6"/></svg></button></div></header>
+<main>
+<section class="hero active">
+<div class="cover">
+<div class="eyebrow">INTERSPEECH 2025 &nbsp; / &nbsp; A021</div>
+<h1>Voice<span class="orange">Mark</span></h1>
+<h3>换一句话，水印还在吗？</h3>
+<p>给声音写入 16 位编号。再让克隆模型读一句新话。<br>听两段录音，看看还能找回多少位。</p>
+<div class="row"><button class="btn" id="start"><svg class="ico" viewBox="0 0 24 24"><path fill="currentColor" d="M6 4l13 8-13 8z"/></svg>听克隆对照</button><button class="alt" onclick="go(1)">看水印原理 <span>→</span></button></div>
+<div class="pQuick"><button id="openLive">上传录音 · 写入与检测</button><button id="openBench">4,600 对 · 误报实验</button></div>
+<div class="tagline mono" id="scope"></div></div>
+<div class="heroArt" aria-hidden="true"><canvas id="field"></canvas><div class="tag" id="heroBits"></div></div>
+</section>
+<section>
+<div class="head"><div class="eyebrow">01 &nbsp; / &nbsp; Method</div><h2>把编号写进音色特征</h2></div>
+<div class="two">
+<div class="panel"><div class="row between"><span id="schTitle" class="mint"></span><span class="code" id="schNo"></span></div>
+<svg id="scheme" class="scheme" role="img" aria-label="语义通道与音色通道的编码示意" viewBox="0 0 540 246"></svg>
+<div class="bits" id="schemeBits"></div>
+<p class="hint" id="schText"></p></div>
+<div><div class="steps" id="steps">
+<button class="step"><b class="mono">01</b><div><strong>分开内容和音色</strong><span>SpeechTokenizer 用第 1 层表示主要语义，第 2 至 8 层包含更多说话人特征。</span></div></button>
+<button class="step"><b class="mono">02</b><div><strong>写入四组 4 位编号</strong><span>嵌入器通过交叉注意力调节音色特征，保留语义分支，合成带水印的波形。</span></div></button>
+<button class="step"><b class="mono">03</b><div><strong>让克隆模型读出新句子</strong><span>给两组配对的参考音频使用相同随机种子与目标句。只保存新合成的部分。</span></div></button>
+<button class="step"><b class="mono">04</b><div><strong>逐帧判断，整句解码</strong><span>检测器分别输出随时间变化的水印分数和四组编号。把预测编号与原编号逐位核对。</span></div></button>
+</div><button class="alt" style="margin-top:1.1em" onclick="go(2)">进入试听实验 →</button></div>
+</div></section>
+<section>
+<div class="row between head"><div><div class="eyebrow">02 &nbsp; / &nbsp; Listening lab</div><h2>从原音听到克隆</h2></div><div class="row" style="flex-wrap:wrap;gap:.65em"><select id="engine" aria-label="选择克隆器"><option>F5-TTS</option></select><select id="sample" aria-label="选择样本"></select></div></div>
+<div class="labgrid"><div>
+<div class="switch" id="tracks"><button data-k="0">A &nbsp;原音</button><button data-k="1">B &nbsp;带水印</button><button data-k="2">C &nbsp;原音克隆</button><button data-k="3">D &nbsp;水印克隆</button></div>
+<div class="plot" id="plot"><canvas id="spectra" aria-label="逐帧水印分数、梅尔频谱与波形"></canvas><i id="line" class="playline"></i></div>
+<div class="row between legend"><span><span class="mint">━</span> 逐帧分数 0–1 &nbsp; / &nbsp; Mel 频谱 &nbsp; / &nbsp; 波形</span><output id="frame"></output></div>
+<div class="play"><button class="icon" id="play" title="播放或暂停" aria-label="播放或暂停"></button><input type="range" min="0" max="1000" value="0" id="seek" aria-label="播放位置"><output id="time"></output><button id="replay" title="从头播放" aria-label="从头播放">↺</button></div>
+<p class="quote" id="transcript"></p><div class="sub" id="trackDesc"></div>
+<details id="transCheck" style="margin-top:.55em" class="hint"><summary id="asrBrief" style="color:var(--mint);cursor:pointer"></summary><div id="asrText" style="margin-top:.5em;overflow-wrap:anywhere"></div><p>Whisper base.en 自动转写，可能漏词、错词或重复。CAMPPlus 余弦相似度仅作参考。两项均为补充检查，未用于挑选样本。</p></details>
+</div>
+<div class="panel">
+<div class="row between"><h3 id="outcome"></h3><span id="source" class="mono sub"></span></div>
+<div class="bitlabel"><strong id="goldLabel"></strong><span>4 × 4 bit</span></div><div class="bits" id="gold"></div>
+<div class="bitlabel"><strong>模型读数</strong><span id="bitNote"></span></div><div class="bits" id="pred"></div>
+<div class="labStats"><div><small>比特正确数</small><div id="bitn" class="num"></div></div><div><small>整句水印分数</small><div id="score" class="num mint"></div></div></div>
+<p class="hint" id="desc"></p>
+</div></div>
+</section>
+<section>
+<div class="row between head"><div><div class="eyebrow">03 &nbsp; / &nbsp; Attribution</div><h2>三个问题，三个分数</h2></div><div id="setChoice" class="switch"><button>LibriSpeech</button><button>F5 克隆后</button><button>VCTK</button></div></div>
+<div class="metrics" id="metrics"></div>
+<div class="two">
+<div class="panel"><div class="row between"><h3>有水印吗？</h3><button class="sub" id="reset">重置到 0.01</button></div>
+<div class="row"><input type="range" class="threshold" min="0" max="1" step=".01" value=".01" id="threshold" aria-label="水印存在分数阈值"><output id="cut" class="orange">0.01</output></div><div id="bars"></div>
+<p class="hint">拖动阈值，观察分数达到阈值的样本数。这里只测存在分数，未执行演示程序的完整判定流程。</p></div>
+<div><h3>读对编号与认对来源</h3><p id="finding" class="lead"></p><p class="hint">ACC 对每一位计分。整串恢复要求 16 位全对。归属错误率 FAR 则让原编号与 99 个随机编号竞争，选汉明距离最小的候选，并列时均分概率。</p><p class="hint" id="farDetail"></p></div>
+</div></section>
+<section>
+<div class="row between head"><div><div class="eyebrow">04 &nbsp; / &nbsp; Robustness</div><h2>克隆和编辑会丢掉多少位？</h2></div><div id="which" class="switch"><button>ACC ↑</button><button>FAR ↓</button><button>整串正确数</button></div></div>
+<div class="gridEdit"><div class="scroll"><table class="matrix" id="matrix"></table></div>
+<div class="detail"><div class="code mint">Measured · <span id="editN"></span></div><h3 id="selName" style="margin-top:.7em"></h3><div class="num orange" id="selValue"></div><p id="selNote"></p><p id="selSmall" class="hint"></p><div class="ruled hint">点任一数值查看分母与参数。Timbre 公开权重使用 10 位，其余使用 16 位。若解码器没有返回编号，整串计错，该组 ACC 和 FAR 留空。</div></div></div>
+</section>
+<section>
+<div class="head"><div class="eyebrow">05 &nbsp; / &nbsp; Fidelity</div><h2>写进水印，声音变了多少？</h2></div>
+<div class="two"><div><div class="row between"><div class="switch" id="qGroup"><button>LibriSpeech</button><button>VCTK</button></div><span class="code mint" id="qn"></span></div><div class="scroll"><table class="qtable" id="qt"></table></div>
+<p class="hint">PESQ 宽带模式评估感知音质，SI-SNR 衡量相对失真，STOI 估计可懂度。三项均以高为好。只比较相同内容、对齐的 16 kHz 语音。</p></div>
+<div class="panel"><div class="code mint" id="qid"></div><h3 style="margin-top:.65em">同一句话，五种声音</h3><div class="qlab" id="qlab"></div><div class="play"><button class="icon" id="qPlay" aria-label="播放或暂停音质试听"></button><input type="range" min="0" max="1000" value="0" id="qSeek" aria-label="音质试听位置"><output id="qTime"></output></div>
+<p id="qnote" class="hint"></p></div></div>
+<p class="note" id="qfull"></p>
+</section>
+<section>
+<div class="row between head"><div><div class="eyebrow">06 &nbsp; / &nbsp; Mel spectrograms</div><h2>同一时刻，检测器听到了什么？</h2></div><span class="code mint" id="fid"></span></div>
+<div class="frow flabel"><span>输入 / 均值</span><span class="legend"><b>帧分数</b> 0 低<i></i>1 高</span><span>当前帧</span></div>
+<div id="figure"></div>
+<div class="frow"><span class="code mint" id="ft"></span><input id="flens" type="range" min="0" max="1000" value="350" aria-label="同步查看五个版本的时间位置"><button class="sub" id="scan">自动扫读</button></div>
+<p class="hint">移动滑块或指向谱图，同步对比五组读数。每张图上方的蓝红色带是 VoiceMark 的帧分数。下方是 80 频带 Mel 谱，频率自下而上升高，亮处能量更强，五幅图共用 80 dB 范围。原文图 3 采用其他样本。</p>
+</section>
+<section>
+<div class="row between head"><div><div class="eyebrow">07 &nbsp; / &nbsp; Evidence</div><h2>能从实验得出什么结论？</h2></div><div id="refSwitch" class="switch"><button>克隆实验</button><button>消融实验</button><button>音质实验</button></div></div>
+<div class="two"><div><div class="row between"><h3 id="paperTitle"></h3><span class="badge sub">论文报告</span></div><div class="scroll"><table id="paper" class="qtable"></table></div><p class="hint" id="paperNote"></p></div>
+<div class="panel"><div class="code mint" id="limit">Independent replication</div><div id="limits"></div></div></div>
+<div class="sources"><a href="https://www.isca-archive.org/interspeech_2025/li25g_interspeech.pdf" target="_blank" rel="noopener">Li 等 · 论文 ↗</a><a href="https://huggingface.co/spaces/haiyunli/VoiceMark/tree/a22fdf3a853d75ef0b7ca0096c90a5cd8ffef274" target="_blank" rel="noopener">作者权重 a22fdf3 ↗</a><a href="https://github.com/SWivid/F5-TTS" target="_blank" rel="noopener">F5-TTS ↗</a><a href="https://datashare.ed.ac.uk/handle/10283/3443" target="_blank" rel="noopener">VCTK · Veaux 等 ↗</a><a href="https://www.openslr.org/12/" target="_blank" rel="noopener">LibriSpeech © 2014 V. Panayotov ↗</a><a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0 · 含改编与合成 ↗</a></div>
+</section>
+</main>
+<footer><div class="counter"><strong id="current" class="mono"></strong><span class="mono">/ 08</span><span class="topic" id="chapter"></span></div><div class="progress" id="progress"></div><span class="topic">← → 翻页　空格播放　F 全屏</span><div class="pager"><button class="icon" id="prev" aria-label="上一页">←</button><button class="icon next" id="next" aria-label="下一页">→</button></div></footer>
+</div><div id="msg" role="status"></div><audio id="audio" preload="metadata"></audio>
+<dialog id="plusBox" aria-labelledby="plusTitle">
+<div class="plusTop"><div><div class="code mint">VOICEMARK　/　A021</div><h2 id="plusTitle">录音来源核验</h2></div><button id="closePlus" aria-label="关闭面板">关闭　×</button></div>
+<div id="benchPanel">
+<p>同一批录音，每条保留原音和带水印版。按语料分成 46 组，每组登记 100 条。请比较哪些录音会通过。</p>
+<div class="pills" id="strata"><button>全部 4,600 对</button><button>LibriSpeech</button><button>VCTK</button></div>
+<div class="pills" id="ruleOptions"><button>分数 ≥ 0.01</button><button>分数 ≥ 0.50</button><button>唯一全匹配</button><button>容许错 1 位</button></div>
+<div class="plusCounts"><div>误收原音<strong id="falseN"></strong><meter id="falseBar" min="0"></meter></div><div id="keepBox"><span id="keepLabel"></span><strong id="keptN"></strong><meter id="keepBar" min="0"></meter></div><div>拒绝水印音<strong id="lostN"></strong><meter id="lostBar" min="0"></meter></div></div>
+<p id="expNote" aria-live="polite"></p><details id="pubBench"><summary class="mint" style="cursor:pointer">和作者的完整判据对比　·　预设 10 个编号与项目登记表</summary><p id="pubMsg"></p><p class="hint">沿用公开程序的 0.01 初筛，将 16 位按每四位换成整数，四组绝对差之和小于 10 时返回第一个最近编号。唯一全匹配要求不重号且没有错位。预设表只比较原音误收。</p></details>
+<article><h3>两个边界案例　·　来自全体记录</h3><p id="pairHint"></p><div id="caseRows"></div></article>
+<p class="hint" id="shuffleHint"></p><button class="plusLink" id="fromBench">用自己的录音试一试 →</button>
+</div>
+<div id="livePanel" hidden>
+<p id="status" role="status"></p>
+<div class="liveGrid">
+<div class="uploadPart">
+<label for="whatModel">水印方法</label>
+<select id="whatModel"><option>VoiceMark</option><option>AudioSeal</option><option>WavMark</option></select>
+<label for="sendFile">输入 WAV　·　2–30 秒，建议 16 kHz，最多 8 MiB</label>
+<input type="file" accept=".wav,audio/wav" id="sendFile">
+<button id="takeSample" class="plusLink">使用随附的 5 秒样音</button>
+<audio id="previewIn" controls aria-label="待处理的声音"></audio>
+<label for="expectedBits">写入或对照的 16 位编号　·　单独检测时可清空</label>
+<input id="expectedBits" type="text" value="1000010001011100" maxlength="16" spellcheck="false">
+<details id="regDetails"><summary>VoiceMark 登记表核对（可选）</summary><p>一行一个 16 位编号，最多 100 个。只有分数达 0.01 且唯一全匹配才返回行号。</p><textarea id="regCodes" aria-label="登记编号" placeholder="1000010001011100" rows="3" spellcheck="false"></textarea></details>
+<div class="pills"><button id="putWM">写入并回读</button><button id="readWM">仅检测输入</button></div>
+</div>
+<div class="uploadPart">
+<h3>输出与比对</h3><p id="liveNote" aria-live="polite">先选录音再运行。处理时，输入仅传到当前推理服务。请使用获得授权的录音。</p>
+<div id="got" hidden><b id="liveBits"></b><p id="liveResult"></p>
+<div id="newAudio"><audio controls id="playOut" aria-label="水印输出"></audio><a id="saveOut" download="watermarked.wav">下载水印 WAV</a>　<button id="retest" class="plusLink">把输出作为新输入</button></div></div>
+<p class="hint">VoiceMark 和 AudioSeal 分数定义不同。WavMark 可能不返回编号。没有对照编号时不计算正确位数。检测分数无法单独证明归属。</p>
+<button id="fromLive" class="plusLink">查看 4,600 对录音的筛查结果 →</button>
+</div></div></div>
+</dialog>
+<script>
+'use strict';
+const D=/*__PAYLOAD__*/;
+const $=id=>document.getElementById(id),all=s=>Array.from(document.querySelectorAll(s)),a=$('audio'),pages=all('section'),names=['开场','原理','试听','检测','鲁棒性','音质','频谱','结论'];
+const fmt=(x,d=1)=>x==null?'—':(100*x).toFixed(d)+'%',fix=(x,d=3)=>x==null?'—':x.toFixed(d),pad=i=>String(i).padStart(2,'0');
+const icon=on=>'<svg viewBox="0 0 24 24">'+(on?'<path stroke-width="3.2" d="M8 5v14M16 5v14"/>':'<path fill="currentColor" d="M7 4l12 8-12 8z"/>')+'</svg>';
+let page=0,idx=0,track=3,paused=matchMedia('(prefers-reduced-motion:reduce)').matches,qKey='原音',audioKind='',motionId,toastID,elapsed=0,prev=0;
+const bits=(s,ref='')=>[...s].map((v,i)=>'<i class="'+(ref&&v!==ref[i]?'bad':'')+'">'+v+'</i>').join('');
+function message(s){$('msg').textContent=s;clearTimeout(toastID);toastID=setTimeout(()=>$('msg').textContent='',3500)}
+function on(el,i){[...el.children].forEach((e,k)=>{e.classList.toggle('on',i===k);e.setAttribute('aria-pressed',String(i===k))})}
+function switches(id,fn,k=0){const g=$(id);Array.from(g.children).forEach((el,i)=>el.onclick=()=>{on(g,i);fn(i)});on(g,k);fn(k)}
+function go(i){
+ if(i<0||i>=pages.length)return;
+ a.pause();if(page===6)stopScan();page=i;pages.forEach((s,j)=>s.classList.toggle('active',j===i));
+ $('current').textContent=pad(i+1);$('chapter').textContent=names[i];$('prev').disabled=i===0;
+ $('next').textContent=i===pages.length-1?'↺':'→';$('next').setAttribute('aria-label',i===pages.length-1?'回到开场':'下一页');
+ [...$('nav').children].forEach((b,j)=>b.classList.toggle('on',j===page));
+ [...$('progress').children].forEach((b,j)=>{b.className=j===i?'on':j<i?'done':'';b.setAttribute('aria-current',i===j?'step':'false')});
+ if(i===2)choose(track,false,false);if(i===5)quality(qKey,false);if(i===6)drawFigure();
+ if(!i)animate();else cancelAnimationFrame(motionId);
+ window.scrollTo({top:0,behavior:'instant'})
+}
+names.forEach((s,i)=>{for(let k of ['nav','progress']){const b=document.createElement('button');if(k==='nav')b.textContent=s;b.setAttribute('aria-label',s);b.onclick=()=>go(i);$(k).append(b)}});
+$('prev').onclick=()=>go(page-1);$('next').onclick=()=>go((page+1)%pages.length);
+$('full').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch(e){message('浏览器限制全屏，可尝试 F11')}};
+function motion(){document.documentElement.style.setProperty('--motion',paused?'paused':'running');$('motion').innerHTML=icon(!paused);$('motion').title=paused?'继续动效':'暂停动效';$('motion').setAttribute('aria-label',$('motion').title);all('.flow').forEach(e=>e.style.animationPlayState=paused?'paused':'running');if(!page)animate()}
+$('motion').onclick=()=>{paused=!paused;motion()};
+document.addEventListener('keydown',e=>{
+ if($('plusBox').open)return;
+ if(e.altKey||e.ctrlKey||e.metaKey||e.target.matches('input,select,textarea'))return;
+ if(e.key==='ArrowRight'||e.key==='PageDown')go(page+1);else if(e.key==='ArrowLeft'||e.key==='PageUp')go(page-1);
+ else if(e.key.toLowerCase()==='f')$('full').click();else if(e.key==='Home')go(0);else if(e.key==='End')go(pages.length-1);
+ else if(e.code==='Space'){if(page===2||page===5)toggle();else if(!page)$('start').click();else go(page+1)}
+ else if(page===2&&'1234'.includes(e.key))choose(Number(e.key)-1,true,true);
+ else return;e.preventDefault()
+});
+$('scope').innerHTML='<em>●</em> &nbsp;LIBRISPEECH　/　'+D.base.n+' 位说话人　·　'+D.pairs.length+' 组试听　·　'+(1+Object.keys(D.extra).length)+' 种克隆器'+(D.final?'':'　·　阶段结果');
+$('heroBits').textContent=D.pairs[0].bits.match(/.{4}/g).join(' ');
+function ctxFor(id){const c=$(id),w=c.clientWidth,h=c.clientHeight,scale=Math.min(2,devicePixelRatio||1);if(c.width!==Math.round(w*scale)||c.height!==Math.round(h*scale)){c.width=Math.round(w*scale);c.height=Math.round(h*scale)}const ctx=c.getContext('2d');ctx.setTransform(scale,0,0,scale,0,0);ctx.clearRect(0,0,w,h);return [ctx,w,h]}
+function drawArt(t){
+ const [c,w,h]=ctxFor('field');if(!w)return;
+ const u=Math.min(w,h*1.08),x=w*.53,y=h*.48,r=u*.33;
+ c.translate(x,y);const halo=c.createRadialGradient(0,0,0,0,0,r*1.57);
+ halo.addColorStop(0,'#7e50771c');halo.addColorStop(.57,'#67406927');halo.addColorStop(1,'#17162200');
+ c.fillStyle=halo;c.fillRect(-w,-h,2*w,2*h);
+ c.lineWidth=.75;c.strokeStyle='#a89aea2b';c.setLineDash([2,6]);
+ for(let k=0;k<3;k++){c.beginPath();c.arc(0,0,r*(.62+k*.37),0,2*Math.PI);c.stroke()}c.setLineDash([]);
+ c.save();c.rotate(-.34);
+ const pi=Math.PI;
+ for(let i=0;i<136;i++){
+   let v=i/135,q=(v-.5)*2,phi=q*2.02+t*.44;
+   c.beginPath();const blend=Math.pow(.5+.5*Math.sin(q*1.9+.8),1.2);
+   c.strokeStyle='rgba('+Math.round(138+117*blend)+','+Math.round(161-23*blend)+','+Math.round(249-151*blend)+','+(.31+.42*(1-Math.abs(q)))+')';
+   c.lineWidth=.85;
+   for(let j=0;j<=240;j++){
+     const z=2*pi*j/240,bend=.17*Math.sin(3*z+.67*t+phi)+.08*Math.sin(5*z-phi+t*.25)+.07*Math.cos(z*2+phi);
+     const rr=r*(.84+.19*Math.cos(phi*1.25-z*2+t*.45)+bend);
+     const X=rr*Math.cos(z)+r*(.27*q+.13*Math.sin(2*z+q+t*.34));
+     const Y=rr*Math.sin(z)*(.77+.13*Math.cos(phi))+r*(.27*Math.sin(z*2+q-t*.23)+.19*q);
+     if(!j)c.moveTo(X,Y);else c.lineTo(X,Y)
+   }c.closePath();c.stroke();
+ }
+ c.restore();
+ for(let j=0;j<96;j++){const f=j/96*2*pi;const R=r*1.36;c.strokeStyle=j%8?'#bab7d03d':'#e3daf091';c.beginPath();c.moveTo(Math.cos(f)*R,Math.sin(f)*R);c.lineTo(Math.cos(f)*(R+(j%8?3:8)),Math.sin(f)*(R+(j%8?3:8)));c.stroke()}
+ for(let k=0;k<3;k++){let f=t*(.12+.07*k)+k*2.1;const R=r*(.62+k*.37);c.fillStyle=['#a3ebd8','#ff946d','#b2aff9'][k];c.beginPath();c.arc(Math.cos(f)*R,Math.sin(f)*R,3.4,0,2*pi);c.fill()}
+}
+function animate(ts=performance.now()){
+ cancelAnimationFrame(motionId);if(page||document.hidden)return;
+ if(!prev||ts-prev>40||paused){elapsed+=Math.min(80,ts-prev)/1000;prev=ts;drawArt(elapsed)}
+ if(!paused)motionId=requestAnimationFrame(animate)
+}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&page===0)animate()});
+window.addEventListener('resize',()=>{if(page===2)spectra();if(page===6)drawFigure();if(page===0){prev=0;animate()}});
+function diagram(k){
+ $('schTitle').textContent=['SpeechTokenizer','VoiceMark · Embed','F5-TTS · Base','VoiceMark · Decode'][k];
+ $('schNo').textContent='0'+(k+1)+' / 04';
+ $('schText').textContent=['上方为语义支路，下方七行表示其他量化层。图中结构为示意，底部是第一条录音实际写入的编号。','每 4 位代表一个值。嵌入器把四组信息加入音色分支，再与语义特征合成波形。','上下两条波形来自同一组实测音频。更换朗读内容后，声音的节奏和时长也会变化。','下面是第一例水印克隆的实际解码记录。橙色表示读错的位置，结果取决于具体样本。'][k];
+ const s=D.pairs[0],t=s.tracks[3];$('schemeBits').className=k===3?'bits match':'bits';$('schemeBits').innerHTML=k===3?bits(t.pred,s.bits):bits(s.bits);
+ let svg='',colors=['#8fe5d1','#b4a4f6','#ff946d'];
+ function line(d,col='#626b80'){svg+='<path d="'+d+'" stroke="'+col+'" stroke-width="1.6" fill="none" class="flow" style="animation-play-state:var(--motion,running)"/>'}
+ function label(x,y,text){svg+='<text x="'+x+'" y="'+y+'">'+text+'</text>'}
+ function rect(x,y,w,h,col,op=1){svg+='<rect rx="2" x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+col+'" opacity="'+op+'"/>'}
+ function wave(z,x,w,y,H,color){const peak=Math.max(...z.peaks);for(let j=0;j<w/3;j++){const h=.8+H*Math.pow(z.peaks[Math.floor(j*3/w*360)]/peak,.53);rect(x+j*3,y-h,1.8,2*h,color)}}
+ if(k<2){wave(s.tracks[0],4,100,121,51,colors[0]);line('M110 120H139V43H170 M139 120V170H170');
+  label(174,25,'01   SEMANTIC');label(174,92,'02–08   ACOUSTIC');
+  for(let n=0;n<16;n++){rect(174+12*n,34,8,20,colors[0],.36+.6*s.tracks[0].peaks[n*20]);
+   for(let j=0;j<7;j++)rect(174+12*n,106+j*16,8,12,k===1&&s.bits[n]==='1'?colors[2]:colors[1],.35+.6*(.5+.5*Math.sin(j+n*7)))}
+  line('M367 43H398V120H426 M367 165H398V120',k?colors[2]:colors[1]);wave(s.tracks[k],430,107,120,51,k?colors[2]:colors[0]);
+ }else if(k===2){label(0,22,'B    WATERMARKED PROMPT');wave(s.tracks[1],0,527,70,43,colors[1]);label(0,149,'D    NEW UTTERANCE');wave(t,0,527,198,42,colors[2]);line('M293 90V132H527',colors[0])}
+ else{label(0,20,'FRAME SCORE');label(395,20,fix(t.score)+'   MEAN');t.frames.forEach((v,i)=>rect(530*i/t.frames.length,123-90*v,530/t.frames.length,90*v+.4,colors[0],.45+v*.55));for(let j=0;j<4;j++){let x=65+j*134;line('M'+x+' 132v32',colors[1]);rect(x-60,167,118,45,colors[1],.14);label(x-17,195,t.pred.slice(j*4,j*4+4))}}
+ $('scheme').innerHTML=svg
+}
+switches('steps',diagram);
+const item=()=>D.pairs[idx],current=()=>track<2||$('engine').selectedIndex===0?item().tracks[track]:D.alternate[$('engine').value][idx][track-2];
+Object.keys(D.alternate).forEach(k=>$('engine').add(new Option(k,k)));
+$('engine').onchange=()=>{choose(track<2?3:track,true,false)};
+D.pairs.forEach((v,i)=>$('sample').add(new Option('样本 '+pad(i+1)+'　/　说话人 '+v.speaker,String(i))));
+$('sample').onchange=()=>{idx=Number($('sample').value);choose(track,!a.paused,false)};
+$('start').onclick=()=>{$('engine').value=D.alternate['F5-TTS · 句式']?'F5-TTS · 句式':(D.alternate.MaskGCT?'MaskGCT':'F5-TTS');track=3;go(2);play()};
+$('replay').onclick=()=>{a.currentTime=0;play()};
+let version=0;
+async function play(){const v=version;try{await a.play()}catch(e){if(v===version&&e.name!=='AbortError')message('音频未能播放，请使用 Chrome 或 Edge 重试。')}}
+function toggle(){if(a.paused)play();else a.pause()}
+$('play').onclick=$('qPlay').onclick=toggle;
+function loadAudio(b,k,autoplay,pos){
+ version++;const v=version;a.pause();audioKind=k;
+ a.onloadedmetadata=()=>{if(v!==version)return;if(pos>0&&pos<a.duration-.05)a.currentTime=pos;tick()};
+ a.src='data:audio/wav;base64,'+b;a.load();if(autoplay)play();tick()
+}
+function choose(n,autoplay,keep){
+ const old=track,pos=keep&&Math.floor(old/2)===Math.floor(n/2)?a.currentTime:0;track=n;on($('tracks'),n);const r=item(),t=current(),posi=n%2===1;
+ $('outcome').textContent=posi?t.message_exact?'编号完整恢复':'有 '+t.bit_errors+' 位未恢复':'无水印对照';
+ $('goldLabel').textContent=posi?'写入的编号':'对照音频未写入编号';
+ $('source').textContent=r.id;$('gold').innerHTML=bits(posi?r.bits:'················');
+ $('pred').className=posi?'bits match':'bits';$('pred').innerHTML=bits(t.pred,posi?r.bits:'');
+ $('bitNote').textContent=posi?t.bit_errors?'橙色为错误位':'逐位一致':'不计算对错';
+ $('bitn').textContent=posi?(16-t.bit_errors)+' / 16':'—';$('score').textContent=fix(t.score);
+ $('desc').textContent=posi?('在 100 个候选编号中，'+(!t.far_expected?'真实编号是唯一最近邻。':t.far_expected===1?'最近邻归属错误。':'真实编号与其他编号并列最近。')):'解码器始终输出 16 位。负对照即使读出了一串数字，也不能据此认定有水印。';
+ const phrase=n<2?r.ref:r.target;$('transcript').textContent='“'+(t.audit?t.audit.target:phrase)+'”';
+ $('transCheck').hidden=!t.audit;
+ if(t.audit){const z=t.audit;$('asrBrief').textContent='对照转写　·　'+z.edits+' 次编辑 / '+z.words+' 词　·　声音相似度 '+fix(z.cosine,2);$('asrText').textContent=z.text||'识别器未返回文本'}
+ $('trackDesc').textContent=(n<2?'参考文本 · 16 kHz':$('engine').value+' 合成目标 · '+((t.rate||24000)/1000)+' kHz · '+(t.sentence?'补充对照，句首大写并补句号':'首轮，全大写输入'))+'　/　'+(n<2?'A ↔ B':'C ↔ D')+' 同位置切换';
+ spectra();loadAudio(t.wav,'lab',autoplay,pos)
+}
+Array.from($('tracks').children).forEach((e,i)=>e.onclick=()=>choose(i,true,true));
+function spectra(){
+ const [c,w,h]=ctxFor('spectra');if(!w||!h)return;
+ const t=current(),raw=atob(t.mel),off=document.createElement('canvas');off.width=raw.length/80;off.height=80;
+ const g=off.getContext('2d'),img=g.createImageData(off.width,80),pal=[[9,12,24],[30,28,60],[83,59,136],[161,101,182],[245,137,112],[255,219,141],[255,252,225]];
+ for(let i=0;i<raw.length;i++){const f=raw.charCodeAt(i)/255*(pal.length-1),j=Math.min(5,Math.floor(f));let p=(i%off.width+(79-Math.floor(i/off.width))*off.width)*4;for(let k=0;k<3;k++)img.data[p+k]=pal[j][k]+(pal[j+1][k]-pal[j][k])*(f-j);img.data[p+3]=255}
+ g.putImageData(img,0,0);c.drawImage(off,0,h*.26,w,h*.52);
+ c.strokeStyle='#8fe5d1';c.lineWidth=1.7;c.beginPath();t.frames.forEach((v,i)=>c.lineTo(i*w/(t.frames.length-1),h*(.21-.17*v)));c.stroke();c.lineTo(w,h*.24);c.lineTo(0,h*.24);c.fillStyle='#8fe5d11c';c.fill();
+ const m=Math.max(...t.peaks);c.fillStyle='#d9d5f8';t.peaks.forEach((v,i)=>{const a=.9+.085*h*Math.pow(v/m,.66);c.fillRect(i*w/360,h*.89-a,Math.max(1,w/360*.75),2*a)})
+}
+let timer=0;
+function tick(){
+ cancelAnimationFrame(timer);
+ const lab=audioKind==='lab',duration=Number.isFinite(a.duration)?a.duration:(lab?current().seconds:0),v=duration?a.currentTime/duration:0;
+ $(lab?'play':'qPlay').innerHTML=icon(!a.paused);$(lab?'seek':'qSeek').value=Math.round(1000*v);
+ $(lab?'time':'qTime').textContent=a.currentTime.toFixed(1)+' / '+duration.toFixed(1)+' s';
+ if(lab){$('line').style.left=Math.min(99.9,v*100)+'%';const f=current().frames;$('frame').textContent=fix(f[Math.min(f.length-1,Math.floor(v*f.length))])}
+ if(!a.paused)timer=requestAnimationFrame(tick)
+}
+a.onplay=a.onpause=a.onended=a.onseeked=tick;
+$('plot').onclick=e=>{const r=$('plot').getBoundingClientRect();if(a.duration)a.currentTime=(e.clientX-r.left)/r.width*a.duration;tick()};
+$('seek').oninput=$('qSeek').oninput=e=>{if(a.duration)a.currentTime=e.target.value/1000*a.duration;tick()};
+let group=0;
+function bars(){
+ const cut=Number($('threshold').value);$('cut').textContent=cut.toFixed(2);
+ const series=group>2?Object.values(D.extra)[group-3].scores:group===2?D.vctk.scores:group?[D.pairs.map(x=>x.tracks[2].score),D.pairs.map(x=>x.tracks[3].score)]:D.scores;
+ $('bars').innerHTML=series.map((v,i)=>{const y=v.filter(x=>x>=cut).length;return '<div class="barrow"><span>'+(group===1||group>2?['原音克隆','水印克隆']:['原音','带水印','无水印重建'])[i]+'</span><div class="bar"><span style="width:'+100*y/v.length+'%;background:'+(i===1?'var(--mint)':'var(--hot)')+'"></span></div><output>'+y+' / '+v.length+'</output></div>'}).join('')
+}
+$('threshold').oninput=bars;$('reset').onclick=()=>{$('threshold').value=.01;bars()};
+for(const backend of Object.keys(D.extra)){const b=document.createElement('button');b.textContent=backend;$('setChoice').append(b)}
+switches('setChoice',v=>{
+ group=v;const s=v>2?Object.values(D.extra)[v-3]:v===2?D.vctk:v?D.clone:D.base;
+ $('metrics').innerHTML=[['逐比特准确率 · ACC',fmt(s.bit_acc,2),s.correct+' / '+s.bits+' 位正确','mint'],['整串恢复率',fmt(s.exact/s.n,2),s.exact+' / '+s.n+' 条全对','iris'],['归属错误率 · FAR',fmt(s.far_expected,2),'每条 100 个候选编号','orange']].map(x=>'<div><small>'+x[0]+'</small><span class="num big '+x[3]+'">'+x[1]+'</span><small>'+x[2]+'</small></div>').join('');
+ $('finding').textContent=(v===2?'在 VCTK 的 '+s.n+' 条录音中':v?'在 '+s.n+' 条水印克隆中':'在 '+s.n+' 条直接解码样本中')+'，'+(s.n-s.exact)+' 条没有完整读回编号，共错 '+(s.bits-s.correct)+' 位。';
+ $('farDetail').textContent='按并列最有利与最不利的情况计算，FAR 范围为 '+fmt(s.far_optimistic,2)+' 至 '+fmt(s.far_pessimistic,2)+'。'+(v===2?'独立抽取 '+D.vctk.speakers+' 位说话人，每人两条。无法确认作者训练集是否包含这些录音。':v?'克隆测试取固定清单的前 '+s.n+' 组。':'每个说话人只选一条。');bars()
+});
+const methods=Object.keys(D.table),labels=['无编辑','EnCodec','MP3','重采样','增益','衰减','低通','高通','带通','白噪声','F5 克隆'],details=['直接解码，未施加额外编辑。','EnCodec 24 kHz 单声道，目标码率 6 kbps，再转回 16 kHz。','FFmpeg libmp3lame 编码，128 kbps。','从 16 kHz 升至 32 kHz，再回到 16 kHz。','将振幅乘以 1.2，保存为 PCM16。','将振幅乘以 0.8，保存为 PCM16。','低通截止频率为 5 kHz。','高通截止频率为 500 Hz。','带通频率范围为 300 至 8,000 Hz。','高斯白噪声标准差为 0.001，使用固定种子。','F5-TTS Base，32 步。各方法使用相同文本和随机种子。'];
+const tests=Object.keys(D.table.VoiceMark);let metric=0,chosen=[10,0];$('editN').textContent='N = '+D.n;
+if(tests.includes('cosy')){labels.push('CosyVoice');details.push('CosyVoice-300M，22.05 kHz。关闭文本前端，四种方法共用配对文本与种子。')}
+if(tests.includes('mask')){labels.push('MaskGCT');details.push('MaskGCT，24 kHz。英语音素前端，分阶段扩散，四种方法共用配对文本与种子。')}
+function displayValue(x){if(x.n<D.n)return x.n?'… '+x.n:'—';return metric===2?x.exact+'/'+x.n:fmt(metric?x.far_expected:x.bit_acc,1)}
+function selectCell(j,i){
+ chosen=[j,i];let key=methods[i],x=D.table[key][tests[j]];
+ $('selName').textContent=key+' · '+labels[j];$('selValue').textContent=displayValue(x);
+ $('selNote').textContent=details[j];
+ $('selSmall').textContent=(x.n<D.n?'阶段结果，完成 '+x.n+' / '+D.n+' 条，暂不汇总。':'共 '+x.n+' 条，成功解出 '+x.decoded+' 条。')+(x.decoded?'已解出部分共读对 '+x.correct+' / '+x.bits+' 位。':'')+(x.n>x.decoded?' 有 '+(x.n-x.decoded)+' 条未返回编号。':'');
+ all('.heat').forEach(b=>b.style.boxShadow=b.id==='e'+j+'_'+i?'inset 0 0 0 1px var(--hot)':'')
+}
+switches('which',m=>{metric=m;$('matrix').innerHTML='<thead><tr><th>处理方式</th>'+methods.map(s=>'<th>'+s+'</th>').join('')+'</tr></thead><tbody>'+tests.map((t,j)=>'<tr><td>'+labels[j]+'</td>'+methods.map((key,i)=>{let x=D.table[key][t],v=metric===2?x.exact/x.n:metric===1?1-x.far_expected:x.bit_acc;return '<td><button aria-label="'+labels[j]+' '+key+'" class="heat" id="e'+j+'_'+i+'" style="background:rgba(106,225,199,'+(x.n===D.n&&(metric===2||x.decoded===x.n)?Math.pow(v,4)*.28+.015:0)+')" onclick="selectCell('+j+','+i+')">'+displayValue(x)+'</button></td>'}).join('')+'</tr>').join('')+'</tbody>';selectCell(...chosen)});
+const table=(th,rows)=>'<thead><tr>'+th.map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map(c=>'<td>'+c+'</td>').join('')+'</tr>').join('')+'</tbody>';
+switches('qGroup',i=>{const data=i?D.qa.vctk12:D.qa.libri32;$('qn').textContent='N = '+(i?D.vctk.n:D.base.n);
+$('qt').innerHTML=table(['实测','PESQ ↑','SI-SNR ↑','STOI ↑'],Object.entries(data).map(([m,v])=>[m,fix(v[0],2),fix(v[1],2)+' dB',fix(v[2])]));});
+const qSamples={'原音':D.pairs[0].tracks[0].wav,'VoiceMark':D.pairs[0].tracks[1].wav,...D.listen};
+$('qid').textContent='01　/　LibriSpeech　/　'+D.pairs[0].id;
+const meanings={'原音':'LibriSpeech 参考语音，未加水印。点击其他版本可从相同位置继续试听。','VoiceMark':'SpeechTokenizer 加入水印特征后重建。音质变化同时包含编码重建和嵌入水印两部分。','SpeechTokenizer':'冻结的原始编解码器重建，没有加入水印。与 VoiceMark 对比可以观察嵌入带来的变化。','AudioSeal':'直接向原始波形添加 16 位水印。','EnCodec':'原音经 24 kHz、6 kbps 神经编解码器重建，没有加入水印。'};
+function quality(k,start){qKey=k;on($('qlab'),Object.keys(qSamples).indexOf(k));$('qnote').textContent=meanings[k];loadAudio(qSamples[k],'q',start,start?a.currentTime:0)}
+for(const k in qSamples){const b=document.createElement('button');b.textContent=k;b.onclick=()=>quality(k,true);$('qlab').append(b)}
+const q=D.full.VoiceMark;
+$('qfull').textContent='VoiceMark 的 PESQ 比无水印重建低 '+fix(D.qa.libri32.SpeechTokenizer[0]-D.qa.libri32.VoiceMark[0],2)+' 分（LibriSpeech）和 '+fix(D.qa.vctk12.SpeechTokenizer[0]-D.qa.vctk12.VoiceMark[0],2)+' 分（VCTK）。此处未采集人工评分。';
+const papers=[
+ ['表 1 · VoiceMark',['克隆器','比特 ACC ↑','归属 FAR ↓'],[['CosyVoice','96.4%','11.2%'],['F5-TTS','97.9%','7.0%'],['MaskGCT','95.7%','14.1%']],'论文在 VCTK 和 LibriSpeech 上评估。上表为论文原值，ACC 一列衡量逐比特准确率。'],
+ ['表 2 · CosyVoice',['变体','ACC ↑','FAR ↓'],[['完整模型','96.4%','11.2%'],['AS 嵌入 + VM 解码','66.3%','90.6%'],['去除 VAD 损失','47.8%','98.0%'],['去除数据增强','62.6%','92.4%']],'论文通过重新训练变体评估各组件的作用。本次使用公开权重，未重训这些变体。'],
+ ['表 3 · 音质',['方法','PESQ','SI-SNR','STOI','SMOS'],[['VoiceMark','2.20','2.01','0.89','4.25'],['SpeechTokenizer','2.58','1.64','0.89','4.63'],['EnCodec','1.62','−0.62','0.80','2.21'],['AudioSeal','4.32','26.69','0.99','4.67']],'SMOS 仅列论文均值。作者组织 15 位听众评价 40 条样本，现场试听不能代替这项实验。']
+];
+switches('refSwitch',i=>{const s=papers[i];$('paperTitle').textContent=s[0];$('paper').innerHTML=table(s[1],s[2]);$('paperNote').textContent=s[3]});
+$('limits').innerHTML=[
+ ['直接检测','在 LibriSpeech 上读对 '+D.base.correct+' / '+D.base.bits+' 位，VCTK 子集读对 '+D.vctk.correct+' / '+D.vctk.bits+' 位。'+(D.scale?'扩展集另测 '+D.scale.overall.n+' / 4600 条。':'')],
+ ['更换克隆模型后的比特恢复','F5-TTS '+D.clone.correct+' / '+D.clone.bits+' 位。'+Object.entries(D.extra).map(([k,x])=>k+' '+x.correct+' / '+x.bits+' 位。').join('')],
+ ['朗读与归属分开看',(D.textchecks.CosyVoice?'句式组的水印克隆词错率降至 F5 '+fmt(D.audits.sentence['F5-TTS 水印提示'].edits/132,2)+'、CosyVoice '+fmt(D.audits.sentence['CosyVoice 水印提示'].edits/132,2)+'。后者只找回 '+D.textchecks.CosyVoice.exact+'/8 个完整编号。':D.textchecks['F5-TTS']?'F5 调整文本后词错率降至 '+fmt(D.audits.sentence['F5-TTS 水印提示'].edits/132,2)+'。':'')+'每种模型仅测 8 对，原始清单未公开。']
+].map((s,j)=>'<div class="item"><i>0'+(j+1)+'</i><div><b>'+s[0]+'</b><p>'+s[1]+'</p></div></div>').join('');
+const fig=D.figure3,fp=Object.entries(fig.panels),fimgs=[];let scanning=0;
+$('fid').textContent=fig.id+'　·　'+fix(fig.seconds,2)+' s';
+function lens(){const t=Number($('flens').value)/1000;$('ft').textContent=fix(t*fig.seconds,2)+' s';
+ fp.forEach(([name,item],j)=>{const v=item.trace[Math.min(item.trace.length-1,Math.floor(t*item.trace.length))];$('fline'+j).style.left=t*100+'%';$('fval'+j).textContent=fix(v,3);$('fval'+j).style.color=v>.5?'var(--hot)':'var(--ink)'})}
+function stopScan(){cancelAnimationFrame(scanning);scanning=0;$('scan').textContent='自动扫读'}
+function drawFigure(){fp.forEach(([name,item],j)=>{const [g,w,h]=ctxFor('fmap'+j);g.drawImage(fimgs[j],0,12,w,h-12);const n=item.trace.length;item.trace.forEach((v,i)=>{const p=v<.5?[61,125,227]:[238,231,226],q=v<.5?[238,231,226]:[248,72,54],r=v<.5?v*2:v*2-1;g.fillStyle='rgb('+p.map((b,k)=>Math.round(b+(q[k]-b)*r)).join(',')+')';g.fillRect(i*w/n,0,w/n+.5,9)})});lens()}
+fp.forEach(([name,item],j)=>{
+ const row=document.createElement('div');row.className='frow';
+ row.innerHTML='<b>'+(name==='Original'?'原音':name)+'<small>'+fix(item.score,4)+'</small></b><div class="ftrack"><canvas id="fmap'+j+'" aria-label="'+name+' Mel 频谱"></canvas><i id="fline'+j+'"></i></div><output id="fval'+j+'"></output>';$('figure').append(row);
+ const raw=atob(item.mel),off=document.createElement('canvas');off.width=raw.length/80;off.height=80;
+ const g=off.getContext('2d'),img=g.createImageData(off.width,80),pal=[[9,12,24],[30,28,60],[83,59,136],[161,101,182],[245,137,112],[255,219,141],[255,252,225]];
+ for(let i=0;i<raw.length;i++){const f=raw.charCodeAt(i)/255*6,k=Math.min(5,Math.floor(f)),p=(i%off.width+(79-Math.floor(i/off.width))*off.width)*4;for(let c=0;c<3;c++)img.data[p+c]=pal[k][c]+(pal[k+1][c]-pal[k][c])*(f-k);img.data[p+3]=255}
+ g.putImageData(img,0,0);fimgs.push(off);
+ const cv=$('fmap'+j);cv.onpointerdown=cv.onpointermove=e=>{if(scanning&&e.type==='pointermove')return;stopScan();const r=cv.getBoundingClientRect();$('flens').value=Math.round(1000*(e.clientX-r.left)/r.width);lens()}
+});
+$('flens').oninput=()=>{stopScan();lens()};
+$('scan').onclick=()=>{if(scanning){stopScan();return}const start=performance.now();$('scan').textContent='暂停';function loop(t){const pos=Math.max(0,(t-start)/fig.seconds);$('flens').value=pos;lens();if(pos<1000)scanning=requestAnimationFrame(loop);else stopScan()}scanning=requestAnimationFrame(loop)};
+motion();go(0);
+(()=>{
+const publicRules={"all":{"clean_fp":1082,"clean_reject":3518,"marked_ok":4491,"marked_wrong":109,"neg_exact10":1,"neg_public10":483,"neg_score":1108},"libri":{"clean_fp":912,"clean_reject":1688,"marked_ok":2510,"marked_wrong":90,"neg_exact10":1,"neg_public10":416,"neg_score":929},"vctk":{"clean_fp":170,"clean_reject":1830,"marked_ok":1981,"marked_wrong":19,"neg_exact10":0,"neg_public10":67,"neg_score":179}};
+const modal=$('plusBox'), R={"primary":{"metrics":{"score01":{"ok":4600,"wrong":0,"miss":0,"fp":1108},"score50":{"ok":2985,"wrong":0,"miss":1615,"fp":92},"exact":{"ok":4368,"wrong":0,"miss":232,"fp":0},"one":{"ok":4417,"wrong":7,"miss":176,"fp":21}},"diagnostics":{"low_exact":1595,"bit_errors":222,"collision":10},"fp_speakers":92},"corpora":{"vctk":{"metrics":{"score01":{"ok":2000,"wrong":0,"miss":0,"fp":179},"score50":{"ok":586,"wrong":0,"miss":1414,"fp":0},"exact":{"ok":1965,"wrong":0,"miss":35,"fp":0},"one":{"ok":1972,"wrong":0,"miss":28,"fp":0}},"diagnostics":{"low_exact":1399,"bit_errors":29,"collision":6},"fp_speakers":57},"libri":{"metrics":{"score01":{"ok":2600,"wrong":0,"miss":0,"fp":929},"score50":{"ok":2399,"wrong":0,"miss":201,"fp":92},"exact":{"ok":2403,"wrong":0,"miss":197,"fp":0},"one":{"ok":2445,"wrong":7,"miss":148,"fp":21}},"diagnostics":{"bit_errors":193,"low_exact":196,"collision":4},"fp_speakers":35}},"case_high":{"corpus":"libri","bank":14,"position":63,"id":"8455-210777-0039","speaker":"8455","bits":"0010010101110101","clean_prediction":"0010101001110001","clean_score":0.8277918100357056,"prediction":"0010010101110101","score":0.8710488080978394,"score01_neg":"false_accept","score50_neg":"false_accept","exact_neg":"reject","one_neg":"reject","neg_min_distance":3,"neg_ties":1,"score01_pos":"pass","score50_pos":"pass","exact_pos":"correct","one_pos":"correct","pos_min_distance":0,"pos_ties":1,"neg_nearest_id":"8230-279154-0004","pos_nearest_id":"8455-210777-0039"},"case_low":{"corpus":"vctk","bank":10,"position":85,"id":"p308_391","speaker":"p308","bits":"1011011101010100","clean_prediction":"0101001111111110","clean_score":1.1619897122727707e-05,"prediction":"1011011101010100","score":0.12040174007415771,"score01_neg":"reject","score50_neg":"reject","exact_neg":"reject","one_neg":"reject","neg_min_distance":3,"neg_ties":2,"score01_pos":"pass","score50_pos":"reject","exact_pos":"correct","one_pos":"correct","pos_min_distance":0,"pos_ties":1,"neg_nearest_id":"","pos_nearest_id":"p308_391"},"replicates":30,"shuffle_min_median_max":{"exact_fp":[0,1.0,6],"exact_ok":[4364,4372.5,4377],"exact_wrong":[0,0.0,2],"exact_miss":[223,227.0,236],"one_fp":[17,27.0,37],"one_ok":[4415,4422.5,4427],"one_wrong":[2,5.0,9],"one_miss":[166,173.0,181]},"clones":{"f5_8":{"correct":8,"wrong":0,"fp":0,"pass01":8,"pass01clean":3},"cosy8":{"correct":0,"wrong":0,"fp":0,"pass01":8,"pass01clean":2},"mask8":{"correct":8,"wrong":0,"fp":0,"pass01":8,"pass01clean":4},"sentences/cosy8":{"correct":0,"wrong":0,"fp":0,"pass01":8,"pass01clean":3}}}, methods=['score01','score50','exact','one'];
+let groupId=0,policy=2,source=null,output=null,ready=false,working=false,urlIn,urlOut;
+const paint=()=>{
+ const group=[R.primary,R.corpora.libri,R.corpora.vctk][groupId], n=[4600,2600,2000][groupId], key=methods[policy],m=group.metrics[key], strict=policy>1;
+ on($('strata'),groupId);on($('ruleOptions'),policy);
+ $('keepLabel').textContent=strict?'来源认对':'水印通过';
+ for(const [id,num] of [['false',m.fp],['kept',m.ok],['lost',m.miss]]){
+  $(id+'N').textContent=num.toLocaleString('en-US');const b=$(id==='kept'?'keepBar':id+'Bar');b.max=n;b.value=num
+ }
+ $('expNote').textContent='当前语料含 '+n+' 条原音和 '+n+' 条水印音。'+(strict?
+ '先看分数是否达到 0.01，再核对本组登记表。'+(policy===2?'只接收唯一全匹配。':'允许相差一位，并列拒绝。')+'另有 '+m.wrong+' 条水印音误归给其他录音。':
+ '只按分数判断有无水印，不分配来源。漏检中有 '+(policy?group.diagnostics.low_exact:0)+' 条其实读对了全部 16 位。');
+ const pub=publicRules[['all','libri','vctk'][groupId]];
+ $('pubMsg').textContent='作者预设表（10 个编号）　原音误收 '+pub.neg_public10+' 条 → 唯一全匹配 '+pub.neg_exact10+' 条。模拟项目表（各 100 个编号）　作者判据误收 '+pub.clean_fp+' 条原音、认对 '+pub.marked_ok+' 条水印音、错认 '+pub.marked_wrong+' 条。严格规则对应为 '+group.metrics.exact.fp+'、'+group.metrics.exact.ok+'、'+group.metrics.exact.wrong+' 条。';
+ $('pairHint').textContent='同一规则看高分原音和低分水印音，切换上面的判据比较。';
+ $('caseRows').replaceChildren();
+ for(const [row,prefix,label] of [[R.case_high,'neg','原音'],[R.case_low,'pos','水印']]){
+  const tr=document.createElement('div'),s=row[prefix==='neg'?'clean_score':'score'];
+  const result=({correct:'来源正确',pass:'通过',false_accept:'误收',reject:prefix==='pos'?'拒绝水印':'拒绝原音',wrong:'错认'})[row[key+'_'+prefix]];
+  for(const v of [label+' · '+row.id,'分数 '+s.toFixed(3),'最近差 '+row[prefix+'_min_distance']+' 位',result]){
+   const x=document.createElement('span');x.textContent=v;tr.appendChild(x)
+  }
+  tr.lastChild.className=['误收','拒绝水印','错认'].includes(result)?'orange':'mint';$('caseRows').appendChild(tr)
+ }
+ const a=R.shuffle_min_median_max;
+ $('shuffleHint').textContent='全体样本按语料重新分组 '+R.replicates+' 次，唯一全匹配误收 '+a.exact_fp[0]+' 至 '+a.exact_fp[2]+' 条原音。以上为已保存预测的复算，分组不同于检测页的随机候选库。'
+};
+[...$('ruleOptions').children].forEach((b,i)=>b.onclick=()=>{policy=i;paint()});
+[...$('strata').children].forEach((b,i)=>b.onclick=()=>{groupId=i;paint()});
+const fileMode=location.protocol==='file:';
+function controls(){
+ for(const id of ['putWM','readWM','takeSample','sendFile','expectedBits','whatModel','regCodes','retest'])$(id).disabled=working||!ready;
+ $('regDetails').hidden=$('whatModel').value!=='VoiceMark';
+}
+function clearResult(){
+ $('got').hidden=true;output=null;
+ if(urlOut){$('playOut').pause();$('playOut').removeAttribute('src');URL.revokeObjectURL(urlOut);urlOut=null}
+ $('liveNote').textContent=source?'已载入输入。请选择写入或检测。处理期间请等待。':'请选择录音或使用样音。只处理获得授权的语音，输入传到当前推理服务。'
+}
+function setFile(f){
+ if(urlIn)URL.revokeObjectURL(urlIn);
+ source=f;clearResult();
+ if(f){urlIn=URL.createObjectURL(f);$('previewIn').src=urlIn}
+ else $('previewIn').removeAttribute('src')
+}
+function show(which){
+ a.pause();$('previewIn').pause();$('playOut').pause();
+ const mode=which==='live';$('livePanel').hidden=!mode;$('benchPanel').hidden=mode;
+ $('plusTitle').textContent=mode?'写入与检测':'登记编号能减少误报吗？';
+ if(!modal.open)modal.showModal();modal.scrollTop=0;
+ if(!mode){paint();return}
+ if(fileMode){
+  $('status').textContent='当前为离线回放。要处理新录音，请在项目目录按 README 准备权重，执行 python -B code/live.py ，再从 http://127.0.0.1:7860/ 打开本页。';controls();return
+ }
+ $('status').textContent='正在检查服务…';controls();
+ fetch('/api/health').then(v=>v.json()).then(info=>{
+   ready=true;
+   for(const opt of $('whatModel').options)opt.disabled=!info.available.includes(opt.value);
+   $('status').textContent='推理服务已连接　·　'+info.available.join(' / ')+'　·　首次加载需要等待。';controls()
+ }).catch(()=>{ready=false;$('status').textContent='未连接到推理服务。请按 README 启动 code/live.py 后从服务地址进入。';controls()})
+}
+$('closePlus').onclick=()=>modal.close();
+modal.onclose=()=>{$('previewIn').pause();$('playOut').pause()};
+$('openBench').onclick=$('fromLive').onclick=()=>show('bench');
+$('openLive').onclick=$('fromBench').onclick=()=>show('live');
+$('sendFile').onchange=e=>setFile(e.target.files[0]||null);
+$('takeSample').onclick=async()=>{try{const f=await fetch('/api/sample');if(!f.ok)throw Error();$('sendFile').value='';setFile(await f.blob());$('liveNote').textContent='已载入 5 秒样音。'}catch(e){$('liveNote').textContent='样音读取失败。请检查服务。'}};
+$('whatModel').onchange=()=>{controls();clearResult()};
+$('expectedBits').oninput=$('regCodes').oninput=clearResult;
+$('retest').onclick=()=>{const f=output;$('sendFile').value='';setFile(f);$('liveNote').textContent='水印 WAV 已成为输入。请点“仅检测输入”复核。'};
+async function run(act){
+ if(!ready||working)return;
+ const expect=$('expectedBits').value.trim(),method=$('whatModel').value,bank=method==='VoiceMark'?$('regCodes').value.trim().split(/\s+/).filter(Boolean):[];
+ clearResult();
+ if(!source){$('liveNote').textContent='请先上传 WAV 或选择样音。';return}
+ if((act==='embed'||expect)&&!/^[01]{16}$/.test(expect)){ $('liveNote').textContent='请输入 16 位二进制编号。';return }
+ if(bank.length>100||bank.some(w=>!/^[01]{16}$/.test(w))){$('liveNote').textContent='请核对登记表，最多 100 个 16 位编号。';return}
+ working=true;controls();$('liveNote').textContent='正在用 '+method+' 处理录音，请勿重复点击。';
+ try{
+  const reply=await fetch('/api/process',{method:'POST',headers:{'X-VM-Client':'1','X-Method':method,'X-Expected':expect,'X-Action':act,'X-Bank':bank.join(' '),'Content-Type':'audio/wav'},body:source});
+  const d=await reply.json();
+  if(!reply.ok)throw Error(d.error||'处理失败');
+  $('liveNote').textContent=method+'　·　'+(act==='embed'?'写入后从 WAV 回读':'直接检测输入')+'　·　'+d.input_seconds+' 秒';
+  $('liveBits').textContent=d.bits?d.bits.match(/.{4}/g).join(' '):'未返回编号';
+  $('liveResult').textContent=(d.score==null?'无独立分数':'分数 '+d.score.toFixed(4))+(d.correct==null?'':'　·　读对 '+d.correct+' / 16 位')+
+     (d.registry_row===null?'':d.registry_row?'　·　登记表第 '+d.registry_row+' 行唯一匹配':'　·　未通过唯一登记核验');
+  $('got').hidden=false;$('newAudio').hidden=!d.wav_base64;
+  if(d.wav_base64){
+   output=new Blob([Uint8Array.from(atob(d.wav_base64),v=>v.charCodeAt(0))],{type:'audio/wav'});urlOut=URL.createObjectURL(output);
+   $('playOut').src=urlOut;$('saveOut').href=urlOut;$('saveOut').download=method+'_marked.wav'
+  }
+ }catch(e){$('liveNote').textContent='操作失败。'+e.message}
+ finally{working=false;controls()}
+}
+$('putWM').onclick=()=>run('embed');$('readWM').onclick=()=>run('detect');
+controls();
+})();
+</script></body></html>

@@ -1,0 +1,366 @@
+{
+  "source": {
+    "complete": true,
+    "samples": 32,
+    "rows": 96,
+    "results_sha256": "1b3c7e4ca1cda8c7fc0d59399fd10bf08d29d32555bdc4af3016c66a0d22aae3",
+    "protocol_sha256": "66b1e8c07693cbde7b18ff28f1091ca8f8d97895a9afd74a243f3d79c1ca1863"
+  },
+  "code": "0b626812e59ed9f3a86212e033dd8a5b353c0be05d13061ea67f4e1edb2b15fa",
+  "repo": "26f6883110181f1dbfe95c70a7c7dbaf4de5f42a",
+  "models": {
+    "repo": "Amphion/MaskGCT",
+    "revision": "265c6cef07625665d0c28d2faafb1415562379dc",
+    "files": [
+      {
+        "rfilename": "acoustic_codec/model.safetensors",
+        "blobId": "306267d4dc7d662906366f3c7fc53b60824f9095",
+        "size": 170172536,
+        "lfs": {
+          "sha256": "2be0eb4c6a526c666584cb0c6ad9dce96e7b29752a39e113249a7e65e17d97d9",
+          "size": 170172536,
+          "pointerSize": 134
+        }
+      },
+      {
+        "rfilename": "acoustic_codec/model_1.safetensors",
+        "blobId": "7fdcfcb3e721cf8d61f0f333709840cba7bc12a3",
+        "size": 512832144,
+        "lfs": {
+          "sha256": "9dbacf8050a4b0d7948eb4224fdc7c61dfe9cb7876d8f32560b93727358256a5",
+          "size": 512832144,
+          "pointerSize": 134
+        }
+      },
+      {
+        "rfilename": "s2a_model/s2a_model_1layer/model.safetensors",
+        "blobId": "ee3240e3acc71e623a3f374e23c1594cebc3ba4e",
+        "size": 1321418200,
+        "lfs": {
+          "sha256": "4d5880e467cb82cac502c6122df2b1242c721c46b8f769161d5f64cf65d9e71c",
+          "size": 1321418200,
+          "pointerSize": 135
+        }
+      },
+      {
+        "rfilename": "s2a_model/s2a_model_full/model.safetensors",
+        "blobId": "1cb2074790347ed6fe7a07aaca4ef0f73e2d1bf1",
+        "size": 1413786096,
+        "lfs": {
+          "sha256": "27518b0ffae8afdeec8d9b6102868ced38d2a93477eb992d381c188383e78cfa",
+          "size": 1413786096,
+          "pointerSize": 135
+        }
+      },
+      {
+        "rfilename": "semantic_codec/model.safetensors",
+        "blobId": "d8fb89f71594050e263aed319b2440b362e2eeef",
+        "size": 177183712,
+        "lfs": {
+          "sha256": "ec947271175d8cad75ec37e83aa487e27c97a0f72a303393772da5ffa84bddf2",
+          "size": 177183712,
+          "pointerSize": 134
+        }
+      },
+      {
+        "rfilename": "t2s_model/model.safetensors",
+        "blobId": "3b06deaa1ae77c1a72d8a2ab060a8598e6e36a3d",
+        "size": 2985622968,
+        "lfs": {
+          "sha256": "543156edd53f533572b751ca2e179c498b51fe96bb8a181e82e31b5ef455230e",
+          "size": 2985622968,
+          "pointerSize": 135
+        }
+      }
+    ]
+  },
+  "frontend": {
+    "repo": "facebook/w2v-bert-2.0",
+    "revision": "da985ba0987f70aaeb84a80f2851cfac8c697a7b",
+    "files": [
+      {
+        "rfilename": "config.json",
+        "blobId": "a383a594dac18459628cd2837168cd276342a31a",
+        "size": 1874
+      },
+      {
+        "rfilename": "model.safetensors",
+        "blobId": "cb7c6d08fe4cc20b2748c5525de64964d50190fa",
+        "size": 2322063736,
+        "lfs": {
+          "sha256": "eb890c9660ed6e3414b6812e27257b8ce5454365d5490d3ad581ea60b93be043",
+          "size": 2322063736,
+          "pointerSize": 135
+        }
+      },
+      {
+        "rfilename": "preprocessor_config.json",
+        "blobId": "5db61951cdf5edab6337fd84ee619500c27aaa3d",
+        "size": 275
+      }
+    ]
+  },
+  "device": "cpu",
+  "rows": [
+    {
+      "key": "Original_4507-16021-0051",
+      "id": "4507-16021-0051",
+      "method": "Original",
+      "speaker": "4507",
+      "prompt": "audio/4507-16021-0051/original.wav",
+      "prompt_sha256": "309a30432a9bc315743a0ae13c442f306c674a444c356be3e1b18af6edb71363",
+      "ref_text": "IN THIS WORLD EVIDENTLY THE VESTIBULE OF ANOTHER THERE ARE NO FORTUNATE",
+      "target_text": "BUT NOW HERE IS A SUBJECT OF WHICH YOU WILL WONDER AT FIRST WHY TURNER DREW IT AT ALL",
+      "tts_seed": 3908163568,
+      "watermark": "1011000010011111",
+      "audio": "Original_4507-16021-0051.wav",
+      "positive": false,
+      "sample_rate": 24000
+    },
+    {
+      "key": "VoiceMark_4507-16021-0051",
+      "id": "4507-16021-0051",
+      "method": "VoiceMark",
+      "speaker": "4507",
+      "prompt": "audio/4507-16021-0051/wm_identity.wav",
+      "prompt_sha256": "0154e24d170bf88c1e9f5388e5ab0fb41ab6328268f8e8e4db87826197f216b5",
+      "ref_text": "IN THIS WORLD EVIDENTLY THE VESTIBULE OF ANOTHER THERE ARE NO FORTUNATE",
+      "target_text": "BUT NOW HERE IS A SUBJECT OF WHICH YOU WILL WONDER AT FIRST WHY TURNER DREW IT AT ALL",
+      "tts_seed": 3908163568,
+      "watermark": "1011000010011111",
+      "audio": "VoiceMark_4507-16021-0051.wav",
+      "positive": true,
+      "sample_rate": 24000
+    },
+    {
+      "key": "Original_2300-131720-0041",
+      "id": "2300-131720-0041",
+      "method": "Original",
+      "speaker": "2300",
+      "prompt": "audio/2300-131720-0041/original.wav",
+      "prompt_sha256": "dda49b3e4f87f895ff5bfdd01a7f3376eeff8f442e6d2b491d428eccbc3f3ee9",
+      "ref_text": "WE HAD METERS IN WHICH THERE WERE TWO BOTTLES OF LIQUID",
+      "target_text": "A WORD SHOULD NOW BE SAID ABOUT THE ORIGIN OF LUTHER'S COMMENTARY ON GALATIANS",
+      "tts_seed": 2199289212,
+      "watermark": "0000100001000001",
+      "audio": "Original_2300-131720-0041.wav",
+      "positive": false,
+      "sample_rate": 24000
+    },
+    {
+      "key": "VoiceMark_2300-131720-0041",
+      "id": "2300-131720-0041",
+      "method": "VoiceMark",
+      "speaker": "2300",
+      "prompt": "audio/2300-131720-0041/wm_identity.wav",
+      "prompt_sha256": "c5cc78b056f698d2f6f9e23957eb634916c3247cc9f803ba50692d86a2ea6205",
+      "ref_text": "WE HAD METERS IN WHICH THERE WERE TWO BOTTLES OF LIQUID",
+      "target_text": "A WORD SHOULD NOW BE SAID ABOUT THE ORIGIN OF LUTHER'S COMMENTARY ON GALATIANS",
+      "tts_seed": 2199289212,
+      "watermark": "0000100001000001",
+      "audio": "VoiceMark_2300-131720-0041.wav",
+      "positive": true,
+      "sample_rate": 24000
+    },
+    {
+      "key": "Original_2094-142345-0048",
+      "id": "2094-142345-0048",
+      "method": "Original",
+      "speaker": "2094",
+      "prompt": "audio/2094-142345-0048/original.wav",
+      "prompt_sha256": "4562983604301f004e606c72da855d3d9de0cda2cfacf328f2594edcf0fd2195",
+      "ref_text": "SAID CAPTAIN DONNITHORNE SEATING HIMSELF WHERE HE COULD SEE ALONG THE SHORT PASSAGE TO THE OPEN DAIRY DOOR",
+      "target_text": "SLOW TO WORLD GREETINGS QUICK WITH ITS O LIST WHEN THE ANGELS SPEAK",
+      "tts_seed": 2123116171,
+      "watermark": "1100011110111010",
+      "audio": "Original_2094-142345-0048.wav",
+      "positive": false,
+      "sample_rate": 24000
+    },
+    {
+      "key": "VoiceMark_2094-142345-0048",
+      "id": "2094-142345-0048",
+      "method": "VoiceMark",
+      "speaker": "2094",
+      "prompt": "audio/2094-142345-0048/wm_identity.wav",
+      "prompt_sha256": "b1363b84a99e617d34c0fbc6e98043ccd7854e1ef41f2391203d9881999a6b22",
+      "ref_text": "SAID CAPTAIN DONNITHORNE SEATING HIMSELF WHERE HE COULD SEE ALONG THE SHORT PASSAGE TO THE OPEN DAIRY DOOR",
+      "target_text": "SLOW TO WORLD GREETINGS QUICK WITH ITS O LIST WHEN THE ANGELS SPEAK",
+      "tts_seed": 2123116171,
+      "watermark": "1100011110111010",
+      "audio": "VoiceMark_2094-142345-0048.wav",
+      "positive": true,
+      "sample_rate": 24000
+    },
+    {
+      "key": "Original_8555-284449-0020",
+      "id": "8555-284449-0020",
+      "method": "Original",
+      "speaker": "8555",
+      "prompt": "audio/8555-284449-0020/original.wav",
+      "prompt_sha256": "cc16780b56c2b7e254aba2fa19eceae36125c8a9283ff3203cf54b7ffffc92f1",
+      "ref_text": "THE COMBINED BANDS OF BOTH THE COUNTRIES PLAYED THE MUSIC AND A FINE SUPPER WAS SERVED",
+      "target_text": "VERY CAREFULLY THE MAGICIAN REMOVED THIS POWDER PLACING IT ALL TOGETHER IN A GOLDEN DISH WHERE HE MIXED IT WITH A GOLDEN SPOON",
+      "tts_seed": 1703553473,
+      "watermark": "0100110110100010",
+      "audio": "Original_8555-284449-0020.wav",
+      "positive": false,
+      "sample_rate": 24000
+    },
+    {
+      "key": "VoiceMark_8555-284449-0020",
+      "id": "8555-284449-0020",
+      "method": "VoiceMark",
+      "speaker": "8555",
+      "prompt": "audio/8555-284449-0020/wm_identity.wav",
+      "prompt_sha256": "f4edb4c518352b56745072abf4b976a4e6c3a5977975e1277afde8c09ad7f243",
+      "ref_text": "THE COMBINED BANDS OF BOTH THE COUNTRIES PLAYED THE MUSIC AND A FINE SUPPER WAS SERVED",
+      "target_text": "VERY CAREFULLY THE MAGICIAN REMOVED THIS POWDER PLACING IT ALL TOGETHER IN A GOLDEN DISH WHERE HE MIXED IT WITH A GOLDEN SPOON",
+      "tts_seed": 1703553473,
+      "watermark": "0100110110100010",
+      "audio": "VoiceMark_8555-284449-0020.wav",
+      "positive": true,
+      "sample_rate": 24000
+    },
+    {
+      "key": "Original_237-134500-0016",
+      "id": "237-134500-0016",
+      "method": "Original",
+      "speaker": "237",
+      "prompt": "audio/237-134500-0016/original.wav",
+      "prompt_sha256": "3a0b1dfbabc90998467d18581117e88918c47e0b3cb214590c89c5e7bebc7745",
+      "ref_text": "I DON'T KNOW ALL OF THEM BUT I KNOW LINDENS ARE",
+      "target_text": "SAID CAPTAIN DONNITHORNE SEATING HIMSELF WHERE HE COULD SEE ALONG THE SHORT PASSAGE TO THE OPEN DAIRY DOOR",
+      "tts_seed": 3899099731,
+      "watermark": "0000010100001001",
+      "audio": "Original_237-134500-0016.wav",
+      "positive": false,
+      "sample_rate": 24000
+    },
+    {
+      "key": "VoiceMark_237-134500-0016",
+      "id": "237-134500-0016",
+      "method": "VoiceMark",
+      "speaker": "237",
+      "prompt": "audio/237-134500-0016/wm_identity.wav",
+      "prompt_sha256": "808b150a1123aaa62474a844622ff00d06283db698d084949cfac19b1d853618",
+      "ref_text": "I DON'T KNOW ALL OF THEM BUT I KNOW LINDENS ARE",
+      "target_text": "SAID CAPTAIN DONNITHORNE SEATING HIMSELF WHERE HE COULD SEE ALONG THE SHORT PASSAGE TO THE OPEN DAIRY DOOR",
+      "tts_seed": 3899099731,
+      "watermark": "0000010100001001",
+      "audio": "VoiceMark_237-134500-0016.wav",
+      "positive": true,
+      "sample_rate": 24000
+    },
+    {
+      "key": "Original_1284-1181-0011",
+      "id": "1284-1181-0011",
+      "method": "Original",
+      "speaker": "1284",
+      "prompt": "audio/1284-1181-0011/original.wav",
+      "prompt_sha256": "328767843180b5b225b3ad0bce20ead3f3c5c890ad8fbf4c341d5374a892f23a",
+      "ref_text": "VERY CAREFULLY THE MAGICIAN REMOVED THIS POWDER PLACING IT ALL TOGETHER IN A GOLDEN DISH WHERE HE MIXED IT WITH A GOLDEN SPOON",
+      "target_text": "THIS IS THE EXPLANATION OF THE SHALLOWS WHICH ARE FOUND IN THAT PART OF THE ATLANTIC OCEAN",
+      "tts_seed": 3052828866,
+      "watermark": "1101011011000110",
+      "audio": "Original_1284-1181-0011.wav",
+      "positive": false,
+      "sample_rate": 24000
+    },
+    {
+      "key": "VoiceMark_1284-1181-0011",
+      "id": "1284-1181-0011",
+      "method": "VoiceMark",
+      "speaker": "1284",
+      "prompt": "audio/1284-1181-0011/wm_identity.wav",
+      "prompt_sha256": "723731e8791e20bdfb5f1774dd617078e896ee0b773b2a5a24b0af131c75e557",
+      "ref_text": "VERY CAREFULLY THE MAGICIAN REMOVED THIS POWDER PLACING IT ALL TOGETHER IN A GOLDEN DISH WHERE HE MIXED IT WITH A GOLDEN SPOON",
+      "target_text": "THIS IS THE EXPLANATION OF THE SHALLOWS WHICH ARE FOUND IN THAT PART OF THE ATLANTIC OCEAN",
+      "tts_seed": 3052828866,
+      "watermark": "1101011011000110",
+      "audio": "VoiceMark_1284-1181-0011.wav",
+      "positive": true,
+      "sample_rate": 24000
+    },
+    {
+      "key": "Original_3575-170457-0010",
+      "id": "3575-170457-0010",
+      "method": "Original",
+      "speaker": "3575",
+      "prompt": "audio/3575-170457-0010/original.wav",
+      "prompt_sha256": "992fbe3c9a91d39dfc9c40293a9bde16cbb243319696a798bb8312d58df5227c",
+      "ref_text": "I AM NOT DEPRECIATING IT WHEN I SAY THAT IN THESE TIMES IT IS NOT RARE",
+      "target_text": "IF THE COUNT WERE ON BOARD A STRANGE FATALITY WAS BRINGING HIM TO THE PRESENCE OF HIS RIVAL",
+      "tts_seed": 2470133025,
+      "watermark": "0111000110111101",
+      "audio": "Original_3575-170457-0010.wav",
+      "positive": false,
+      "sample_rate": 24000
+    },
+    {
+      "key": "VoiceMark_3575-170457-0010",
+      "id": "3575-170457-0010",
+      "method": "VoiceMark",
+      "speaker": "3575",
+      "prompt": "audio/3575-170457-0010/wm_identity.wav",
+      "prompt_sha256": "2c9e0ce75b3d83ec7a3500c55c6e277cc5d12858fc2072de37718dac46121718",
+      "ref_text": "I AM NOT DEPRECIATING IT WHEN I SAY THAT IN THESE TIMES IT IS NOT RARE",
+      "target_text": "IF THE COUNT WERE ON BOARD A STRANGE FATALITY WAS BRINGING HIM TO THE PRESENCE OF HIS RIVAL",
+      "tts_seed": 2470133025,
+      "watermark": "0111000110111101",
+      "audio": "VoiceMark_3575-170457-0010.wav",
+      "positive": true,
+      "sample_rate": 24000
+    },
+    {
+      "key": "Original_1995-1836-0000",
+      "id": "1995-1836-0000",
+      "method": "Original",
+      "speaker": "1995",
+      "prompt": "audio/1995-1836-0000/original.wav",
+      "prompt_sha256": "2b303566458a45efbdb80d5ac0ba335fbcfd46b7f69643cd3619eecd1d013a39",
+      "ref_text": "THE HON CHARLES SMITH MISS SARAH'S BROTHER WAS WALKING SWIFTLY UPTOWN FROM MISTER EASTERLY'S WALL STREET OFFICE AND HIS FACE WAS PALE",
+      "target_text": "I AM AFRAID THERE ARE NO SIGNS HERE SAID HE",
+      "tts_seed": 4271992589,
+      "watermark": "1000010001011100",
+      "audio": "Original_1995-1836-0000.wav",
+      "positive": false,
+      "sample_rate": 24000
+    },
+    {
+      "key": "VoiceMark_1995-1836-0000",
+      "id": "1995-1836-0000",
+      "method": "VoiceMark",
+      "speaker": "1995",
+      "prompt": "audio/1995-1836-0000/wm_identity.wav",
+      "prompt_sha256": "1eda07d5258f725cc672b048bf9c0d41a84174d288d51e6d277624c3bd32ab00",
+      "ref_text": "THE HON CHARLES SMITH MISS SARAH'S BROTHER WAS WALKING SWIFTLY UPTOWN FROM MISTER EASTERLY'S WALL STREET OFFICE AND HIS FACE WAS PALE",
+      "target_text": "I AM AFRAID THERE ARE NO SIGNS HERE SAID HE",
+      "tts_seed": 4271992589,
+      "watermark": "1000010001011100",
+      "audio": "VoiceMark_1995-1836-0000.wav",
+      "positive": true,
+      "sample_rate": 24000
+    }
+  ],
+  "rng": "reset to same paired seed at each staged forward",
+  "steps": [
+    25,
+    [
+      25,
+      10,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ]
+  ],
+  "cfg": 2.5,
+  "rescale": 0.75
+}

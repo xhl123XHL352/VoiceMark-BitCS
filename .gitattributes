@@ -1,0 +1,2 @@
+# Preserve byte-identical upstream sources, line endings and CSV digests.
+* -text

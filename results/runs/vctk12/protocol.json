@@ -1,0 +1,341 @@
+{
+  "version": 1,
+  "code_sha256": {
+    "__init__.py": "695189ad68f276155844be4e5754a92cb3783b01a574ef65fcff88f9af04465c",
+    "assets.py": "4a99e48c4a15207a797566a6da98a3f8e779d1bd9b12f89451476cabc7b8331c",
+    "attacks.py": "0f806769e336ed71874dde8d52eae6289112812111a61825e63bbcd8c2c2db9d",
+    "clone.py": "47a6d113597abbbbe0b4525bb4d4e8069fe7193190e60bcec56b31b7410dac36",
+    "collect.py": "58dafa97f0552a63e974667cdcb312934bb99270944452a1b7d135142f98cfdf",
+    "common.py": "e2f7cd9c82d227008dd91f63b74f1ce620d7fb7c7964ea7b1dd0d033035fc551",
+    "data.py": "bb4e469d6404348d3696124ce8c305f01179ea392afe05bdf0fda4256e325a0b",
+    "decode_clones.py": "cc1545b4e85b44478157645bd96688c42aec2d852ee2d467dd76a475064084df",
+    "download_data.py": "f0f07a85820c99835fea3a323c8f16102b9efe55bc3f02e4dddb87dfc7580300",
+    "evaluate.py": "a2bdee73db5a78188622ea94b62bd7db38be0b12b7e9dfe323e810661d018a34",
+    "metrics.py": "34db836d6acc6c0f100f00076b6ac587754a2afccd6958ed3152122987af91d0",
+    "model.py": "4fdbfacb6b9ad9b32c44029d07fd8424799f13da9396c0c7c785abd461b2e4e7",
+    "report.py": "f0bd2af96bf44f6bef9f41cec47b0cd04080d9dcfc12660e6564b344c458e051"
+  },
+  "manifest": [
+    {
+      "id": "p281_319",
+      "audio": "data/vctk/flac/p281_319.flac",
+      "watermark": "1100110001101000",
+      "source": "VCTK-0.92-mic1-subset",
+      "speaker": "p281",
+      "duration": 3.0683125,
+      "ref_text": "This may be perfectly innocent.",
+      "offset": 1358611,
+      "flac_sha256": "d7b3d42980055826bd3c37ae6e0dc063ef0b2ee9b4dab2d55d9b4a5edce0ed9e",
+      "target_id": "p286_161",
+      "target_text": "Behind him was his brother.",
+      "audio_sha256": "d7b3d42980055826bd3c37ae6e0dc063ef0b2ee9b4dab2d55d9b4a5edce0ed9e"
+    },
+    {
+      "id": "p281_328",
+      "audio": "data/vctk/flac/p281_328.flac",
+      "watermark": "0111001101110001",
+      "source": "VCTK-0.92-mic1-subset",
+      "speaker": "p281",
+      "duration": 2.628125,
+      "ref_text": "The actor has met with Mandela.",
+      "offset": 3623007,
+      "flac_sha256": "5393aae61449da8f361d60f5bfe812b759337830cc6ab694eaa37f4e1d008034",
+      "target_id": "p284_199",
+      "target_text": "After that time, the market itself will set the prices.",
+      "audio_sha256": "5393aae61449da8f361d60f5bfe812b759337830cc6ab694eaa37f4e1d008034"
+    },
+    {
+      "id": "p282_257",
+      "audio": "data/vctk/flac/p282_257.flac",
+      "watermark": "1101111100100010",
+      "source": "VCTK-0.92-mic1-subset",
+      "speaker": "p282",
+      "duration": 3.158541666666667,
+      "ref_text": "There's not much money in cycling.",
+      "offset": 103816110,
+      "flac_sha256": "0169a4f31a8ddc9974c3320574520c32cca1cfecc8dd9904c2a98863685f0230",
+      "target_id": "p281_319",
+      "target_text": "This may be perfectly innocent.",
+      "audio_sha256": "0169a4f31a8ddc9974c3320574520c32cca1cfecc8dd9904c2a98863685f0230"
+    },
+    {
+      "id": "p282_256",
+      "audio": "data/vctk/flac/p282_256.flac",
+      "watermark": "0011110111100010",
+      "source": "VCTK-0.92-mic1-subset",
+      "speaker": "p282",
+      "duration": 5.8920625,
+      "ref_text": "However, the force has not yet received a formal complaint.",
+      "offset": 103350607,
+      "flac_sha256": "aba90c7ba40fc569d10621b2e6a6f6ad12e31e1cf338f7744dd6572e768aeb5b",
+      "target_id": "p285_167",
+      "target_text": "It's hard enough for a father, anyway, and I was forever grateful.",
+      "audio_sha256": "aba90c7ba40fc569d10621b2e6a6f6ad12e31e1cf338f7744dd6572e768aeb5b"
+    },
+    {
+      "id": "p283_280",
+      "audio": "data/vctk/flac/p283_280.flac",
+      "watermark": "1100100101010010",
+      "source": "VCTK-0.92-mic1-subset",
+      "speaker": "p283",
+      "duration": 3.3744791666666667,
+      "ref_text": "After his birthday, Scott was very upset.",
+      "offset": 210712962,
+      "flac_sha256": "af1bc0948fdbbc7e0258b9dd13579c407d5a515b52867e33c5ac4a72b7bf7d67",
+      "target_id": "p282_256",
+      "target_text": "However, the force has not yet received a formal complaint.",
+      "audio_sha256": "af1bc0948fdbbc7e0258b9dd13579c407d5a515b52867e33c5ac4a72b7bf7d67"
+    },
+    {
+      "id": "p283_276",
+      "audio": "data/vctk/flac/p283_276.flac",
+      "watermark": "1110110001101010",
+      "source": "VCTK-0.92-mic1-subset",
+      "speaker": "p283",
+      "duration": 2.519791666666667,
+      "ref_text": "The irony was not lost.",
+      "offset": 209780454,
+      "flac_sha256": "929ecbf95c20cff9377bf039b5885dec0ca3339ce9b141102b4f79580c06f3b7",
+      "target_id": "p281_319",
+      "target_text": "This may be perfectly innocent.",
+      "audio_sha256": "929ecbf95c20cff9377bf039b5885dec0ca3339ce9b141102b4f79580c06f3b7"
+    },
+    {
+      "id": "p284_203",
+      "audio": "data/vctk/flac/p284_203.flac",
+      "watermark": "0000100111101011",
+      "source": "VCTK-0.92-mic1-subset",
+      "speaker": "p284",
+      "duration": 2.0945416666666667,
+      "ref_text": "It had all been arranged.",
+      "offset": 306712648,
+      "flac_sha256": "1ae94703dc9d20e5e90f69c4e2c10e1d4c3d7dac3dd0a504d0071ae561b26d79",
+      "target_id": "p285_171",
+      "target_text": "They might be broken, but they are not defeated.",
+      "audio_sha256": "1ae94703dc9d20e5e90f69c4e2c10e1d4c3d7dac3dd0a504d0071ae561b26d79"
+    },
+    {
+      "id": "p284_199",
+      "audio": "data/vctk/flac/p284_199.flac",
+      "watermark": "0011111001110001",
+      "source": "VCTK-0.92-mic1-subset",
+      "speaker": "p284",
+      "duration": 4.267458333333333,
+      "ref_text": "After that time, the market itself will set the prices.",
+      "offset": 305798141,
+      "flac_sha256": "da0cc077e4d1fcc0f01c7323ee12c795ccf09682ce06d0e4f98618c777bba8bd",
+      "target_id": "p283_276",
+      "target_text": "The irony was not lost.",
+      "audio_sha256": "da0cc077e4d1fcc0f01c7323ee12c795ccf09682ce06d0e4f98618c777bba8bd"
+    },
+    {
+      "id": "p285_171",
+      "audio": "data/vctk/flac/p285_171.flac",
+      "watermark": "0010000010100100",
+      "source": "VCTK-0.92-mic1-subset",
+      "speaker": "p285",
+      "duration": 2.7351041666666664,
+      "ref_text": "They might be broken, but they are not defeated.",
+      "offset": 401182485,
+      "flac_sha256": "4c64e7a08a628824139a48e219bc4734fae430bcaeb05b3065d6c71c5551d281",
+      "target_id": "p282_256",
+      "target_text": "However, the force has not yet received a formal complaint.",
+      "audio_sha256": "4c64e7a08a628824139a48e219bc4734fae430bcaeb05b3065d6c71c5551d281"
+    },
+    {
+      "id": "p285_167",
+      "audio": "data/vctk/flac/p285_167.flac",
+      "watermark": "1010010101011001",
+      "source": "VCTK-0.92-mic1-subset",
+      "speaker": "p285",
+      "duration": 3.7980416666666668,
+      "ref_text": "It's hard enough for a father, anyway, and I was forever grateful.",
+      "offset": 400222685,
+      "flac_sha256": "95db1c587def490f3e4d22b598ad779b2ab024c8ff9a742dac9b923f8c9c3a28",
+      "target_id": "p283_276",
+      "target_text": "The irony was not lost.",
+      "audio_sha256": "95db1c587def490f3e4d22b598ad779b2ab024c8ff9a742dac9b923f8c9c3a28"
+    },
+    {
+      "id": "p286_161",
+      "audio": "data/vctk/flac/p286_161.flac",
+      "watermark": "1000101101111011",
+      "source": "VCTK-0.92-mic1-subset",
+      "speaker": "p286",
+      "duration": 2.4750625,
+      "ref_text": "Behind him was his brother.",
+      "offset": 501100851,
+      "flac_sha256": "e80468cd33c491ec0fb490fcd1087a7148d149a5a597ae5b06b1b6f7de9cd2d5",
+      "target_id": "p283_276",
+      "target_text": "The irony was not lost.",
+      "audio_sha256": "e80468cd33c491ec0fb490fcd1087a7148d149a5a597ae5b06b1b6f7de9cd2d5"
+    },
+    {
+      "id": "p286_157",
+      "audio": "data/vctk/flac/p286_157.flac",
+      "watermark": "0110010100001000",
+      "source": "VCTK-0.92-mic1-subset",
+      "speaker": "p286",
+      "duration": 3.106520833333333,
+      "ref_text": "It opens the door to the Champions League.",
+      "offset": 499854644,
+      "flac_sha256": "2672a48c52b489643c06a3bf01f496a3a83995e34a57534acbdc262b6cae792d",
+      "target_id": "p284_199",
+      "target_text": "After that time, the market itself will set the prices.",
+      "audio_sha256": "2672a48c52b489643c06a3bf01f496a3a83995e34a57534acbdc262b6cae792d"
+    }
+  ],
+  "seed": 2025,
+  "attacks": [
+    "identity"
+  ],
+  "parameters": {
+    "protocol": "a021-light-v1",
+    "sample_rate": 16000,
+    "resample8k": "16000->8000->16000 scipy polyphase",
+    "gain05": 0.5,
+    "gain12": 1.2,
+    "filters": "6th order Butterworth zero-phase",
+    "noise30db": "Gaussian, power SNR 30 dB, per-sample fixed seed",
+    "mp3_64k": "ffmpeg libmp3lame 64 kbps mono"
+  },
+  "quality": "basic",
+  "device": "cpu",
+  "torch": "2.5.1+cpu",
+  "max_seconds": 30,
+  "assets": {
+    "repo": "haiyunli/VoiceMark",
+    "repo_type": "space",
+    "revision": "a22fdf3a853d75ef0b7ca0096c90a5cd8ffef274",
+    "files": [
+      {
+        "path": "README.md",
+        "size": 310,
+        "git_blob": "892883c05dde4e31fbd21349642716e77f442232"
+      },
+      {
+        "path": "app.py",
+        "size": 5875,
+        "git_blob": "67a22b56d8a18a42cf87a69af18d291ded4639f7"
+      },
+      {
+        "path": "audios/1.wav",
+        "size": 160078,
+        "sha256": "cb97a4d6a89ce3cfff4d504de24ef4d79658cc68cc765da7c905b30ecb5e9f1d"
+      },
+      {
+        "path": "audios/2.wav",
+        "size": 152078,
+        "sha256": "d5cf698739bad50c02ab96375bed49594a0b1a4421406b6ed10edc432f09dc94"
+      },
+      {
+        "path": "audios/3.wav",
+        "size": 160078,
+        "sha256": "4673c2f94dec181e7603df7564af0778d6589a7d7f4878f30a9c42bdfc2324f7"
+      },
+      {
+        "path": "audios/4.wav",
+        "size": 98750,
+        "sha256": "10c63ef8e2866b7e4b98d15cbbc084da667b350ab4d084f338b656661b619ceb"
+      },
+      {
+        "path": "audios/5.wav",
+        "size": 63072,
+        "sha256": "049b7061915306d541d2d8c059c6c9599502997562bc32120f16a873a55e499e"
+      },
+      {
+        "path": "infer.py",
+        "size": 5971,
+        "git_blob": "0a5d0cfe9fea48e7e12659d77d5ca5a6673e758d"
+      },
+      {
+        "path": "models.py",
+        "size": 11678,
+        "git_blob": "c197b7824e64a92834f53810468c5c67534b62d9"
+      },
+      {
+        "path": "requirements.txt",
+        "size": 69,
+        "git_blob": "33ed9c82ae07835a23a7adcf57ea070a741d967b"
+      },
+      {
+        "path": "speechtokenizer/__init__.py",
+        "size": 57,
+        "git_blob": "390bd890dffbf95ce01d141eb5013177dcea468c"
+      },
+      {
+        "path": "speechtokenizer/model.py",
+        "size": 6590,
+        "git_blob": "cec8a020639e1107b283268c70e5305d288da46c"
+      },
+      {
+        "path": "speechtokenizer/modules/__init__.py",
+        "size": 471,
+        "git_blob": "8d61ab031045422c4000cf26388f24d072572089"
+      },
+      {
+        "path": "speechtokenizer/modules/conv.py",
+        "size": 10731,
+        "git_blob": "f37963901118e10bfe009e3c6d27e47be06be7cc"
+      },
+      {
+        "path": "speechtokenizer/modules/lstm.py",
+        "size": 946,
+        "git_blob": "ba669aef7249f84f8944b2f2079bf29ff34235e0"
+      },
+      {
+        "path": "speechtokenizer/modules/norm.py",
+        "size": 843,
+        "git_blob": "19970e0a21ea1c10461cb56d776619dd5f64ff36"
+      },
+      {
+        "path": "speechtokenizer/modules/seanet.py",
+        "size": 14730,
+        "git_blob": "a2456a2c2fee8de888af6138ef121d3b4dde81c9"
+      },
+      {
+        "path": "speechtokenizer/pretrained_model/SpeechTokenizer.pt",
+        "size": 481906997,
+        "sha256": "d04593b6c9a4b475f91ca481141a6ef5b23e6ac112f347dd2b2717f193c1c728"
+      },
+      {
+        "path": "speechtokenizer/pretrained_model/speechtokenizer_hubert_avg_config.json",
+        "size": 905,
+        "git_blob": "fd35d63489d9b631f4bb419fcba5f74d1f76aa40"
+      },
+      {
+        "path": "speechtokenizer/quantization/__init__.py",
+        "size": 271,
+        "git_blob": "bfabe52b8cb6f260cdda6137b34df2f4736bd02f"
+      },
+      {
+        "path": "speechtokenizer/quantization/ac.py",
+        "size": 12953,
+        "git_blob": "f0f3e5dcd385cd273a145effa3f53ce7ccfdc74c"
+      },
+      {
+        "path": "speechtokenizer/quantization/core_vq.py",
+        "size": 13624,
+        "git_blob": "c8f32ab303e884a120863f5e360e2af95c98429f"
+      },
+      {
+        "path": "speechtokenizer/quantization/distrib.py",
+        "size": 4150,
+        "git_blob": "4edc88a532c9cf842bd2ee9a56f2c0b5dcb7c83d"
+      },
+      {
+        "path": "speechtokenizer/quantization/vq.py",
+        "size": 4542,
+        "git_blob": "5f6e65f99c2743b5b1a1ca507ce57ad4e9132da1"
+      },
+      {
+        "path": "voicemark.pth",
+        "size": 86430822,
+        "sha256": "ff9975b18ee175ad05ac0edac88583db468fd56867b3bcdd2efa6584de85bfe4"
+      }
+    ]
+  },
+  "candidate_policy": "99 unique random nontruth; per-sample fixed; ties uniformly random in expectation",
+  "presence_threshold": 0.01,
+  "threshold_source": "demo heuristic, not calibrated"
+}
