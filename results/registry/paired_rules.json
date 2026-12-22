@@ -1,0 +1,147 @@
+{
+  "pairs": 4600,
+  "bank_size": 100,
+  "banks": 46,
+  "fixed": {
+    "original": {
+      "clean_fp": 1082,
+      "correct": 4491,
+      "wrong": 109,
+      "defer": 0,
+      "outside_fp": 4519
+    },
+    "no_ties": {
+      "clean_fp": 836,
+      "correct": 4476,
+      "wrong": 75,
+      "defer": 49,
+      "outside_fp": 3501
+    },
+    "exact_first": {
+      "clean_fp": 0,
+      "correct": 4373,
+      "wrong": 5,
+      "defer": 222,
+      "outside_fp": 10
+    },
+    "unique_exact": {
+      "clean_fp": 0,
+      "correct": 4368,
+      "wrong": 0,
+      "defer": 232,
+      "outside_fp": 10
+    }
+  },
+  "case": {
+    "id": "8455-210777-0039",
+    "corpus": "libri",
+    "bank": 14,
+    "candidate_row": 65,
+    "candidate_id": "8230-279154-0004",
+    "score": 0.8277918100357056,
+    "predicted": "0010101001110001",
+    "candidate": "0011101001100101",
+    "group_deltas": [
+      1,
+      0,
+      1,
+      4
+    ],
+    "distance": 6,
+    "bits_different": 3,
+    "rejected_by_unique_exact": true
+  },
+  "fixed_outside_strict_same_code": 10,
+  "repeats": 30,
+  "lower_error_counts": {
+    "clean_fp": 30,
+    "wrong": 30,
+    "outside_fp": 30
+  },
+  "ranges": {
+    "original_clean_fp": [
+      1080,
+      1096
+    ],
+    "original_correct": [
+      4481,
+      4500
+    ],
+    "original_wrong": [
+      99,
+      119
+    ],
+    "original_defer": [
+      0,
+      4
+    ],
+    "original_outside_fp": [
+      4499,
+      4538
+    ],
+    "no_ties_clean_fp": [
+      822,
+      872
+    ],
+    "no_ties_correct": [
+      4467,
+      4491
+    ],
+    "no_ties_wrong": [
+      68,
+      89
+    ],
+    "no_ties_defer": [
+      30,
+      54
+    ],
+    "no_ties_outside_fp": [
+      3456,
+      3571
+    ],
+    "exact_first_clean_fp": [
+      0,
+      6
+    ],
+    "exact_first_correct": [
+      4371,
+      4378
+    ],
+    "exact_first_wrong": [
+      0,
+      7
+    ],
+    "exact_first_defer": [
+      220,
+      222
+    ],
+    "exact_first_outside_fp": [
+      2,
+      11
+    ],
+    "unique_exact_clean_fp": [
+      0,
+      6
+    ],
+    "unique_exact_correct": [
+      4364,
+      4377
+    ],
+    "unique_exact_wrong": [
+      0,
+      2
+    ],
+    "unique_exact_defer": [
+      223,
+      236
+    ],
+    "unique_exact_outside_fp": [
+      2,
+      11
+    ],
+    "outside_strict_same_code": [
+      2,
+      11
+    ]
+  }
+}

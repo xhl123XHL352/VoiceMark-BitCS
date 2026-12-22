@@ -78,9 +78,26 @@ python -B code/app_rules.py
 python -B code/smoke_live.py
 ```
 
-第一条用已保存预测重建逐条决策、重排记录与克隆对照，写入 `rebuilt/registry/`，不改原始结果。第二条重放公开示例的判定，输出 app_rules.json 与 app_rules.csv。第三条需要本机三种权重的服务正在运行，对一条样音执行写入、下载、检测及输入错误检查。已测结果见 [live_check.json](results/live_check.json)。独立测试命令为 `cd code` 后运行 `python -B -m pytest -q -p no:cacheprovider`。
+第一条用已保存预测重建逐条决策、重排记录与克隆对照，写入 `rebuilt/registry/`，不改原始结果。第二条重放公开示例的判定，输出 app_rules.json 与 app_rules.csv。第三条需要本机三种权重的服务正在运行，对一条样音执行写入、下载、检测及输入错误检查。已测结果见 [live_check.json](results/live_check.json)。在实验环境中安装 pytest，进入 `code` 后运行 `python -B -m pytest -q -p no:cacheprovider tests`。Linux 专用的显卡空闲检查另用 `python -B test_guard.py` 测试，依赖系统模块 `fcntl`。
 
 [接口、华为云 ECS 运行步骤与排错](DEPLOY.md)　·　[分阶段的全部评测流程](code/GUIDE.md)　·　[登记实验记录](results/registry/summary.json)
+
+### 为什么会误认其他项目的录音
+
+报告第 7.6–7.7 节用相同的 4,600 对预测记录做了两组对照。以 LibriSpeech 原音 `8455-210777-0039` 为例，四段读数分别为 2、10、7、1，而第 14 张登记表第 65 行的编号为 3、10、6、5。两者差 3 位，但四段绝对差之和仅为 6，满足公开示例的“小于 10”条件。要求唯一全匹配后，这条录音转入复核。
+
+| 固定分组，每列分母均为 4,600 | 误收原音 | 正确归属 | 错误归属 | 水印音转复核 | 查询其他项目时误认 |
+|---|---:|---:|---:|---:|---:|
+| 距离小于 10，并列取首行 | 1,082 | 4,491 | 109 | 0 | 4,519 |
+| 距离小于 10，并列转复核 | 836 | 4,476 | 75 | 49 | 3,501 |
+| 完全一致，并列取首行 | 0 | 4,373 | 5 | 222 | 10 |
+| 完全一致，并列转复核 | 0 | 4,368 | 0 | 232 | 10 |
+
+最后一列单独测试查错项目的情况。每条水印音查询同一语料内的下一张表，末表回到首表，原记录一定缺席。严格规则下的 10 条误认全部来自不同表间重复使用编号。这里的来源是登记记录，不能据此断定说话人身份。
+
+在 30 轮配对重排中，与同轮的公开示例匹配规则相比，唯一全匹配每轮少误收 1,076–1,092 条原音，少归错 99–119 条水印音，查错项目时少误认 4,491–4,530 条。代价是每轮也少认对 111–130 条。重排使用同一批预测，不增加独立样本量。
+
+在仓库根目录执行 `python -B code/paired_rules.py` 即可从原始预测重建 [固定分组与样本明细](results/registry/paired_rules.json) 和 [逐轮对照表](results/registry/paired_seeds.csv)。生成的副本写入 `rebuilt/registry/`，`verify.py` 会重新计算并逐字节比对。无需安装推理依赖或下载权重。
 
 ## 如何核对原始记录
 
@@ -113,7 +130,7 @@ python -B verify.py "../02_VoiceMark_Demo.html"
 | 第 4 章　直接检测 | `scale_data.py`、`scale_eval.py`、`scale_report.py` | `scale_snapshot.csv`、`gpu_check.json` |
 | 第 5 章　克隆与句式对照 | `vmkit/clone.py`、`other_models.py`、`mask_staged.py`、`clone_audit.py` | `predictions.csv`、`clone_audit.json`、`sentences/` |
 | 第 6 章　编辑与客观音质 | `compare.py`、`objective.py`、`figure3.py` | `quality.csv`、`figure3.json` |
-| 第 7 章　来源核验 | `registry_eval.py`、`registry_plots.py`、`live.py` | `registry/`、`live_check.json` |
+| 第 7 章　来源核验 | `registry_eval.py`、`paired_rules.py`、`registry_plots.py`、`live.py` | `registry/`、`live_check.json` |
 | 第 8 章　论文对照 | `paper_grid.py`、`configs/paper_targets.json` | `paper_comparison.csv` |
 | 演示与插图 | `show.py`、`showcase.html`、`report_plots.py` | `runs/summary.json`、`runs/figure3.json` |
 

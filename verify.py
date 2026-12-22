@@ -82,12 +82,17 @@ def main():
     import tempfile
     from registry_eval import emit
     from app_rules import save
+    from paired_rules import save as check_paired
     verify_files()
     with tempfile.TemporaryDirectory() as temp:
         x=emit(Path(temp),RESULTS)
         v=save(RESULTS,Path(temp))
+        paired=check_paired(Path(temp),RESULTS)
+        assert paired["lower_error_counts"]=={"clean_fp":30,"wrong":30,"outside_fp":30}
+        assert paired["fixed_outside_strict_same_code"]==10
+        print("Paired rules: 4 conditions, 30 shared seeds and out-of-project checks verified.")
         assert v["all"]["neg_public10"]==483 and v["all"]["neg_exact10"]==1
-        for name in ['summary.json','pairs.csv','shuffles.csv','clones.csv','app_rules.json','app_rules.csv']:
+        for name in ['summary.json','pairs.csv','shuffles.csv','clones.csv','app_rules.json','app_rules.csv','paired_rules.json','paired_seeds.csv']:
             assert digest(Path(temp)/name)==digest(RESULTS/'registry'/name),name
         assert x['primary']['metrics']['exact']['ok']==4368
         assert x['primary']['metrics']['one']['wrong']==7
