@@ -12,6 +12,24 @@ cd VoiceMark-BitCS
 python -B verify.py
 ```
 
+## 华为云部署与实测
+
+2026 年 12 月 23 日，我们在华为云 ECS 上完成了 VoiceMark 的写入、回读和独立检测。实例使用 2 个虚拟 CPU、4 GiB 内存、Ubuntu 22.04.5 LTS 和 Python 3.10.12。
+
+[课程前端](https://github.com/xhl123XHL352/algorithm_research_frontend/tree/voicemark_submission)选用 LibriSpeech 录音 `2300-131720-0041`。测试脚本通过课程接口写入编号，再把下载的 `marked.wav` 提交给八页 Demo 的检测接口。两次读数均与写入值完全一致。
+
+| 验证步骤 | 实测结果 |
+| --- | --- |
+| 课程接口写入并回读 | `0000100001000001`，16/16 位正确，唯一匹配登记表第 2 行 |
+| Demo 接口独立检测 | `0000100001000001`，16/16 位正确 |
+| 脚本检查 | `A021_CHECK_PASS` |
+
+![华为云实例 ecs-2a36 上的 VoiceMark 验证输出，写入回读和独立检测均为 16/16](results/huawei-cloud-inference.png)
+
+从提交写入请求到取回水印音频和检测报告用时 **4.28 秒**，后续独立检测另计。这是单条样例的功能验证。批量实验的准确率见下文。
+
+云端通过 SSH 端口转发访问，未提供公开网址。课程平台使用根路径 `/`，本组八页演示使用 `/demo`。[部署方式与复核步骤](DEPLOY.md#华为云实测)
+
 ## 三个入口
 
 | 需要做什么 | 在仓库根目录执行 | 预期 |
