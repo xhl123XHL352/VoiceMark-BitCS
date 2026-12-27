@@ -77,8 +77,9 @@ python -B VoiceMark/run.py serve --device cpu
 | 3 · demo | A、B、C | 14.78 GiB | 增加全部实测音频回放 |
 | 4 · full | A 至 E | 29.23 GiB | 全部语料、模型、实验记录和 Windows CUDA 环境 |
 | 5 · cpu | A 至 D | 23.89 GiB | 完整实验资源，省去 CUDA 环境 |
+| 6 · core | 仅 A 组 02 | 0.53 GiB | 复用已有 Python 环境，只安装核心权重 |
 
-扩展包面向 Windows x64。保留足够空间同时存放 ZIP 和解压文件。已有 Python 时，可从根目录执行 `python -B install.py --packages packages --kit base --check-only --deep`，只核对下载内容。可将 `base` 替换为表中其他组合，去掉 `--check-only` 即执行安装。手动安装只用权重时选 `--kit core`。完整核验 `python -B VoiceMark/run.py verify --full` 需要 02 至 12 全部资源。
+只有 02 包时，请从终端运行上面的 Python 命令。双击安装脚本需要 03 包来启动便携 Python。扩展包面向 Windows x64。保留足够空间同时存放 ZIP 和解压文件。已有 Python 时，可从根目录执行 `python -B install.py --packages packages --kit base --check-only --deep`，只核对下载内容。可将 `base` 替换为表中其他组合，去掉 `--check-only` 即执行安装。手动安装只用权重时选 `--kit core`。完整核验 `python -B VoiceMark/run.py verify --full` 需要 02 至 12 全部资源。
 
 ## 如何读两组实验结果
 
