@@ -93,6 +93,6 @@ python -B VoiceMark/run.py serve --device cpu
 ## 课程提交与实验记录
 
 - **A021**　[辛宏磊](https://github.com/xhl123XHL352)负责水印写入与检测、音频编辑、来源核验与系统部署。[于瀚博](https://github.com/Hamburger-yhb)负责语音克隆、句式对照和音质评测。
-- [华为云 ECS 实测](DEPLOY.md#华为云实测)记录 2026 年 12 月 23 日课程版本在 2 vCPU、4 GiB 内存、Ubuntu 22.04 上的验证，课程接口及 Demo 各读对 16/16 位。[终端截图](results/huawei-cloud-inference.png)保留当时的输出。本次新增工作台的验证在本机完成。
+- [华为云 ECS 实测](DEPLOY.md#华为云实测)　2026 年 12 月 28 日在原 2 vCPU、4 GiB 实例上部署课程前端、八页 Demo 和新版工作台。课程写入与 Demo 复检均为 16/16 位，工作台另写一组编号并只凭 WAV 盲检，也恢复 16/16 位。[实测日志](cloud/cloud-accepted.txt) · [云端工作台截图](cloud/studio.png) · [三路归属对照](cloud/pair.png) · [连续复检](cloud/rapid-checks.txt)
 - [课程版完整实验说明](COURSE.md)保留原有阶段、AudioSeal 和 WavMark 实测方式、论文表格与代码的对应关系。[发布检查](RELEASE.md)说明文件组织、运行范围和检查命令。
 - [模型来源与许可](VoiceMark/docs/SOURCES.md)及[原始语料署名](code/SCALE.md)列出第三方来源。原始音频、模型和依赖各自的使用条件继续适用。大型权重和运行环境与源码分开保存。

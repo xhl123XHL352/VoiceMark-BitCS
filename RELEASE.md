@@ -46,4 +46,6 @@
 
 本次实测采用已有 Python 环境。对网盘 03 至 12 包核对了随源码提供的清单信息，实际分卷需下载后按摘要核对。准备齐全部资源时，运行 `python -B install.py --kit full --packages packages --check-only --deep`，再去掉 `--check-only` 执行安装。安装完成后执行 `python -B VoiceMark/run.py verify --full`，检查全部资源、原始记录和重建表格。
 
-[华为云截图与终端数据](DEPLOY.md#华为云实测)对应 2026 年 12 月 23 日的课程版部署。新增工作台的上述测试在本机完成。报告中的登记实验和工作台的未登记标签实验分别使用各自的样本与判定规则，统计口径见[项目首页](README.md#如何读两组实验结果)。
+### 华为云增量部署
+
+2026 年 12 月 28 日，在原 ECS 上使用 [eb7a13b](https://github.com/xhl123XHL352/VoiceMark-BitCS/tree/eb7a13b68427a6adab5d329279e3c88d50ab6ec7) 的模型推理与页面代码。校验 1,952 个源文件及 27 个离线安装相关文件后，通过本版本的 [云端入口](cloud/serve_ecs.py) 共用模型。两端服务的实测结果、启动和访问方式见 [部署记录](DEPLOY.md#华为云实测)。工作台的三路对照与课程表单采用不同的登记表和匹配规则，统计口径见[项目首页](README.md#如何读两组实验结果)。

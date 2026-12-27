@@ -14,27 +14,56 @@ python -B run_course.py
 python -B check_service.py
 ~~~
 
-课程服务使用 17861，工作台默认使用 7860。部署记录对应课程版的 VoiceMark 与 SpeechTokenizer。新增工作台的独立接口、克隆和转写扩展请按[工作台说明](VoiceMark/README.md)准备。本机执行检查命令得到的是本机结果。下节保留原云端部署时间和实测数据。
+这是单独启动课程服务的本地方式，默认端口 17861。下文的云端部署使用两个不同端口。
 
 ## 华为云实测
 
-2026 年 12 月 23 日，我们在华为云实例 `ecs-2a36` 上用离线包部署了 VoiceMark 和 SpeechTokenizer。课程前端与本组演示共用一个推理服务，监听 `127.0.0.1:17861`。云端只运行 VoiceMark 水印推理，克隆对照页使用已保存的音频。
+2026 年 12 月 28 日，我们在华为云 ECS 原实例上更新了课程前端、八页 Demo 和语音水印工作台。Ubuntu 22.04.5 LTS，2 vCPU，4 GiB，Python 3.10.12，PyTorch 2.5.1 CPU。源码基线为 [eb7a13b](https://github.com/xhl123XHL352/VoiceMark-BitCS/tree/eb7a13b68427a6adab5d329279e3c88d50ab6ec7)。[服务入口](cloud/serve_ecs.py)让两个回环端口共用 VoiceMark、SpeechTokenizer 和推理锁。服务以非特权身份运行，录音通过 SSH 隧道送到云端。克隆对照使用预先生成的音频，云端运行水印推理与来源核验。
 
-在已启动的云端离线包目录中，执行 `.vm/bin/python -B check_service.py` 可重复检查以下流程。脚本随云端离线包提供。本仓库单独运行 Demo 的方式见下文。
+| 测试 | 结果 |
+| --- | --- |
+| 课程平台 /process | 写入 0000100001000001，回读 16/16，唯一匹配登记表第 2 行。主测试取回 WAV 及报告用时 5.44 秒。 |
+| 八页演示 /api/process | 下载刚生成的 WAV，独立检测 16/16。再连续运行三次，两条接口均通过，WAV 摘要一致。 |
+| 工作台 /api/embed 和 /api/detect | 写入 0010100011001111，盲检只发送导出的 WAV，读回 16/16，分数 0.7658。 |
+| 工作台 /api/pair | 原音拒绝，未登记编号由误认 World Peace 改为拒绝，已登记编号正确匹配 VoiceMark。 |
+| 输入检查 | 三位编号返回 HTTP 400，服务继续响应。 |
 
-1. 检查课程首页、`/demo` 及两个健康检查接口。读取[课程配置](https://github.com/xhl123XHL352/algorithm_research_frontend/blob/voicemark_submission/public/methods/voicemark_a021.json)的第一条样例，录音编号为 `2300-131720-0041`。
-2. 向 `POST /process` 提交原音、编号 `0000100001000001` 和登记表，下载 `marked.wav` 与 `report.json`。本次回读 16/16 位正确，唯一匹配第 2 行。这一步耗时 4.28 秒。
-3. 将刚下载的 WAV 提交给 `POST /api/process`，使用 `detect` 模式重新检测。读出的 16 位编号与写入值一致。测试命令在脚本成功退出后打印 `A021_CHECK_PASS`。
+[原始终端输出](cloud/cloud-accepted.txt) · [连续三轮记录](cloud/rapid-checks.txt) · [Demo 复检截图](cloud/demo.png) · [工作台界面](cloud/studio.png)
 
-[查看云端终端截图](results/huawei-cloud-inference.png)。本次生成的 WAV 的 SHA-256 为 `6e905632cfa79fdd59260b11636ea677175775ad4c64929dbbcde4ff303f679f`，用于标识本次测试文件。
+![云端工作台的三路对照](cloud/pair.png)
 
-有该实例访问权限时，在自己的电脑上运行以下命令，将 `USER@ECS_HOST` 换成实际的登录名和主机地址。
+### 在另一台 Linux 主机复核
 
-```bash
-ssh -N -o ExitOnForwardFailure=yes -L 127.0.0.1:17861:127.0.0.1:17861 USER@ECS_HOST
-```
+按 [README](README.md#安装与模型权重) 安装 CPU 依赖和 02 核心权重。以下命令以项目根目录为当前目录，使用已激活的 Python 3.10 环境。运行时仅使用有权处理的录音。
 
-保持转发窗口开启，访问[课程方法页](http://127.0.0.1:17861/#/methods/voicemark_a021)或[八页演示](http://127.0.0.1:17861/demo)。两处地址均为本机转发入口。没有实例权限时，可按[本组课程前端说明](https://github.com/xhl123XHL352/algorithm_research_frontend/tree/voicemark_submission#readme)在本机复核。
+~~~bash
+python -B cloud/serve_ecs.py .
+~~~
+
+另开终端进入同一目录，依次执行。测试从本机服务取得随附样例，不需传入私人语音。
+
+~~~bash
+python -B check_service.py 17862
+python -B cloud/probe_ecs.py
+~~~
+
+依次看到 A021_CHECK_PASS 和 A021_CLOUD_WORKBENCH_PASS 即表示本次检查通过。两份脚本的校验摘要记录在上面的终端输出中。工作台显示 845 条可直接试听的 WAV。以此方式部署时同一时刻只执行一次模型推理，建议先用 3 至 6 秒的样例核验。
+
+### 已获实例访问权限时
+
+在本地电脑执行以下命令，把 USER@ECS_HOST 替换为有权登录的账号和主机。保持转发窗口开启。
+
+~~~bash
+ssh -N -o ExitOnForwardFailure=yes -L 127.0.0.1:17862:127.0.0.1:17862 -L 127.0.0.1:17863:127.0.0.1:17863 USER@ECS_HOST
+~~~
+
+[课程方法页](http://127.0.0.1:17862/#/methods/voicemark_a021) · [深色演示](http://127.0.0.1:17862/demo) · [语音水印工作台](http://127.0.0.1:17863/)
+
+在工作台点击“三路归属对照”，选择“载入验收录音与编号”，再点击“开始三路对照”。云端页面显示“CPU · 华为云 ECS”。关闭 SSH 转发后，网页不能继续通过该连接调用服务。未设置公网网页或开机自启。
+
+### 前一次部署记录
+
+[12 月 23 日的终端截图](results/huawei-cloud-inference.png)记录了原课程版监听 17861 时的实测。第一条课程样例的写入和回读耗时 4.28 秒，WAV 摘要与 12 月 28 日更新后的输出一致。
 
 ## 独立运行 Demo
 

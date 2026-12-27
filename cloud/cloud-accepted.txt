@@ -1,0 +1,18 @@
+ecs-2a36
+2026-12-28T02:55:42+08:00
+57fe40220427cedfe93d5c23ee472b93989afe92c1ba8bb869ceb784e5ee43f7  serve_ecs.py
+14be9d38eae5011b4d72a5b7ae1f02fc8e005654a6f4f29919df453cbfcd318c  probe_ecs.py
+A021 | source eb7a13b | course + demo :17862 | studio :17863
+course embed 0000100001000001 16 2 5.44
+demo detect 0000100001000001 16 wav sha256 6e905632cfa79fdd59260b11636ea677175775ad4c64929dbbcde4ff303f679f
+A021_CHECK_PASS
+VoiceMark A021 | ecs-2a36 2026-12-28T02:55:48+08:00
+Python 3.10.12 | Torch 2.5.1+cpu | CPU | 845 WAV
+Workbench embed + blind detect 0010100011001111 16/16 0.7658
+Exported WAV SHA256 3469a97e333e7760b44c3908161d663c2034b41f8b06d713b4aa302f017a5523
+clean       0.3034 | reject -> reject
+unknown     0.7658 | World Peace -> reject
+registered  0.6845 | VoiceMark -> VoiceMark
+Invalid ID: HTTP 400
+A021_CLOUD_WORKBENCH_PASS
+2026-12-28T02:56:16+08:00
