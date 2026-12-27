@@ -14,11 +14,24 @@ LOCK=threading.Lock()
 NAMES=('VoiceMark','AudioSeal','WavMark')
 def audio_bytes(path):
     return base64.b64encode(path.read_bytes()).decode('ascii')
+def voice_assets(root):
+    """Use the course assets first. Only fall back when both old weights are absent."""
+    root = Path(root).resolve()
+    old = CODE / 'assets'
+    weights = ('voicemark/voicemark.pth',
+               'voicemark/speechtokenizer/pretrained_model/SpeechTokenizer.pt')
+    new = ROOT / 'VoiceMark' / 'core' / 'assets'
+    if (root == old and not any((root / k).exists() for k in weights)
+            and all((new / k).is_file() for k in weights)):
+        return new
+    return root
+
+
 def get_engine(name):
     if name not in MODELS:
         if name=='VoiceMark':
             from vmkit.model import VoiceMark
-            model=VoiceMark(ASSETS/'voicemark',device='cpu',threads=THREADS)
+            model=VoiceMark(voice_assets(ASSETS)/'voicemark',device='cpu',threads=THREADS)
             pair=(lambda x,b:model.embed(x,b)['recon_wm'],model.decode)
         else:
             import compare
@@ -123,7 +136,7 @@ def main():
     os.environ['OMP_NUM_THREADS']=str(THREADS)
     os.environ['MKL_NUM_THREADS']=str(THREADS)
     from vmkit.assets import verify_group
-    verify_group(ASSETS/'voicemark')
+    verify_group(voice_assets(ASSETS)/'voicemark')
     HTML=args.html.read_bytes()
     SAMPLE=(ASSETS/'voicemark/audios/1.wav').read_bytes()
     import torch

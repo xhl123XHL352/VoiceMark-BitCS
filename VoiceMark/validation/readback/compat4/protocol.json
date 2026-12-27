@@ -1,0 +1,828 @@
+{
+  "configuration": "compat4",
+  "environment": {
+    "device": "cpu",
+    "python": "3.10.9",
+    "system": "Windows-10-10.0.26300-SP0",
+    "architecture": "AMD64",
+    "torch": "2.7.1+cu128",
+    "torchaudio": "2.7.1+cu128",
+    "numpy": "1.26.4",
+    "soundfile": "0.13.1",
+    "threads": 4,
+    "cuda_runtime": "12.8",
+    "torch_cuda_available": false,
+    "gpu": null,
+    "gpu_memory": null,
+    "cpu": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+    "cudnn": null
+  },
+  "revision": "a22fdf3a853d75ef0b7ca0096c90a5cd8ffef274",
+  "weights": {
+    "speechtokenizer/pretrained_model/SpeechTokenizer.pt": "d04593b6c9a4b475f91ca481141a6ef5b23e6ac112f347dd2b2717f193c1c728",
+    "voicemark.pth": "ff9975b18ee175ad05ac0edac88583db468fd56867b3bcdd2efa6584de85bfe4"
+  },
+  "code": {
+    "lab/readback.py": "e5e9689278f9779eb4caf2c7dce6e8007197ccd7cdca88f2974a91cb50c9dd70",
+    "lab/readback_plan.json": "4e3b04228105e0917f1967245660ac03041893d89a14ec6f38561866b4bbd718",
+    "core/vmkit/model.py": "548748e5f043031792db1b0efc230b591189f6aef875fde4e1fe6377f762c38e",
+    "studio/replica.py": "78641ada64cb4e5146b329b12c12e7bb7989408e65348a0c7ae816cee96d80a2",
+    "studio/environment.py": "2d47fad824bd74dd69399661718cb4e09df4b2f0c663c676a2ec06c4f8fde22e"
+  },
+  "started": "2026-12-26T10:24:22.309+00:00",
+  "cross": false,
+  "inputs": [
+    {
+      "id": "1188-133604-0038",
+      "corpus": "libri",
+      "role": "clean",
+      "file": "trials/libri/audio/1188-133604-0038/clean.wav",
+      "samples": 85840,
+      "sha256": "c5ff1f453b844ad56ddbec7d42d015ccc62a38834dbd9a32ff1fa186be9a9d03"
+    },
+    {
+      "id": "1188-133604-0038",
+      "corpus": "libri",
+      "role": "direct",
+      "file": "trials/libri/audio/1188-133604-0038/marked.wav",
+      "samples": 85840,
+      "sha256": "34d4eabcbcf5226c9a9bb6ff941e39641363c52ef58f7f8242910ddb747cb2c6"
+    },
+    {
+      "id": "1188-133604-0038",
+      "corpus": "libri",
+      "role": "suite",
+      "file": "suite/libri32/audio/1188-133604-0038/wm_identity.wav",
+      "samples": 85840,
+      "sha256": "8cd63686fe16719cf3c0ca1f7fb9d03b9cd9c3ced1d536c346bba7e641e1795e"
+    },
+    {
+      "id": "121-121726-0003",
+      "corpus": "libri",
+      "role": "clean",
+      "file": "trials/libri/audio/121-121726-0003/clean.wav",
+      "samples": 108080,
+      "sha256": "7c78f1fa2b7a22ad3896e0c29dd0642a38983bbac29ab22f3261da7ebc36c4a8"
+    },
+    {
+      "id": "121-121726-0003",
+      "corpus": "libri",
+      "role": "direct",
+      "file": "trials/libri/audio/121-121726-0003/marked.wav",
+      "samples": 108080,
+      "sha256": "7be772bd73e9f676fbc2c40933f0df685da2bf4857416d669e13d79763155e76"
+    },
+    {
+      "id": "121-121726-0003",
+      "corpus": "libri",
+      "role": "suite",
+      "file": "suite/libri32/audio/121-121726-0003/wm_identity.wav",
+      "samples": 108080,
+      "sha256": "b925d1de553e581259cef21e5983f3aeee46a8929297d703c148dd15e991a133"
+    },
+    {
+      "id": "1221-135766-0004",
+      "corpus": "libri",
+      "role": "clean",
+      "file": "trials/libri/audio/1221-135766-0004/clean.wav",
+      "samples": 119040,
+      "sha256": "8ff4aa5749ae2d6a649bd517c35aeea3ab111bdd825c476dadce1ec7567fc4bb"
+    },
+    {
+      "id": "1221-135766-0004",
+      "corpus": "libri",
+      "role": "direct",
+      "file": "trials/libri/audio/1221-135766-0004/marked.wav",
+      "samples": 119040,
+      "sha256": "3c679c642f19db017dd1eb28668d3957cec030f745c90c5a090acc44eed461fc"
+    },
+    {
+      "id": "1221-135766-0004",
+      "corpus": "libri",
+      "role": "suite",
+      "file": "suite/libri32/audio/1221-135766-0004/wm_identity.wav",
+      "samples": 119040,
+      "sha256": "dfdb70dce3f9ddc7076fecc8f530462ba6dafbca615d85c8e4b916404b7e5c0a"
+    },
+    {
+      "id": "1284-1181-0011",
+      "corpus": "libri",
+      "role": "clean",
+      "file": "trials/libri/audio/1284-1181-0011/clean.wav",
+      "samples": 124000,
+      "sha256": "328767843180b5b225b3ad0bce20ead3f3c5c890ad8fbf4c341d5374a892f23a"
+    },
+    {
+      "id": "1284-1181-0011",
+      "corpus": "libri",
+      "role": "direct",
+      "file": "trials/libri/audio/1284-1181-0011/marked.wav",
+      "samples": 124000,
+      "sha256": "bc381ef64574178f7ee899ea65225124cd93dfda7d31f55c3eed1e22aa980535"
+    },
+    {
+      "id": "1284-1181-0011",
+      "corpus": "libri",
+      "role": "suite",
+      "file": "suite/libri32/audio/1284-1181-0011/wm_identity.wav",
+      "samples": 124000,
+      "sha256": "3bb618408f94e67cfe446743333656263a70694dbb884e1120a691a909cb945b"
+    },
+    {
+      "id": "1580-141083-0022",
+      "corpus": "libri",
+      "role": "clean",
+      "file": "trials/libri/audio/1580-141083-0022/clean.wav",
+      "samples": 52720,
+      "sha256": "9345194b512df0de92ec971981896e9025f14b690fcdc740c6a940f419fd214c"
+    },
+    {
+      "id": "1580-141083-0022",
+      "corpus": "libri",
+      "role": "direct",
+      "file": "trials/libri/audio/1580-141083-0022/marked.wav",
+      "samples": 52720,
+      "sha256": "f2e018c5d4cc3d8915e8c109103a9e68f04f2b740113ca1882e6a7447066bdb0"
+    },
+    {
+      "id": "1580-141083-0022",
+      "corpus": "libri",
+      "role": "suite",
+      "file": "suite/libri32/audio/1580-141083-0022/wm_identity.wav",
+      "samples": 52720,
+      "sha256": "ad216ef2b8fcf0ee6d61d5097e9d406a54367b49a727c4ff510a083648b26d7b"
+    },
+    {
+      "id": "1995-1836-0000",
+      "corpus": "libri",
+      "role": "clean",
+      "file": "trials/libri/audio/1995-1836-0000/clean.wav",
+      "samples": 143280,
+      "sha256": "2b303566458a45efbdb80d5ac0ba335fbcfd46b7f69643cd3619eecd1d013a39"
+    },
+    {
+      "id": "1995-1836-0000",
+      "corpus": "libri",
+      "role": "direct",
+      "file": "trials/libri/audio/1995-1836-0000/marked.wav",
+      "samples": 143280,
+      "sha256": "151d299276f784ce7750d62153ff91b8b481422838ff3adf79646482cab337d7"
+    },
+    {
+      "id": "1995-1836-0000",
+      "corpus": "libri",
+      "role": "suite",
+      "file": "suite/libri32/audio/1995-1836-0000/wm_identity.wav",
+      "samples": 143280,
+      "sha256": "d354338038c3e5b984939b2abeb88867ea58a6a365800903ec461a901ddf518d"
+    },
+    {
+      "id": "2094-142345-0048",
+      "corpus": "libri",
+      "role": "clean",
+      "file": "trials/libri/audio/2094-142345-0048/clean.wav",
+      "samples": 102240,
+      "sha256": "4562983604301f004e606c72da855d3d9de0cda2cfacf328f2594edcf0fd2195"
+    },
+    {
+      "id": "2094-142345-0048",
+      "corpus": "libri",
+      "role": "direct",
+      "file": "trials/libri/audio/2094-142345-0048/marked.wav",
+      "samples": 102240,
+      "sha256": "80cb83e2166d68d76f034b9020671950ef591834cbcad88591b3fc9fd798ec50"
+    },
+    {
+      "id": "2094-142345-0048",
+      "corpus": "libri",
+      "role": "suite",
+      "file": "suite/libri32/audio/2094-142345-0048/wm_identity.wav",
+      "samples": 102240,
+      "sha256": "5785bbd3ab8e6b2b35314cb01bc64856012fdfe351edb03319ec4e740dd6cd05"
+    },
+    {
+      "id": "2300-131720-0041",
+      "corpus": "libri",
+      "role": "clean",
+      "file": "trials/libri/audio/2300-131720-0041/clean.wav",
+      "samples": 60000,
+      "sha256": "dda49b3e4f87f895ff5bfdd01a7f3376eeff8f442e6d2b491d428eccbc3f3ee9"
+    },
+    {
+      "id": "2300-131720-0041",
+      "corpus": "libri",
+      "role": "direct",
+      "file": "trials/libri/audio/2300-131720-0041/marked.wav",
+      "samples": 60000,
+      "sha256": "874bf2a648ecf62d7223cf6bbd214c81d1c37c7cea39f955699bdaf2482988ac"
+    },
+    {
+      "id": "2300-131720-0041",
+      "corpus": "libri",
+      "role": "suite",
+      "file": "suite/libri32/audio/2300-131720-0041/wm_identity.wav",
+      "samples": 60000,
+      "sha256": "e37fdacacc55bb79b7ac49f843102c7a6b210387fec613c3f870feb72f1ed294"
+    },
+    {
+      "id": "237-134500-0016",
+      "corpus": "libri",
+      "role": "clean",
+      "file": "trials/libri/audio/237-134500-0016/clean.wav",
+      "samples": 50560,
+      "sha256": "3a0b1dfbabc90998467d18581117e88918c47e0b3cb214590c89c5e7bebc7745"
+    },
+    {
+      "id": "237-134500-0016",
+      "corpus": "libri",
+      "role": "direct",
+      "file": "trials/libri/audio/237-134500-0016/marked.wav",
+      "samples": 50560,
+      "sha256": "e24e2bcd24c425afe2f998fe79830c099120a35163a7bcc8a2a5004cccd9504b"
+    },
+    {
+      "id": "237-134500-0016",
+      "corpus": "libri",
+      "role": "suite",
+      "file": "suite/libri32/audio/237-134500-0016/wm_identity.wav",
+      "samples": 50560,
+      "sha256": "7403e51283c9eca876b9fa0b08aaa8132740c4498a6cde8dc9bbaeb46776adae"
+    },
+    {
+      "id": "2830-3979-0006",
+      "corpus": "libri",
+      "role": "clean",
+      "file": "trials/libri/audio/2830-3979-0006/clean.wav",
+      "samples": 72800,
+      "sha256": "65ec29bdc39e7ad307ee3d4822881b2cbd0c2b34719d955f2e2ef2d0981ce161"
+    },
+    {
+      "id": "2830-3979-0006",
+      "corpus": "libri",
+      "role": "direct",
+      "file": "trials/libri/audio/2830-3979-0006/marked.wav",
+      "samples": 72800,
+      "sha256": "c9592298b9956a93004fa48b80ba5ad2c544808d98c467fbcc7451214e149941"
+    },
+    {
+      "id": "2830-3979-0006",
+      "corpus": "libri",
+      "role": "suite",
+      "file": "suite/libri32/audio/2830-3979-0006/wm_identity.wav",
+      "samples": 72800,
+      "sha256": "34d077a427e303470bd5735a2b38f2dc895330a78ac5cbf5adcbd1b4612f4ffa"
+    },
+    {
+      "id": "2961-961-0020",
+      "corpus": "libri",
+      "role": "clean",
+      "file": "trials/libri/audio/2961-961-0020/clean.wav",
+      "samples": 98000,
+      "sha256": "f7901eec19b3c92d1eb06443b6e8c56713d3ec02ee01cd31f18654de7638dd7a"
+    },
+    {
+      "id": "2961-961-0020",
+      "corpus": "libri",
+      "role": "direct",
+      "file": "trials/libri/audio/2961-961-0020/marked.wav",
+      "samples": 98000,
+      "sha256": "2a2aa769bf46c79f2b40cf7646280f60655096cbc1e6e8d05b3d2d33f1c65ab4"
+    },
+    {
+      "id": "2961-961-0020",
+      "corpus": "libri",
+      "role": "suite",
+      "file": "suite/libri32/audio/2961-961-0020/wm_identity.wav",
+      "samples": 98000,
+      "sha256": "5534ef8356f1ffccae658df69f69472c96cf4b41923e359c6dbf0cbe102e4edf"
+    },
+    {
+      "id": "3570-5694-0005",
+      "corpus": "libri",
+      "role": "clean",
+      "file": "trials/libri/audio/3570-5694-0005/clean.wav",
+      "samples": 134480,
+      "sha256": "12487e4d8acd129ad094182f59d867e3d13827d8606f26a81eee2332eb76525c"
+    },
+    {
+      "id": "3570-5694-0005",
+      "corpus": "libri",
+      "role": "direct",
+      "file": "trials/libri/audio/3570-5694-0005/marked.wav",
+      "samples": 134480,
+      "sha256": "3384768d2fe3d2a7d013b4178389f651ad963e3c4f14bc87bd0c77c7c6f0d7c6"
+    },
+    {
+      "id": "3570-5694-0005",
+      "corpus": "libri",
+      "role": "suite",
+      "file": "suite/libri32/audio/3570-5694-0005/wm_identity.wav",
+      "samples": 134480,
+      "sha256": "13a0740f2e6d65199527eb24a920e1bf30b23ecbd3a86e8e084bfc447e642c8d"
+    },
+    {
+      "id": "3575-170457-0010",
+      "corpus": "libri",
+      "role": "clean",
+      "file": "trials/libri/audio/3575-170457-0010/clean.wav",
+      "samples": 76640,
+      "sha256": "992fbe3c9a91d39dfc9c40293a9bde16cbb243319696a798bb8312d58df5227c"
+    },
+    {
+      "id": "3575-170457-0010",
+      "corpus": "libri",
+      "role": "direct",
+      "file": "trials/libri/audio/3575-170457-0010/marked.wav",
+      "samples": 76640,
+      "sha256": "ca04978c7b0f4c700b4fa0b85523296540cb89f6e1cc06cf6331289a96853269"
+    },
+    {
+      "id": "3575-170457-0010",
+      "corpus": "libri",
+      "role": "suite",
+      "file": "suite/libri32/audio/3575-170457-0010/wm_identity.wav",
+      "samples": 76640,
+      "sha256": "f9c4a8f927191cb3fe687c7421a2eb4b3f9ec56db743bb21d79c24914b6f5871"
+    },
+    {
+      "id": "3729-6852-0022",
+      "corpus": "libri",
+      "role": "clean",
+      "file": "trials/libri/audio/3729-6852-0022/clean.wav",
+      "samples": 133040,
+      "sha256": "ceb9816985bd4fc12e029705f5380216cb73ae2e801b990c21edc683734067e9"
+    },
+    {
+      "id": "3729-6852-0022",
+      "corpus": "libri",
+      "role": "direct",
+      "file": "trials/libri/audio/3729-6852-0022/marked.wav",
+      "samples": 133040,
+      "sha256": "688cda3a4038733583e42e0803fa0553c6fec26da012d66c9cb5c06e73822b62"
+    },
+    {
+      "id": "3729-6852-0022",
+      "corpus": "libri",
+      "role": "suite",
+      "file": "suite/libri32/audio/3729-6852-0022/wm_identity.wav",
+      "samples": 133040,
+      "sha256": "24bcc61b8130e454954d7e6e57bc82cc18189e9ea5da55dd8f3fcc63e6446a52"
+    },
+    {
+      "id": "4077-13754-0004",
+      "corpus": "libri",
+      "role": "clean",
+      "file": "trials/libri/audio/4077-13754-0004/clean.wav",
+      "samples": 79760,
+      "sha256": "5a88b1f69db2e9dfbe565c517d7cd0020f1de290fafbe82ab6501ec4304ce460"
+    },
+    {
+      "id": "4077-13754-0004",
+      "corpus": "libri",
+      "role": "direct",
+      "file": "trials/libri/audio/4077-13754-0004/marked.wav",
+      "samples": 79760,
+      "sha256": "ebe6d5d3853f4b7a4d9a8b02d013ffbc2ac643da052a408ad267d2222c2d7f0c"
+    },
+    {
+      "id": "4077-13754-0004",
+      "corpus": "libri",
+      "role": "suite",
+      "file": "suite/libri32/audio/4077-13754-0004/wm_identity.wav",
+      "samples": 79760,
+      "sha256": "c79ed5c1488d4bc9665cdb0a686593c31acbf93aff5834a35ca6ce1bdfc9ed3f"
+    },
+    {
+      "id": "4446-2275-0031",
+      "corpus": "libri",
+      "role": "clean",
+      "file": "trials/libri/audio/4446-2275-0031/clean.wav",
+      "samples": 48880,
+      "sha256": "67bdd28c0c1ac53c16793e4bcf41e0bf3075c6a914762a8add0f421ae79ce587"
+    },
+    {
+      "id": "4446-2275-0031",
+      "corpus": "libri",
+      "role": "direct",
+      "file": "trials/libri/audio/4446-2275-0031/marked.wav",
+      "samples": 48880,
+      "sha256": "d729210cd38879bb54e3a30ca388e8b7df4b476252465ae6f9d7ce63efa52325"
+    },
+    {
+      "id": "4446-2275-0031",
+      "corpus": "libri",
+      "role": "suite",
+      "file": "suite/libri32/audio/4446-2275-0031/wm_identity.wav",
+      "samples": 48880,
+      "sha256": "120db0b405aa091c2d13551909d4b2d4958f789e2e4a81ee4ac3a04943ee6cf9"
+    },
+    {
+      "id": "4507-16021-0051",
+      "corpus": "libri",
+      "role": "clean",
+      "file": "trials/libri/audio/4507-16021-0051/clean.wav",
+      "samples": 98720,
+      "sha256": "309a30432a9bc315743a0ae13c442f306c674a444c356be3e1b18af6edb71363"
+    },
+    {
+      "id": "4507-16021-0051",
+      "corpus": "libri",
+      "role": "direct",
+      "file": "trials/libri/audio/4507-16021-0051/marked.wav",
+      "samples": 98720,
+      "sha256": "df02a3d2b1b3d0b3c1c39bb4f5ebe9aa33a72601bc7d2e21af524ff65253d5a8"
+    },
+    {
+      "id": "4507-16021-0051",
+      "corpus": "libri",
+      "role": "suite",
+      "file": "suite/libri32/audio/4507-16021-0051/wm_identity.wav",
+      "samples": 98720,
+      "sha256": "c06aec2c6ad89e4ddfac0ba8f2e0a18d6c7c60d5eb3d0db8d81ebcdbad5f8352"
+    },
+    {
+      "id": "4970-29093-0000",
+      "corpus": "libri",
+      "role": "clean",
+      "file": "trials/libri/audio/4970-29093-0000/clean.wav",
+      "samples": 48480,
+      "sha256": "b40f0d10b5e7cddf0ae0c55c0fc51c94ae31b816646e4249def3d91472ee46b1"
+    },
+    {
+      "id": "4970-29093-0000",
+      "corpus": "libri",
+      "role": "direct",
+      "file": "trials/libri/audio/4970-29093-0000/marked.wav",
+      "samples": 48480,
+      "sha256": "b3bd340404b01c3ba3d27840de410272f80c5768fb3cb2b43b0c9e5c235a3d49"
+    },
+    {
+      "id": "4970-29093-0000",
+      "corpus": "libri",
+      "role": "suite",
+      "file": "suite/libri32/audio/4970-29093-0000/wm_identity.wav",
+      "samples": 48480,
+      "sha256": "f963fe504c4ba323010312f89821a7e8b2cb5611c165d0aed58f0fe59e9e5865"
+    },
+    {
+      "id": "4992-23283-0018",
+      "corpus": "libri",
+      "role": "clean",
+      "file": "trials/libri/audio/4992-23283-0018/clean.wav",
+      "samples": 105200,
+      "sha256": "e6004072b0cca61a7d6232e97b60f9ef6e2c4902da0165e12f3121068d6949d0"
+    },
+    {
+      "id": "4992-23283-0018",
+      "corpus": "libri",
+      "role": "direct",
+      "file": "trials/libri/audio/4992-23283-0018/marked.wav",
+      "samples": 105200,
+      "sha256": "0a47b53b2ade4e6b449ad790b78440ba9e9a3b5b6b3a68043cbb84de6a53e9bc"
+    },
+    {
+      "id": "4992-23283-0018",
+      "corpus": "libri",
+      "role": "suite",
+      "file": "suite/libri32/audio/4992-23283-0018/wm_identity.wav",
+      "samples": 105200,
+      "sha256": "74691bec00368919776b591cfbbe05a911892b84f08fe5a51aeee7c7eb03b58d"
+    },
+    {
+      "id": "5105-28240-0004",
+      "corpus": "libri",
+      "role": "clean",
+      "file": "trials/libri/audio/5105-28240-0004/clean.wav",
+      "samples": 96240,
+      "sha256": "380f84db7e276f95e0ae03e703bbcebc5721da9084c654d9c3157a080aa6e8ee"
+    },
+    {
+      "id": "5105-28240-0004",
+      "corpus": "libri",
+      "role": "direct",
+      "file": "trials/libri/audio/5105-28240-0004/marked.wav",
+      "samples": 96240,
+      "sha256": "337cc0358a57d2f46f62b85d59aa8f9a9008d07bfc481740c7ac50800a18795f"
+    },
+    {
+      "id": "5105-28240-0004",
+      "corpus": "libri",
+      "role": "suite",
+      "file": "suite/libri32/audio/5105-28240-0004/wm_identity.wav",
+      "samples": 96240,
+      "sha256": "454c482a612f53699f2d931f17a3c450660085bbc13937a78dc68f0f5389b20c"
+    },
+    {
+      "id": "5683-32866-0007",
+      "corpus": "libri",
+      "role": "clean",
+      "file": "trials/libri/audio/5683-32866-0007/clean.wav",
+      "samples": 65920,
+      "sha256": "d651ac0d4c4126c07392588f0c3c7cf5592bf6da029e486d401a4293d788e74b"
+    },
+    {
+      "id": "5683-32866-0007",
+      "corpus": "libri",
+      "role": "direct",
+      "file": "trials/libri/audio/5683-32866-0007/marked.wav",
+      "samples": 65920,
+      "sha256": "af4e1f5eb0fc11a83d41f5b826b2c0d47988739a1743f28cb9a0d03e387f4596"
+    },
+    {
+      "id": "5683-32866-0007",
+      "corpus": "libri",
+      "role": "suite",
+      "file": "suite/libri32/audio/5683-32866-0007/wm_identity.wav",
+      "samples": 65920,
+      "sha256": "b19e89f3d3454ca83354ad7b44139cd90e129920b018430b30338c69c2b28ea6"
+    },
+    {
+      "id": "61-70970-0028",
+      "corpus": "libri",
+      "role": "clean",
+      "file": "trials/libri/audio/61-70970-0028/clean.wav",
+      "samples": 104800,
+      "sha256": "15a399d4e11dac8ef5bce2b7c3e7c78b3cc03b9f8df0c6f628430d1b5ef98cb1"
+    },
+    {
+      "id": "61-70970-0028",
+      "corpus": "libri",
+      "role": "direct",
+      "file": "trials/libri/audio/61-70970-0028/marked.wav",
+      "samples": 104800,
+      "sha256": "ad5ac50ae43248b164b6bb214702be8b4c39adb2abc85eba6c86a9ff01573157"
+    },
+    {
+      "id": "61-70970-0028",
+      "corpus": "libri",
+      "role": "suite",
+      "file": "suite/libri32/audio/61-70970-0028/wm_identity.wav",
+      "samples": 104800,
+      "sha256": "885c7ed4049938b05f058e704a8bbb28ab9d2cf9d99d14123ae6f7b26a11c697"
+    },
+    {
+      "id": "672-122797-0069",
+      "corpus": "libri",
+      "role": "clean",
+      "file": "trials/libri/audio/672-122797-0069/clean.wav",
+      "samples": 80160,
+      "sha256": "27c40c8bcbcdcb481fb9ee361c485d904a79d2f12a84b28692a223682927c8e5"
+    },
+    {
+      "id": "672-122797-0069",
+      "corpus": "libri",
+      "role": "direct",
+      "file": "trials/libri/audio/672-122797-0069/marked.wav",
+      "samples": 80160,
+      "sha256": "4f212ab692823fe8cac52c7d579e996d504a07ac0abc4becb48abaef46c8597f"
+    },
+    {
+      "id": "672-122797-0069",
+      "corpus": "libri",
+      "role": "suite",
+      "file": "suite/libri32/audio/672-122797-0069/wm_identity.wav",
+      "samples": 80160,
+      "sha256": "19f4392d7be1e77684aa94abe070ee17fd57f6c55955af8e55bb0b7ee7854425"
+    },
+    {
+      "id": "6829-68769-0021",
+      "corpus": "libri",
+      "role": "clean",
+      "file": "trials/libri/audio/6829-68769-0021/clean.wav",
+      "samples": 126320,
+      "sha256": "a0b34fe1ae5c64a40c035a3e9af2a74a289bccdad5040b0d26fadc13ad49741a"
+    },
+    {
+      "id": "6829-68769-0021",
+      "corpus": "libri",
+      "role": "direct",
+      "file": "trials/libri/audio/6829-68769-0021/marked.wav",
+      "samples": 126320,
+      "sha256": "f6d40bb3fb338d6b1c05d80d11c206e91c2037f198c7948b994dd9b4e0b4728b"
+    },
+    {
+      "id": "6829-68769-0021",
+      "corpus": "libri",
+      "role": "suite",
+      "file": "suite/libri32/audio/6829-68769-0021/wm_identity.wav",
+      "samples": 126320,
+      "sha256": "057d51a94e07b357493cb040e6574cac893b00c120a0d6561d84d4bf3786d092"
+    },
+    {
+      "id": "6930-81414-0010",
+      "corpus": "libri",
+      "role": "clean",
+      "file": "trials/libri/audio/6930-81414-0010/clean.wav",
+      "samples": 61360,
+      "sha256": "2e6b88446c678539a5cfbdb62a0e567c6194176457d225fcd29c1f8baa46a75c"
+    },
+    {
+      "id": "6930-81414-0010",
+      "corpus": "libri",
+      "role": "direct",
+      "file": "trials/libri/audio/6930-81414-0010/marked.wav",
+      "samples": 61360,
+      "sha256": "e7d92a2759593471444a971e52b9dc8ee6674101eb7cf4288ca072f02633c641"
+    },
+    {
+      "id": "6930-81414-0010",
+      "corpus": "libri",
+      "role": "suite",
+      "file": "suite/libri32/audio/6930-81414-0010/wm_identity.wav",
+      "samples": 61360,
+      "sha256": "6e9aaab132ae32deaecf953c5f0c1f434635e910081bc984117083fe26351f10"
+    },
+    {
+      "id": "7127-75947-0008",
+      "corpus": "libri",
+      "role": "clean",
+      "file": "trials/libri/audio/7127-75947-0008/clean.wav",
+      "samples": 66480,
+      "sha256": "e1f14fc988310f4b8723d36c4da66e4c887d9305fe2e46c05203246f8c4b2b44"
+    },
+    {
+      "id": "7127-75947-0008",
+      "corpus": "libri",
+      "role": "direct",
+      "file": "trials/libri/audio/7127-75947-0008/marked.wav",
+      "samples": 66480,
+      "sha256": "005b0defb7b4d8d76605501a145561a569224abbf36265939ad4d9a7ec3b91fa"
+    },
+    {
+      "id": "7127-75947-0008",
+      "corpus": "libri",
+      "role": "suite",
+      "file": "suite/libri32/audio/7127-75947-0008/wm_identity.wav",
+      "samples": 66480,
+      "sha256": "29e22c0cb53ae039f97ea6149cfcae7b50f9f11091ab28680af4d9fad0279bb5"
+    },
+    {
+      "id": "7176-92135-0005",
+      "corpus": "libri",
+      "role": "clean",
+      "file": "trials/libri/audio/7176-92135-0005/clean.wav",
+      "samples": 87520,
+      "sha256": "8b89520152023bf102f2b3b505bac20b2a5a8ca88e0e4a790a5081482031a46a"
+    },
+    {
+      "id": "7176-92135-0005",
+      "corpus": "libri",
+      "role": "direct",
+      "file": "trials/libri/audio/7176-92135-0005/marked.wav",
+      "samples": 87520,
+      "sha256": "21cca285a7b620f7f887f3cb2aa1ca4ab2f443467129c29a22e996996885e8d0"
+    },
+    {
+      "id": "7176-92135-0005",
+      "corpus": "libri",
+      "role": "suite",
+      "file": "suite/libri32/audio/7176-92135-0005/wm_identity.wav",
+      "samples": 87520,
+      "sha256": "d3878b375e5b280c4fbb33cb76a5ed3471e37a4683b5ff3bfa1b27cdfe558018"
+    },
+    {
+      "id": "8224-274384-0009",
+      "corpus": "libri",
+      "role": "clean",
+      "file": "trials/libri/audio/8224-274384-0009/clean.wav",
+      "samples": 76880,
+      "sha256": "f270de588199ede99ef18e0ba4c1db7201bae9044dcf6c70f583bbba3daaa543"
+    },
+    {
+      "id": "8224-274384-0009",
+      "corpus": "libri",
+      "role": "direct",
+      "file": "trials/libri/audio/8224-274384-0009/marked.wav",
+      "samples": 76880,
+      "sha256": "2a9db451ec403b536bc567325ca393d5388f9a37b406ce04d907a3d5e003ea8b"
+    },
+    {
+      "id": "8224-274384-0009",
+      "corpus": "libri",
+      "role": "suite",
+      "file": "suite/libri32/audio/8224-274384-0009/wm_identity.wav",
+      "samples": 76880,
+      "sha256": "94e561b31f7a7f1701903d122758f503492eb856b8722405dba448cf56667949"
+    },
+    {
+      "id": "8455-210777-0009",
+      "corpus": "libri",
+      "role": "clean",
+      "file": "trials/libri/audio/8455-210777-0009/clean.wav",
+      "samples": 73280,
+      "sha256": "dd73a84ef4e5ec7274827e01914669988f11e1378a5c70ecd30cb46973af0952"
+    },
+    {
+      "id": "8455-210777-0009",
+      "corpus": "libri",
+      "role": "direct",
+      "file": "trials/libri/audio/8455-210777-0009/marked.wav",
+      "samples": 73280,
+      "sha256": "4eb5d872dd657178910255b9bfb1883351c3523d8de2138935e03917c4314681"
+    },
+    {
+      "id": "8455-210777-0009",
+      "corpus": "libri",
+      "role": "suite",
+      "file": "suite/libri32/audio/8455-210777-0009/wm_identity.wav",
+      "samples": 73280,
+      "sha256": "f5f858f820d48cb6e1b9f274a4031c903d665acd4a265cf2b61b3c159bf5a808"
+    },
+    {
+      "id": "8463-294828-0020",
+      "corpus": "libri",
+      "role": "clean",
+      "file": "trials/libri/audio/8463-294828-0020/clean.wav",
+      "samples": 94640,
+      "sha256": "4559f836c46c38bd11143ef73dc574124da7e054189c6f442316d0fad615cc43"
+    },
+    {
+      "id": "8463-294828-0020",
+      "corpus": "libri",
+      "role": "direct",
+      "file": "trials/libri/audio/8463-294828-0020/marked.wav",
+      "samples": 94640,
+      "sha256": "199220e8c9a2da83675a964d13a63f1aaf38c8efec73a95b0c3e1bce8e82283f"
+    },
+    {
+      "id": "8463-294828-0020",
+      "corpus": "libri",
+      "role": "suite",
+      "file": "suite/libri32/audio/8463-294828-0020/wm_identity.wav",
+      "samples": 94640,
+      "sha256": "689329cfe2deb3a530c65ead4387c63b66405356e637fc09359d592584b4956e"
+    },
+    {
+      "id": "8555-284449-0020",
+      "corpus": "libri",
+      "role": "clean",
+      "file": "trials/libri/audio/8555-284449-0020/clean.wav",
+      "samples": 81520,
+      "sha256": "cc16780b56c2b7e254aba2fa19eceae36125c8a9283ff3203cf54b7ffffc92f1"
+    },
+    {
+      "id": "8555-284449-0020",
+      "corpus": "libri",
+      "role": "direct",
+      "file": "trials/libri/audio/8555-284449-0020/marked.wav",
+      "samples": 81520,
+      "sha256": "578a576552e2d52a3e681c4107644694a711e0378e7e0b0d90984f27be56b427"
+    },
+    {
+      "id": "8555-284449-0020",
+      "corpus": "libri",
+      "role": "suite",
+      "file": "suite/libri32/audio/8555-284449-0020/wm_identity.wav",
+      "samples": 81520,
+      "sha256": "c53109b919c3c04b9affcd8194346f6e88ede77e67d7d19201beeec64dc9c257"
+    },
+    {
+      "id": "908-31957-0013",
+      "corpus": "libri",
+      "role": "clean",
+      "file": "trials/libri/audio/908-31957-0013/clean.wav",
+      "samples": 98880,
+      "sha256": "a10f458c1b768f9dea184f32c05392f023b5e9bbb3a4e061c3bf8a32c003bdfb"
+    },
+    {
+      "id": "908-31957-0013",
+      "corpus": "libri",
+      "role": "direct",
+      "file": "trials/libri/audio/908-31957-0013/marked.wav",
+      "samples": 98880,
+      "sha256": "fd4ce733391e2196b77791b2106c75e7b398931f9eed4beefecc061f1ea0a385"
+    },
+    {
+      "id": "908-31957-0013",
+      "corpus": "libri",
+      "role": "suite",
+      "file": "suite/libri32/audio/908-31957-0013/wm_identity.wav",
+      "samples": 98880,
+      "sha256": "23d76611e2b1a16e3abbfe7af99a91a0cd5add5d7c073bdd95c6f2fd95268109"
+    },
+    {
+      "id": "p282_256",
+      "corpus": "vctk",
+      "role": "clean",
+      "file": "trials/vctk/audio/p282_256/clean.wav",
+      "samples": 94273,
+      "sha256": "4d494bf22a8368496a54236083dee9ba1b51920155cfca389ebb2e70ca892f4c"
+    },
+    {
+      "id": "p282_256",
+      "corpus": "vctk",
+      "role": "direct",
+      "file": "trials/vctk/audio/p282_256/marked.wav",
+      "samples": 94273,
+      "sha256": "bef24814e9cf4763ab86957fdc3c55cf6273d7f4e1604330021ff61d810561b0"
+    },
+    {
+      "id": "p282_256",
+      "corpus": "vctk",
+      "role": "suite",
+      "file": "suite/vctk12/audio/p282_256/wm_identity.wav",
+      "samples": 94273,
+      "sha256": "737300664f30904fb2f329c33c8133fbf534d3bce28f822b815730ff340634f0"
+    }
+  ]
+}

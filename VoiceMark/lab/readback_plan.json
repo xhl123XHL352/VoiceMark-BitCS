@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "scope": "Post-hoc examination of two different candidates for the identical clean file 2300-131720-0041 in the current evaluation. No new enrollment data or effects on aggregate watermark metrics.",
+  "selection": "Take all overlaps by utterance ID in the direct and 44-item suites. Require identical unmarked WAV hashes and the same assigned payload. Keep one unmarked file and both marked WAVs per utterance. Never select on the blind reading.",
+  "inputs": "Each process decodes saved WAVs. Same PCM, same pretrained weights and same replica implementation. No resynthesis or new writing.",
+  "builds": {
+    "cpu": "Pack 03 runtime on CPU",
+    "compat": "Pack 12 torch and torchaudio on CPU with CUDA disabled",
+    "cuda": "Pack 12 torch and torchaudio on CUDA"
+  },
+  "threads": [
+    3,
+    4
+  ],
+  "focus": "2300-131720-0041",
+  "endpoints": [
+    "cpu4",
+    "cuda3"
+  ],
+  "comparisons": "At equal thread count compare CPU builds, then processors with the same build. Within each build compare threads 3 and 4. Compare the two original runtime choices. Count candidate differences, threshold crossings and any changed first-RVQ index, separating clean, direct-marked and suite-marked.",
+  "intervention": "For the one known discrepant clean WAV, keep each original runtime's encoder features (z) and first-layer quantization (s). Cross both choices of z and s with the two readout backends (eight model calls to the detector on z - s). Include the two natural endpoints. The six other numerical combinations are internal interventions, never new utterances. Store all four heads and frame scores.",
+  "limits": "A replay identifies sensitivity to the tested configurations only. Library builds and devices can each change multiple numerical operations. An unmarked file has no true payload. No result here authenticates an earlier historical file."
+}

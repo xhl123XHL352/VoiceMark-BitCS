@@ -1,0 +1,17 @@
+{
+  "started": "2026-12-24T11:08:35.333+00:00",
+  "ended": "2026-12-24T11:08:35.896+00:00",
+  "seconds": 0.5619964999932563,
+  "score": 0.7753411531448364,
+  "pred": "0000000011110000",
+  "frames": 155,
+  "samples_16k": 49323,
+  "flags": [],
+  "id": "1272-141231-0000",
+  "index": 0,
+  "corpus": "dev-clean",
+  "speaker": "1272",
+  "kind": "unknown",
+  "file": "audio/1272-141231-0000_unknown.wav",
+  "sha256": "c3ef377191aee9a9c75dbea33182e54aa754e80be9974e18f4a37c5a53f42bdb"
+}

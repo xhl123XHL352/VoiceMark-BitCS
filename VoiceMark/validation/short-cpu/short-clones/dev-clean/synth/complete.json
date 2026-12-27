@@ -1,0 +1,8 @@
+{
+  "count": 3,
+  "protocol_sha256": "735a47150ddb2158a07637878a422f3ba658d3adb8ed9015e68e2c4db15ed48b",
+  "table_sha256": "5851079589df329fc075963a47c89258ec4b35492e548b69f5a76eef700a45ea",
+  "invocation_started": "2026-12-24T11:00:11.241+00:00",
+  "invocation_count": 3,
+  "ended": "2026-12-24T11:08:25.787+00:00"
+}

@@ -1,0 +1,64 @@
+{
+  "plan": "10b19371b69d0c631323da1918d6e8c6d746737d68c897bd96aadd2709f82127",
+  "blind": "7f71764ed0a3e8cb4d2b5186af99d1c76066529f0a2d8709a1c380a7bfc61c27",
+  "device": "cpu",
+  "rows": [
+    {
+      "row": 16703,
+      "bucket": "suite",
+      "corpus": "libri32",
+      "id": "4507-16021-0051",
+      "kind": "wm_identity",
+      "file": "suite/libri32/audio/4507-16021-0051/wm_identity.wav",
+      "truth": "1011000010011111",
+      "wav": "001.wav",
+      "sha256": "c06aec2c6ad89e4ddfac0ba8f2e0a18d6c7c60d5eb3d0db8d81ebcdbad5f8352",
+      "published": "1110000010011111",
+      "read": "1110000010011111",
+      "published_score": 0.9067781567573547,
+      "score": 0.9067781567573547,
+      "score_delta": 0.0,
+      "gate_same": true,
+      "changed_positions": [],
+      "errors_against_truth": [
+        2,
+        4
+      ]
+    },
+    {
+      "row": 17444,
+      "bucket": "suite",
+      "corpus": "sentences/cosy8",
+      "id": "1995-1836-0000",
+      "kind": "sentence",
+      "file": "suite/sentences/cosy8/VoiceMark_1995-1836-0000.wav",
+      "truth": "1000010001011100",
+      "wav": "002.wav",
+      "sha256": "49c3041d63b9c93d4102bd897627f6323c38ef40a32021781cc6777be86ee85d",
+      "published": "1011101110100100",
+      "read": "1011101110100100",
+      "published_score": 0.6505281329154968,
+      "score": 0.6505281329154968,
+      "score_delta": 0.0,
+      "gate_same": true,
+      "changed_positions": [],
+      "errors_against_truth": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+      ]
+    }
+  ],
+  "n": 2,
+  "same": 2,
+  "gate_same": 2,
+  "maximum_score_change": 0.0
+}

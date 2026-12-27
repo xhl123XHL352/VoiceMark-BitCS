@@ -1,0 +1,97 @@
+{
+  "version": 2,
+  "sentence_case": true,
+  "name": "dev-clean",
+  "stage": "synth",
+  "direct_reference": "01d1dcff1e825dc1e201bc3ed7a491aa5a1f86601a7d5c08ba358a530153c670",
+  "source_table": null,
+  "count": 3,
+  "environment": {
+    "device": "cpu",
+    "python": "3.10.9",
+    "system": "Windows-10-10.0.26300-SP0",
+    "architecture": "AMD64",
+    "torch": "2.5.1+cpu",
+    "torchaudio": "2.5.1+cpu",
+    "numpy": "1.26.4",
+    "soundfile": "0.13.1",
+    "threads": 2,
+    "cuda_runtime": null,
+    "torch_cuda_available": false,
+    "gpu": null,
+    "gpu_memory": null,
+    "cpu": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+    "cudnn": null
+  },
+  "settings": {
+    "model": "F5TTS_Base",
+    "package": "1.1.4",
+    "nfe_step": 32,
+    "speed": 1.0,
+    "cfg_strength": 2.0,
+    "sway_sampling_coef": -1.0,
+    "target_rms": 0.1,
+    "remove_silence": false,
+    "cross_fade_duration": 0.15,
+    "seed": "first uint32 SHA256('2025:<id>:tts') big endian",
+    "input": "official F5-TTS API, supplied text, automatic silence trimming and reference clipping",
+    "output": "only generated speech, PCM16 WAV mono at 24 kHz, no reference concatenation",
+    "assets": {
+      "f5": {
+        "repo": "SWivid/F5-TTS",
+        "repo_type": "model",
+        "revision": "84e5a410d9cead4de2f847e7c9369a6440bdfaca",
+        "files": [
+          {
+            "path": "F5TTS_Base/model_1200000.safetensors",
+            "size": 1348645281,
+            "sha256": "4180310f91d592cee4bc14998cd37c781f779cf105e8ca8744d9bd48ca7046ae"
+          },
+          {
+            "path": "F5TTS_Base/vocab.txt",
+            "size": 13800,
+            "git_blob": "cd934390e8f4b3ce98eb319ae618c084d01504b5"
+          }
+        ]
+      },
+      "vocos": {
+        "repo": "charactr/vocos-mel-24khz",
+        "repo_type": "model",
+        "revision": "0feb3fdd929bcd6649e0e7c5a688cf7dd012ef21",
+        "files": [
+          {
+            "path": "config.yaml",
+            "size": 461,
+            "git_blob": "538262138a8b43863802f279909f26ec31c766b3"
+          },
+          {
+            "path": "pytorch_model.bin",
+            "size": 54365991,
+            "sha256": "97ec976ad1fd67a33ab2682d29c0ac7df85234fae875aefcc5fb215681a91b2a"
+          }
+        ]
+      }
+    },
+    "precision": "torch.float32",
+    "vocoder_precision": "torch.float32",
+    "inference": {
+      "labpack/site/f5_tts/api.py": "520e3eafa052475f30e038f2a37addeaa4aafe3b17cf9da172d67f1037b47a53",
+      "labpack/site/f5_tts/infer/utils_infer.py": "e5c71e4f5eb2911b9bc4df6165ee93ec2dcf9c289555f0c190c0dbabb5801184",
+      "labpack/site/f5_tts/model/utils.py": "e34e2884aa51cf508f63b2d094eae0e27dcbc3a339718bc944185f5874573196",
+      "labpack/site/f5_tts/model/cfm.py": "1d186bfb6b2083a80d848e3d4a6b84d3d19bc1ad7e5e7e89404766949a2b4e5c"
+    }
+  },
+  "files": {
+    "lab/scale_plan_v2.json": "8462da1fdd843385d612514a6214c56948030f35d03aaa89e6a67bd487eea8d0",
+    "lab/scale_v2.py": "54e951353d676476dc5edcc8b1f3f5ae46f768f9cff646b546c9b23f43280278",
+    "lab/scale.py": "7622368a721806f34d4eb6d83fd5cdfebade6981cdf87120ded471795ef8a266",
+    "lab/content.py": "af5f8c868227ca650ecb4415887dfb3448889f94218c09dd113fc4fb5a9a4dab",
+    "core/sentence_case.py": "896c024a8bed2a57b03ef94fef5f2c758226fc4619dc559b3524b60ead875333",
+    "lab/trial.py": "44c25fcb39461ad0cdec0ea366dc97da29a4dd5d6962669aa5f55ce0be927a4f",
+    "studio/environment.py": "2d47fad824bd74dd69399661718cb4e09df4b2f0c663c676a2ec06c4f8fde22e",
+    "lab/scale_plan.json": "af91156039dbe50e78a6524f74f70b36a5e9aae5f38d4dc5b6a228eb710eb6d8",
+    "lab/dev-clean.jsonl": "06bd8229f8141b89f0ad1a8b7f0f955fa57c86aa28f97efd9b6f323863a0e954",
+    "lab/clone_text.py": "1c50aac9f67305784c33fbb6d3fe10d91a3934c8b785d9cb70bbb5549e4c9edf",
+    "lab/clone_text.jsonl": "f26976e4e04a51529ebd12cdb758350b9a09838e179296b2dff47e40e72d3b97"
+  }
+}

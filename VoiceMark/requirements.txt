@@ -1,0 +1,11 @@
+# Optional clean Python 3.10 / 3.11 installation for the core workbench.
+# Install torch and torchaudio from the matching PyTorch index first.
+torch==2.5.1
+torchaudio==2.5.1
+numpy==1.26.4
+scipy==1.15.3
+soundfile==0.13.1
+einops==0.8.1
+omegaconf==2.3.0
+PyYAML==6.0.3
+pystoi==0.4.1

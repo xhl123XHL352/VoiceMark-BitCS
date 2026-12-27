@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "purpose": "Post-hoc check of the F5 prompt-length mismatch seen in English continuation transcripts. Retain the original experiment and every failure. No threshold or model is trained or tuned.",
+  "selection": "Use every libri and vctk pair for which the 1.1.4 F5 preprocessing stage logged a clip in either arm. Include both arms even if only one was clipped. Select without consulting individual decoding or ASR success.",
+  "baseline": "Existing second-round F5 generation. Same PCM prompt, same preprocessed SHA-256, target ID, target text, 32-step model, vocoder and seed. Full reference transcript submitted even after the automatic clip.",
+  "intervention": "Transcribe only the exact retained reference audio with Whisper base.en and no text prompt. For clipped inputs replace only the reference text with the nonempty original-word prefix having minimum word edit distance to this transcript. Ties choose the longest prefix. If the recognition is empty or the selected prefix covers all original words, keep the original text. Put a period after a shortened prefix. Unclipped controls keep their original text. Never feed the recognized spelling or target transcript into prefix selection.",
+  "scope": "Post-hoc paired analysis, not a new test set. Both the linguistic conditioning and the inferred F5 duration can change. A better transcript alone does not establish a stronger watermark. Prefix estimates may be incorrect. Some speakers and target sentences repeat.",
+  "outcomes": "Report micro WER for base.en and base, prompt similarity, bitrate-independent 16-bit recovery, exact-and-score>=0.01 recovery and unmarked continuations crossing the same threshold. Include gains, losses, unaltered inputs, the LibriSpeech and VCTK breakdown and paired resampling by speaker. Do not add these observations to the primary sample count.",
+  "intervals": {
+    "unit": "corpus and speaker",
+    "replicates": 5000,
+    "seed": 4262025,
+    "percentile_indices": [
+      124,
+      4874
+    ],
+    "rule": "sample speakers with replacement in the pooled 406-pair follow-up, retaining all their pairs"
+  },
+  "stages": [
+    "align",
+    "synth",
+    "read",
+    "speech",
+    "second"
+  ]
+}

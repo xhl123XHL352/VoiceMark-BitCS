@@ -1,0 +1,8 @@
+torch
+torchaudio
+torchcodec
+beartype
+einops
+omegaconf
+gradio
+pydantic

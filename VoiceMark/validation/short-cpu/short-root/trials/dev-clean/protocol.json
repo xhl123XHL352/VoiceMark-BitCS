@@ -1,0 +1,71 @@
+{
+  "version": 2,
+  "corpus": "dev-clean",
+  "rows": 1,
+  "manifest_length": 400,
+  "trace_order": [
+    "clean",
+    "unknown",
+    "registered",
+    "opus_clean",
+    "opus_unknown",
+    "opus_registered"
+  ],
+  "model_revision": "a22fdf3a853d75ef0b7ca0096c90a5cd8ffef274",
+  "epoch": 46,
+  "weights": {
+    "speechtokenizer/pretrained_model/SpeechTokenizer.pt": "d04593b6c9a4b475f91ca481141a6ef5b23e6ac112f347dd2b2717f193c1c728",
+    "voicemark.pth": "ff9975b18ee175ad05ac0edac88583db468fd56867b3bcdd2efa6584de85bfe4"
+  },
+  "settings": {
+    "seed": 2025,
+    "input": "16 kHz mono first channel PCM16 WAV",
+    "save": "full WAV including clean",
+    "codebook": "10 fixed labels",
+    "codec": "libopus 24k VOIP mono, then PCM16 16k"
+  },
+  "environment": {
+    "device": "cpu",
+    "python": "3.10.9",
+    "system": "Windows-10-10.0.26300-SP0",
+    "architecture": "AMD64",
+    "torch": "2.5.1+cpu",
+    "torchaudio": "2.5.1+cpu",
+    "numpy": "1.26.4",
+    "soundfile": "0.13.1",
+    "threads": 3,
+    "cuda_runtime": null,
+    "torch_cuda_available": false,
+    "gpu": null,
+    "gpu_memory": null,
+    "cpu": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+    "cudnn": null
+  },
+  "core": {
+    "__init__.py": "695189ad68f276155844be4e5754a92cb3783b01a574ef65fcff88f9af04465c",
+    "assets.py": "4a99e48c4a15207a797566a6da98a3f8e779d1bd9b12f89451476cabc7b8331c",
+    "attacks.py": "0f806769e336ed71874dde8d52eae6289112812111a61825e63bbcd8c2c2db9d",
+    "clone.py": "1891c82e9e437a33ed8919e2f4ad663cdfe7589aba940c7d40e9ade75c2d653a",
+    "collect.py": "58dafa97f0552a63e974667cdcb312934bb99270944452a1b7d135142f98cfdf",
+    "common.py": "634cbfcf59af4f11926f72f415580a0ba06181cdca9eb9fe7bed52b4ba566dfb",
+    "data.py": "bb4e469d6404348d3696124ce8c305f01179ea392afe05bdf0fda4256e325a0b",
+    "decode_clones.py": "cc1545b4e85b44478157645bd96688c42aec2d852ee2d467dd76a475064084df",
+    "download_data.py": "f0f07a85820c99835fea3a323c8f16102b9efe55bc3f02e4dddb87dfc7580300",
+    "evaluate.py": "df4aae2337d8fd17dfc4d7b86817f3311c25b9226d519797151f1475f3c54118",
+    "metrics.py": "34db836d6acc6c0f100f00076b6ac587754a2afccd6958ed3152122987af91d0",
+    "model.py": "548748e5f043031792db1b0efc230b591189f6aef875fde4e1fe6377f762c38e",
+    "report.py": "f0bd2af96bf44f6bef9f41cec47b0cd04080d9dcfc12660e6564b344c458e051"
+  },
+  "files": {
+    "lab/trial.py": "44c25fcb39461ad0cdec0ea366dc97da29a4dd5d6962669aa5f55ce0be927a4f",
+    "studio/environment.py": "2d47fad824bd74dd69399661718cb4e09df4b2f0c663c676a2ec06c4f8fde22e",
+    "studio/decision.py": "0e8ce6067c431432a098f9fb2faeb84c3dccfc2627cc72255977f1c613a3f42d",
+    "studio/labels.json": "dca561ccaaf2dcf44250877ef1ff73dad95f45d10726e5d51e7d25ca6fa32eb9",
+    "lab/design.json": "c3458c7afb67187b8aa0bd9000fcd307d7b09323967bb18d6b93c88c41cab3b2",
+    "lab/dev-clean.jsonl": "06bd8229f8141b89f0ad1a8b7f0f955fa57c86aa28f97efd9b6f323863a0e954"
+  },
+  "ffmpeg": {
+    "version": "ffmpeg version 7.1-essentials_build-www.gyan.dev Copyright (c) 2000-2024 the FFmpeg developers",
+    "sha256": "2ce797a0f88d7f067180338fb227f7b1928ea727bd9a4d7a1d022f7c52af71a3"
+  }
+}

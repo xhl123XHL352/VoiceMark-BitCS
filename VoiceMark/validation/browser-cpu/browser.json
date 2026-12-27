@@ -1,0 +1,86 @@
+{
+  "channel": "chrome",
+  "time": "2026-12-24T10:43:05.187Z",
+  "actions": [
+    {
+      "action": "embed",
+      "source": "3d63f01a67b524514d7bee6b966b58d4b6f18f6cfa1f92c847353b824593ee8c",
+      "target": "2b5a668c37a919b3a5807de974b6f821561c41a9254cc682c12209f720cda4ad",
+      "bits": "0010100011001111",
+      "score": 0.7658835053443909,
+      "seconds": 15.523216200002935
+    },
+    {
+      "action": "detect",
+      "source": "2b5a668c37a919b3a5807de974b6f821561c41a9254cc682c12209f720cda4ad",
+      "target": "2b5a668c37a919b3a5807de974b6f821561c41a9254cc682c12209f720cda4ad",
+      "bits": "0010100011001111",
+      "score": 0.7658835053443909,
+      "seconds": 1.6127272000012454
+    },
+    {
+      "action": "edit",
+      "source": "2b5a668c37a919b3a5807de974b6f821561c41a9254cc682c12209f720cda4ad",
+      "target": "753680b4e093885feb7c26b72f46820e28e9e7d79dc405e4024a97d8171a33c8",
+      "bits": "0010100000010001",
+      "score": 0.04903335124254227,
+      "seconds": 3.17938580000191
+    },
+    {
+      "action": "detect",
+      "source": "753680b4e093885feb7c26b72f46820e28e9e7d79dc405e4024a97d8171a33c8",
+      "target": "753680b4e093885feb7c26b72f46820e28e9e7d79dc405e4024a97d8171a33c8",
+      "bits": "0010100000010001",
+      "score": 0.04903335124254227,
+      "seconds": 1.5679126000031829
+    },
+    {
+      "action": "embed",
+      "source": "19a02450b736b1378f4b540e1491b3af26d7818ff96db94de60b3327c4d038f4",
+      "target": "d715941768eb0e555846f180d94f543093ee0fda1185985744fba6b24e330432",
+      "bits": "1000010101010011",
+      "score": 0.14580239355564117,
+      "seconds": 19.08896320000349
+    },
+    {
+      "action": "pair",
+      "source": "3d63f01a67b524514d7bee6b966b58d4b6f18f6cfa1f92c847353b824593ee8c",
+      "target": "c6928db36612dbfd6f0988a753ef82c1e4ce59aa58d9b55a0248a11d52878cd7",
+      "bits": "1000010101010011",
+      "score": 0.6844923496246338,
+      "seconds": 19.19861829999718
+    }
+  ],
+  "checks": [
+    "first real waveform",
+    "unseen file submitted byte-for-byte",
+    "16-bit leading zeros",
+    "separate dry and protected tracks",
+    "view spec",
+    "view frames",
+    "view wave",
+    "audio playback",
+    "download bytes",
+    "100-label lookup",
+    "same scores without new inference",
+    "duplicate library rejected",
+    "local label resolved",
+    "blind detection used downloaded bytes",
+    "same result without truth",
+    "actual resampling",
+    "resampled roundtrip",
+    "bad ID disabled",
+    "random code format",
+    "session history entries",
+    "hardware details",
+    "Mandarin processed on mobile layout",
+    "mobile width",
+    "pair preset uses the held-out FLAC",
+    "fresh unknown is independently encoded and compared",
+    "decision rationale comes from the measured distances",
+    "mobile preset width",
+    "both decisions visible side by side"
+  ],
+  "version": "159.0.8154.113",
+  "completed": "2026-12-24T10:44:13.246Z"
+}

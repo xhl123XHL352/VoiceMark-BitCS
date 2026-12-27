@@ -1,0 +1,57 @@
+{
+  "start": "2026-12-24T06:29:00.346+00:00",
+  "host": "127.0.0.1",
+  "port": 53136,
+  "files": {
+    "8392c120cc8267e70483867fff042e6c3eff389189af6e406815333fb14f4341": "write-source.wav",
+    "e4e68f2a5652cb299716a7b97f2a04c3269986990456137b049443fe0b6a4e75": "write-marked.wav"
+  },
+  "requests": [
+    {
+      "name": "write",
+      "path": "/api/embed?bits=0010100011001111",
+      "method": "POST",
+      "sent": "2026-12-24T06:29:00.346+00:00",
+      "received": "2026-12-24T06:29:08.193+00:00",
+      "status": 200,
+      "request_sha256": "3d63f01a67b524514d7bee6b966b58d4b6f18f6cfa1f92c847353b824593ee8c",
+      "response_bytes": 614235,
+      "receipt_sha256": "8c520b2ffbf9976b53f52c14c177536ff4ec7ebec926ad48d9c135f90815f7a2"
+    },
+    {
+      "name": "blind",
+      "path": "/api/detect",
+      "method": "POST",
+      "sent": "2026-12-24T06:29:08.194+00:00",
+      "received": "2026-12-24T06:29:08.359+00:00",
+      "status": 200,
+      "request_sha256": "e4e68f2a5652cb299716a7b97f2a04c3269986990456137b049443fe0b6a4e75",
+      "response_bytes": 307780,
+      "receipt_sha256": "74cf6d8f6cec8be84c08a1f453fd2574f1d82f9b9e5cbb34cf549117e6a3d6b2"
+    },
+    {
+      "name": "clean",
+      "path": "/api/detect",
+      "method": "POST",
+      "sent": "2026-12-24T06:29:08.360+00:00",
+      "received": "2026-12-24T06:29:08.517+00:00",
+      "status": 200,
+      "request_sha256": "3d63f01a67b524514d7bee6b966b58d4b6f18f6cfa1f92c847353b824593ee8c",
+      "response_bytes": 307878,
+      "receipt_sha256": "1fd7bb5fae4d35636297eb7666aaef33a4092571490323948651ab9c88b3bad1"
+    },
+    {
+      "name": "invalid",
+      "path": "/api/embed?bits=101",
+      "method": "POST",
+      "sent": "2026-12-24T06:29:08.518+00:00",
+      "received": "2026-12-24T06:29:08.536+00:00",
+      "status": 400,
+      "request_sha256": "3d63f01a67b524514d7bee6b966b58d4b6f18f6cfa1f92c847353b824593ee8c",
+      "response_bytes": 69,
+      "receipt_sha256": "97d3fb6069bd8af1b3fda0c07db786e19280a47c24496fea99d633d9031a94f2"
+    }
+  ],
+  "input_sha256": "3d63f01a67b524514d7bee6b966b58d4b6f18f6cfa1f92c847353b824593ee8c",
+  "client_sha256": "487c7d34989042c89a917943037e34e655e7739973c694ef3952418f1558a085"
+}

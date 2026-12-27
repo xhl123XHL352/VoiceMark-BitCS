@@ -1,0 +1,8 @@
+# Experiment protocol hashes are byte-for-byte, also on Windows.
+* -text
+*.wav binary
+*.flac binary
+*.png binary
+*.jpg binary
+*.npz binary
+*.f32 binary

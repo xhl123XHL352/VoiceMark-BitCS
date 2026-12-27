@@ -1,0 +1,46 @@
+{
+  "ok": true,
+  "environment": {
+    "device": "cpu",
+    "python": "3.10.9",
+    "system": "Windows-10-10.0.26300-SP0",
+    "architecture": "AMD64",
+    "torch": "2.5.1+cpu",
+    "torchaudio": "2.5.1+cpu",
+    "numpy": "1.26.4",
+    "soundfile": "0.13.1",
+    "threads": 2,
+    "cuda_runtime": null,
+    "torch_cuda_available": false,
+    "gpu": null,
+    "gpu_memory": null,
+    "cpu": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+    "cudnn": null
+  },
+  "model": "VoiceMark",
+  "path": "studio.replica.Replica",
+  "revision": "a22fdf3a853d75ef0b7ca0096c90a5cd8ffef274",
+  "load_seconds": 2.7381229999955394,
+  "epoch": 46,
+  "learned_missing": 0,
+  "unexpected": 0,
+  "weights": {
+    "speechtokenizer/pretrained_model/SpeechTokenizer.pt": "d04593b6c9a4b475f91ca481141a6ef5b23e6ac112f347dd2b2717f193c1c728",
+    "voicemark.pth": "ff9975b18ee175ad05ac0edac88583db468fd56867b3bcdd2efa6584de85bfe4"
+  },
+  "code": {
+    "engine.py": "0700537d62cab38a6be80bd2b692fb4af6b472577b750e44392ce213b862f6cc",
+    "decision.py": "0e8ce6067c431432a098f9fb2faeb84c3dccfc2627cc72255977f1c613a3f42d",
+    "signal.py": "6cf2f68b87c5e80cfd063b7b834fdf463ca874f30b29f933ac76b686bfbc6ec5",
+    "replica.py": "78641ada64cb4e5146b329b12c12e7bb7989408e65348a0c7ae816cee96d80a2",
+    "labels.json": "dca561ccaaf2dcf44250877ef1ff73dad95f45d10726e5d51e7d25ca6fa32eb9",
+    "model.py": "548748e5f043031792db1b0efc230b591189f6aef875fde4e1fe6377f762c38e"
+  },
+  "clone": false,
+  "smoke": {
+    "score": 0.6669288873672485,
+    "prediction": "1000010101010011",
+    "expected": "1000010101010011",
+    "equal": true
+  }
+}

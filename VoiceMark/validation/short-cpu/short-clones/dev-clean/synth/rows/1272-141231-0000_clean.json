@@ -1,0 +1,30 @@
+{
+  "id": "1272-141231-0000",
+  "index": 0,
+  "kind": "clean",
+  "speaker": "1272",
+  "corpus": "dev-clean",
+  "prompt": "audio/1272-141231-0000/clean.wav",
+  "prompt_sha256": "7c205d4d1e9446847b15425be3180b139455ed18cc221461127e69792813bcac",
+  "ref_text": "A man said to the universe sir i exist.",
+  "target_id": "6295-64301-0004",
+  "target_text": "Earth was gone and heaven was all.",
+  "seed": 1850934222,
+  "started": "2026-12-24T11:00:11.242+00:00",
+  "seconds": 167.10639159999846,
+  "ended": "2026-12-24T11:02:58.349+00:00",
+  "file": "audio/1272-141231-0000_clean.wav",
+  "sha256": "41c937974b34e83dd249e0c850caa3dccb987cb8b7121694b1ff7e1e597c014c",
+  "sample_rate": 24000,
+  "frames": 73728,
+  "duration": 3.072,
+  "peak": 1.110178828239441,
+  "clipped": 13,
+  "preprocessed_sha256": "83db330be1e2cab37cd7bafdc2342720524d23ac794d47e9b9a48afdbf863df8",
+  "preprocessed_seconds": 3.7239375,
+  "clipped_prompt": false,
+  "generation_batches": 1,
+  "messages": [
+    "Generating audio in 1 batches..."
+  ]
+}

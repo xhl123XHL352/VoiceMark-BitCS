@@ -1,0 +1,24 @@
+{
+  "channel": "msedge",
+  "start": "2026-12-24T10:55:36.919Z",
+  "source": "samples/libri.wav",
+  "sha256": "dda49b3e4f87f895ff5bfdd01a7f3376eeff8f442e6d2b491d428eccbc3f3ee9",
+  "device": "Chromium file-backed capture",
+  "physical_microphone": false,
+  "checks": [
+    "no submission while waiting for permission",
+    "cancel releases a delayed stream",
+    "leaving the workbench releases the input without submitting it",
+    "writing disabled during recording",
+    "record button and save trigger no model call",
+    "uploaded actual captured WAV",
+    "downloaded both analysis waveforms",
+    "blind read uses independently submitted bytes"
+  ],
+  "version": "159.0.4402.78",
+  "requests": [
+    "/api/embed",
+    "/api/detect"
+  ],
+  "end": "2026-12-24T10:55:50.483Z"
+}

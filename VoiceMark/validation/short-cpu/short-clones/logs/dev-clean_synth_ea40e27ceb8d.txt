@@ -1,0 +1,16 @@
+{PROJECT}\labpack\site\google\api_core\_python_version_support.py:223: FutureWarning: You are using a non-supported Python version (3.10.9). Google will not post any further updates to google.api_core supporting this Python version. Please upgrade to the latest Python version, or at least Python 3.11, and then update google.api_core.
+  warnings.warn(message, FutureWarning)
+{PROJECT}\labpack\source\jieba-0.42.1\jieba\_compat.py:18: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  import pkg_resources
+Load vocos from local path {PROJECT}\labpack\voice\vocos
+
+vocab :  {PROJECT}\labpack\voice\f5\F5TTS_Base\vocab.txt
+token :  custom
+model :  {PROJECT}\labpack\voice\f5\F5TTS_Base\model_1200000.safetensors
+
+{'device': 'cpu', 'python': '3.10.9', 'system': 'Windows-10-10.0.26300-SP0', 'architecture': 'AMD64', 'torch': '2.5.1+cpu', 'torchaudio': '2.5.1+cpu', 'numpy': '1.26.4', 'soundfile': '0.13.1', 'threads': 2, 'cuda_runtime': None, 'torch_cuda_available': False, 'gpu': None, 'gpu_memory': None, 'cpu': 'Intel64 Family 6 Model 183 Stepping 1, GenuineIntel', 'cudnn': None}
+2026-12-24T11:00:11.241+00:00 dev-clean synth 3 cpu
+2026-12-24T11:02:58.350+00:00 dev-clean synth 1 3 1272-141231-0000_clean 167.11 s for 1
+2026-12-24T11:05:44.302+00:00 dev-clean synth 2 3 1272-141231-0000_unknown 333.06 s for 2
+2026-12-24T11:08:25.784+00:00 dev-clean synth 3 3 1272-141231-0000_registered 494.54 s for 3
+2026-12-24T11:08:25.788+00:00 Complete dev-clean synth 3 5851079589df329fc075963a47c89258ec4b35492e548b69f5a76eef700a45ea

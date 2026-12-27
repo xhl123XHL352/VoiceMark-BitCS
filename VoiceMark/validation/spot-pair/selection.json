@@ -1,0 +1,27 @@
+{
+  "mode": {
+    "rows": [
+      16703,
+      17444
+    ]
+  },
+  "compact": false,
+  "available": {
+    "direct": 9200,
+    "open": 7500,
+    "suite": 164,
+    "mechanism": 396,
+    "expanded": 11990,
+    "registry": 6000
+  },
+  "index": "293db772d8f665b724c2a80bea7b7a8aa3e9ccb2859629453881974af830ea7c",
+  "sampler": "1871f3aec5d227721d95395d45dbe4dd2b30c8faa5bad13d61ef6ac269916068",
+  "rows": [
+    16703,
+    17444
+  ],
+  "digests": [
+    "c06aec2c6ad89e4ddfac0ba8f2e0a18d6c7c60d5eb3d0db8d81ebcdbad5f8352",
+    "49c3041d63b9c93d4102bd897627f6323c38ef40a32021781cc6777be86ee85d"
+  ]
+}

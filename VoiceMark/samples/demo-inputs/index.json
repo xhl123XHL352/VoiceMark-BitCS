@@ -1,0 +1,57 @@
+{
+  "scope": "Archived prompt inputs for the matched MaskGCT replay only. No reference outputs or predictions.",
+  "demo_sha256": "02f452b551f223242a45150995707e8f752c22538ebe90680582c66e0c066bb0",
+  "archive_sha256": "f8159c3c13e27d405abdcb74f1f6d92b82b305c5441d0c7f328bc0800a4204f8",
+  "archive_entry": "VoiceMark/results/runs/libri32/results.jsonl",
+  "entry_sha256": "1b3c7e4ca1cda8c7fc0d59399fd10bf08d29d32555bdc4af3016c66a0d22aae3",
+  "files": [
+    {
+      "id": "4507-16021-0051",
+      "sha256": "0154e24d170bf88c1e9f5388e5ab0fb41ab6328268f8e8e4db87826197f216b5",
+      "file": "4507-16021-0051.wav",
+      "bytes": 197484
+    },
+    {
+      "id": "2300-131720-0041",
+      "sha256": "c5cc78b056f698d2f6f9e23957eb634916c3247cc9f803ba50692d86a2ea6205",
+      "file": "2300-131720-0041.wav",
+      "bytes": 120044
+    },
+    {
+      "id": "2094-142345-0048",
+      "sha256": "b1363b84a99e617d34c0fbc6e98043ccd7854e1ef41f2391203d9881999a6b22",
+      "file": "2094-142345-0048.wav",
+      "bytes": 204524
+    },
+    {
+      "id": "8555-284449-0020",
+      "sha256": "f4edb4c518352b56745072abf4b976a4e6c3a5977975e1277afde8c09ad7f243",
+      "file": "8555-284449-0020.wav",
+      "bytes": 163084
+    },
+    {
+      "id": "237-134500-0016",
+      "sha256": "808b150a1123aaa62474a844622ff00d06283db698d084949cfac19b1d853618",
+      "file": "237-134500-0016.wav",
+      "bytes": 101164
+    },
+    {
+      "id": "1284-1181-0011",
+      "sha256": "723731e8791e20bdfb5f1774dd617078e896ee0b773b2a5a24b0af131c75e557",
+      "file": "1284-1181-0011.wav",
+      "bytes": 248044
+    },
+    {
+      "id": "3575-170457-0010",
+      "sha256": "2c9e0ce75b3d83ec7a3500c55c6e277cc5d12858fc2072de37718dac46121718",
+      "file": "3575-170457-0010.wav",
+      "bytes": 153324
+    },
+    {
+      "id": "1995-1836-0000",
+      "sha256": "1eda07d5258f725cc672b048bf9c0d41a84174d288d51e6d277624c3bd32ab00",
+      "file": "1995-1836-0000.wav",
+      "bytes": 286604
+    }
+  ]
+}

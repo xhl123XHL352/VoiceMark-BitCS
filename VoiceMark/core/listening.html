@@ -1,0 +1,33 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>语音相似度盲听</title>
+<style>
+*{box-sizing:border-box}body{background:#10131b;color:#f5f4ef;font:17px/1.75 system-ui,"Microsoft YaHei";margin:0;padding:5vw}main{max-width:790px;margin:auto}h1{font-size:clamp(28px,4vw,56px);line-height:1.25;margin:24px 0 18px}header{display:flex;justify-content:space-between;align-items:center;color:#89e6cd;font-family:Consolas,monospace}small,p{color:#b9becd}button,select{font:inherit;border-radius:8px;background:#252b38;border:1px solid #343c4e;color:inherit;padding:10px 17px;cursor:pointer}button:hover,button.on{background:#ff946d;color:#171215}button:disabled{opacity:.35;cursor:auto}.row{display:flex;flex-wrap:wrap;gap:9px;align-items:center}.apart{justify-content:space-between}progress{display:block;width:100%;height:9px;accent-color:#89e6cd;margin:20px 0}article{padding:22px 0;border-top:1px solid #343b49}audio{width:min(100%,520px)}#score button{flex:1;min-width:70px}#score strong{display:block;font-size:24px}select{padding:5px}footer{margin-top:25px;display:flex;justify-content:space-between}#hint{margin:1em 0;color:#89e6cd;font-size:14px}
+</style><main>
+<header>VOICE STUDY / SMOS <label>匿名场次 <select id="session"></select></label></header>
+<h1>两段声音像同一个人吗？</h1>
+<p>请使用耳机，先把音量调到舒适水平。每组听完参考音与待评音，评价两者听起来有多像同一个人。可重复播放。你可以随时退出，页面只在本地保存匿名编号和评分。</p>
+<div class="row apart"><b id="num"></b><small id="done"></small></div><progress id="progress" max="40"></progress>
+<article class="row apart"><b>参考音 A</b><audio id="a" controls controlslist="nodownload"></audio></article>
+<article class="row apart"><b>待评音 B</b><audio id="b" controls controlslist="nodownload"></audio></article>
+<div class="row" id="score"></div><div id="hint"></div>
+<footer><button id="prev">← 上一组</button><button id="next">下一组 →</button></footer>
+<p><small>课程研究用。素材取自 LibriSpeech © Vassil Panayotov 与 VCTK 0.92 © Veaux、Yamagishi、MacDonald，采用 CC BY 4.0 许可，含音频处理版本。页面本身不上传数据。</small></p>
+</main><script>
+const [code,items,orders]=/*MATERIAL*/;
+const $=id=>document.getElementById(id),A=$('a'),B=$('b');let session,index,ratings,played,key;
+for(let i=1;i<=15;i++)$('session').add(new Option(String(i).padStart(2,'0'),i));
+function id(){return 'smos-'+code+'-'+session}
+function render(){
+ $('done').textContent='已评分 '+Object.keys(ratings).length+' / 40';$('progress').value=Object.keys(ratings).length;
+ $('prev').disabled=index===0;$('next').disabled=!ratings[key];$('next').textContent=index===39?'导出评分':'下一组 →';
+ $('hint').textContent=ratings[key]?'本组已评分，可以修改。':played.every(Boolean)?'请选择相似度。':'请先完整听完 A 和 B。';
+ [...$('score').children].forEach((e,j)=>{e.classList.toggle('on',ratings[key]===j+1);e.disabled=!ratings[key]&&!played.every(Boolean)})
+}
+function show(){
+ A.pause();B.pause();played=[false,false];const item=items[orders[session-1][index]];key=item[0];
+ A.src='data:audio/wav;base64,'+item[1];B.src='data:audio/wav;base64,'+item[2];$('num').textContent='第 '+(index+1)+' / 40 组';render()
+}
+function init(){session=Number($('session').value);ratings={};try{ratings=JSON.parse(localStorage.getItem(id())||'{}')}catch{}index=orders[session-1].findIndex(i=>!ratings[items[i][0]]);if(index<0)index=39;show()}
+A.onplay=()=>B.pause();B.onplay=()=>A.pause();A.onended=()=>{played[0]=true;render()};B.onended=()=>{played[1]=true;render()};
+['完全不像','不太像','一般','很像','非常像'].forEach((v,j)=>{const e=document.createElement('button');e.innerHTML='<strong>'+(j+1)+'</strong>'+v;e.onclick=()=>{ratings[key]=j+1;render();try{localStorage.setItem(id(),JSON.stringify(ratings))}catch{$('hint').textContent='当前浏览器不支持本地存储，请完成本次听评后再关闭。'}};$('score').append(e)});
+$('session').onchange=init;$('prev').onclick=()=>{index--;show()};$('next').onclick=()=>{if(index<39){index++;show();return}if(Object.keys(ratings).length!==40)return;let e=document.createElement('a');e.download='SMOS-'+code+'-'+session+'.json';e.href=URL.createObjectURL(new Blob([JSON.stringify({session,code,ratings})],{type:'application/json'}));e.click();setTimeout(()=>URL.revokeObjectURL(e.href),10000)};init();
+</script></html>

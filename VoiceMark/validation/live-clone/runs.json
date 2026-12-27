@@ -1,0 +1,122 @@
+[
+  {
+    "name": "upper",
+    "device": "cuda",
+    "command": [
+      "clone",
+      "samples/libri.wav",
+      "--bits",
+      "1000010101010011",
+      "--ref",
+      "WE HAD METERS IN WHICH THERE WERE TWO BOTTLES OF LIQUID",
+      "--target",
+      "A SHORT WALK BY THE RIVER",
+      "--case-mode",
+      "verbatim",
+      "--audit",
+      "auto",
+      "--device",
+      "cuda",
+      "--out",
+      "{CASE}/write"
+    ],
+    "started": "2026-12-24T10:49:34.016+00:00",
+    "ended": "2026-12-24T10:50:25.695+00:00",
+    "receipt": "37725f58c3a1ba15b7711dbf918c82d6eb72a73c9c11a8f2607b4cd96398d1b4"
+  },
+  {
+    "name": "upper",
+    "device": "cuda",
+    "command": [
+      "detect",
+      "{CASE}/write/clone.wav",
+      "--device",
+      "cuda",
+      "--out",
+      "{CASE}/blind"
+    ],
+    "started": "2026-12-24T10:50:25.695+00:00",
+    "ended": "2026-12-24T10:50:39.181+00:00",
+    "receipt": "e57ed6e7223817c2b989e831658d207d7d1d6bcf336a3040d5f3085e9e10ee29"
+  },
+  {
+    "name": "sentence",
+    "device": "cuda",
+    "command": [
+      "clone",
+      "samples/libri.wav",
+      "--bits",
+      "1000010101010011",
+      "--ref",
+      "WE HAD METERS IN WHICH THERE WERE TWO BOTTLES OF LIQUID",
+      "--target",
+      "A SHORT WALK BY THE RIVER",
+      "--case-mode",
+      "auto",
+      "--audit",
+      "auto",
+      "--device",
+      "cuda",
+      "--out",
+      "{CASE}/write"
+    ],
+    "started": "2026-12-24T10:50:39.182+00:00",
+    "ended": "2026-12-24T10:51:32.909+00:00",
+    "receipt": "22ba0f7387078a2bfb6f856e0f787287240215d1cfe75bdfda10d76b6b438f3f"
+  },
+  {
+    "name": "sentence",
+    "device": "cuda",
+    "command": [
+      "detect",
+      "{CASE}/write/clone.wav",
+      "--device",
+      "cuda",
+      "--out",
+      "{CASE}/blind"
+    ],
+    "started": "2026-12-24T10:51:32.909+00:00",
+    "ended": "2026-12-24T10:51:47.270+00:00",
+    "receipt": "1acb35100443c365ceb2d85542285798e4daba03f11e163ca367b4891cd091fa"
+  },
+  {
+    "name": "mandarin",
+    "device": "cuda",
+    "command": [
+      "clone",
+      "samples/mandarin.wav",
+      "--bits",
+      "1000010101010011",
+      "--ref",
+      "植物能制造人类吸入的氧气，吸收人类呼出的二氧化碳。",
+      "--target",
+      "这段声音带有水印，我们一起来听听新的句子。",
+      "--case-mode",
+      "auto",
+      "--audit",
+      "auto",
+      "--device",
+      "cuda",
+      "--out",
+      "{CASE}/write"
+    ],
+    "started": "2026-12-24T10:51:47.271+00:00",
+    "ended": "2026-12-24T10:52:43.446+00:00",
+    "receipt": "1842bb5199551034d1b9ca3c3a1d3be73c86effa9e3c4d548f311cd235593e12"
+  },
+  {
+    "name": "mandarin",
+    "device": "cuda",
+    "command": [
+      "detect",
+      "{CASE}/write/clone.wav",
+      "--device",
+      "cuda",
+      "--out",
+      "{CASE}/blind"
+    ],
+    "started": "2026-12-24T10:52:43.447+00:00",
+    "ended": "2026-12-24T10:52:57.515+00:00",
+    "receipt": "d8b6abb2512560cbbe82ef702cc1293dae8d37e67351ba70b8948c3975bb1378"
+  }
+]

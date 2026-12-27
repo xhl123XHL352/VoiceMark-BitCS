@@ -1,0 +1,64 @@
+{
+  "version": 2,
+  "sentence_case": true,
+  "name": "dev-clean",
+  "stage": "read",
+  "direct_reference": "01d1dcff1e825dc1e201bc3ed7a491aa5a1f86601a7d5c08ba358a530153c670",
+  "source_table": "5851079589df329fc075963a47c89258ec4b35492e548b69f5a76eef700a45ea",
+  "count": 3,
+  "environment": {
+    "device": "cpu",
+    "python": "3.10.9",
+    "system": "Windows-10-10.0.26300-SP0",
+    "architecture": "AMD64",
+    "torch": "2.5.1+cpu",
+    "torchaudio": "2.5.1+cpu",
+    "numpy": "1.26.4",
+    "soundfile": "0.13.1",
+    "threads": 2,
+    "cuda_runtime": null,
+    "torch_cuda_available": false,
+    "gpu": null,
+    "gpu_memory": null,
+    "cpu": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+    "cudnn": null
+  },
+  "settings": {
+    "revision": "a22fdf3a853d75ef0b7ca0096c90a5cd8ffef274",
+    "components": {
+      "__init__.py": "695189ad68f276155844be4e5754a92cb3783b01a574ef65fcff88f9af04465c",
+      "assets.py": "4a99e48c4a15207a797566a6da98a3f8e779d1bd9b12f89451476cabc7b8331c",
+      "attacks.py": "0f806769e336ed71874dde8d52eae6289112812111a61825e63bbcd8c2c2db9d",
+      "clone.py": "1891c82e9e437a33ed8919e2f4ad663cdfe7589aba940c7d40e9ade75c2d653a",
+      "collect.py": "58dafa97f0552a63e974667cdcb312934bb99270944452a1b7d135142f98cfdf",
+      "common.py": "634cbfcf59af4f11926f72f415580a0ba06181cdca9eb9fe7bed52b4ba566dfb",
+      "data.py": "bb4e469d6404348d3696124ce8c305f01179ea392afe05bdf0fda4256e325a0b",
+      "decode_clones.py": "cc1545b4e85b44478157645bd96688c42aec2d852ee2d467dd76a475064084df",
+      "download_data.py": "f0f07a85820c99835fea3a323c8f16102b9efe55bc3f02e4dddb87dfc7580300",
+      "evaluate.py": "df4aae2337d8fd17dfc4d7b86817f3311c25b9226d519797151f1475f3c54118",
+      "metrics.py": "34db836d6acc6c0f100f00076b6ac587754a2afccd6958ed3152122987af91d0",
+      "model.py": "548748e5f043031792db1b0efc230b591189f6aef875fde4e1fe6377f762c38e",
+      "report.py": "f0bd2af96bf44f6bef9f41cec47b0cd04080d9dcfc12660e6564b344c458e051"
+    },
+    "reader": "78641ada64cb4e5146b329b12c12e7bb7989408e65348a0c7ae816cee96d80a2",
+    "matcher": "0e8ce6067c431432a098f9fb2faeb84c3dccfc2627cc72255977f1c613a3f42d",
+    "loader": "first channel, torchaudio 24 kHz to 16 kHz, no cropping",
+    "weights": {
+      "speechtokenizer/pretrained_model/SpeechTokenizer.pt": "d04593b6c9a4b475f91ca481141a6ef5b23e6ac112f347dd2b2717f193c1c728",
+      "voicemark.pth": "ff9975b18ee175ad05ac0edac88583db468fd56867b3bcdd2efa6584de85bfe4"
+    }
+  },
+  "files": {
+    "lab/scale_plan_v2.json": "8462da1fdd843385d612514a6214c56948030f35d03aaa89e6a67bd487eea8d0",
+    "lab/scale_v2.py": "54e951353d676476dc5edcc8b1f3f5ae46f768f9cff646b546c9b23f43280278",
+    "lab/scale.py": "7622368a721806f34d4eb6d83fd5cdfebade6981cdf87120ded471795ef8a266",
+    "lab/content.py": "af5f8c868227ca650ecb4415887dfb3448889f94218c09dd113fc4fb5a9a4dab",
+    "core/sentence_case.py": "896c024a8bed2a57b03ef94fef5f2c758226fc4619dc559b3524b60ead875333",
+    "lab/trial.py": "44c25fcb39461ad0cdec0ea366dc97da29a4dd5d6962669aa5f55ce0be927a4f",
+    "studio/environment.py": "2d47fad824bd74dd69399661718cb4e09df4b2f0c663c676a2ec06c4f8fde22e",
+    "lab/scale_plan.json": "af91156039dbe50e78a6524f74f70b36a5e9aae5f38d4dc5b6a228eb710eb6d8",
+    "lab/dev-clean.jsonl": "06bd8229f8141b89f0ad1a8b7f0f955fa57c86aa28f97efd9b6f323863a0e954",
+    "lab/clone_text.py": "1c50aac9f67305784c33fbb6d3fe10d91a3934c8b785d9cb70bbb5549e4c9edf",
+    "lab/clone_text.jsonl": "f26976e4e04a51529ebd12cdb758350b9a09838e179296b2dff47e40e72d3b97"
+  }
+}

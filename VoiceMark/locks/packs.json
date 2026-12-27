@@ -1,0 +1,112 @@
+[
+  {
+    "group": "02-core",
+    "name": "VoiceMark-02-core.zip",
+    "title": "核心权重",
+    "files": 2,
+    "bytes": 568338249,
+    "extracted_bytes": 568337819,
+    "sha256": "0825c202278cb2c66f31a7920447232257ef5b82242a53ef213f243f465c883f",
+    "manifest_sha256": "09a3820e00c9102b506c98a4b9017a7bdbe86455ab8c855238ac66b45124e159"
+  },
+  {
+    "group": "03-cpu",
+    "name": "VoiceMark-03-cpu.zip",
+    "title": "Windows 便携环境",
+    "files": 16591,
+    "bytes": 1240634068,
+    "extracted_bytes": 1406747125,
+    "sha256": "7da295603193e206525009d95d33f0cb5af12e72ea4f950789e45a4a55ee3cdf",
+    "manifest_sha256": "af5529c442d0fc904b2435a9903f7bb3c26bd4917cf2ee53256a9af385b026d7"
+  },
+  {
+    "group": "04-inputs",
+    "name": "VoiceMark-04-inputs.zip",
+    "title": "原始语料",
+    "files": 6170,
+    "bytes": 884423736,
+    "extracted_bytes": 883434146,
+    "sha256": "006a913c0f77ebaa132d9f35ab74c0528baac7a27f6e69c9f91e4691d7eaf41b",
+    "manifest_sha256": "1d4af419d3e4ce093db97862670255a4c1ad07af8dd11d0a47abe9cab040dce9"
+  },
+  {
+    "group": "05-recordings",
+    "name": "VoiceMark-05-recordings.zip",
+    "title": "逐条实测音频与原始记录",
+    "files": 129313,
+    "bytes": 9143541330,
+    "extracted_bytes": 9316814534,
+    "sha256": "91b4bf53dbc3afe34aac1da6483c1e78f0558639c65e37fe6586b4fbdbb4ed9f",
+    "manifest_sha256": "4c9850981ff44bb9542079e80dcc833efb328960e44785b12f9e6edc4b61197a"
+  },
+  {
+    "group": "06-lab",
+    "name": "VoiceMark-06-lab.zip",
+    "title": "扩展实验环境",
+    "files": 27269,
+    "bytes": 695847827,
+    "extracted_bytes": 1007008142,
+    "sha256": "d85f192188d3d09c1c7ada98d55a1f5ecea10db4537faf2364a4e949e47b0cb3",
+    "manifest_sha256": "bacd66f73bfc2268e61c3934292508095c418e2367fb7c71e8d1f6d422b3f38c"
+  },
+  {
+    "group": "07-f5-vocos",
+    "name": "VoiceMark-07-f5-vocos.zip",
+    "title": "F5-TTS 与 Vocos 权重",
+    "files": 4,
+    "bytes": 1403018700,
+    "extracted_bytes": 1403025533,
+    "sha256": "12ad7814c93c63e77848ca9840af3c5c2ed4ba177037a4b947b73b75d321e5c8",
+    "manifest_sha256": "f5da02aaaa1c868d20d227c0644a519765eece13ed45a9b678ee5207e3b9daf4"
+  },
+  {
+    "group": "08-cosyvoice",
+    "name": "VoiceMark-08-cosyvoice.zip",
+    "title": "CosyVoice 权重",
+    "files": 6,
+    "bytes": 2295723352,
+    "extracted_bytes": 2295726607,
+    "sha256": "8f6b33d7c91b320899a1d3045fe750f88aafc90dcf634aa688787b635bc7d80f",
+    "manifest_sha256": "7625d51b744a8b1e0238b9dfec31133b96b077e95e056b96a0f952fb75e7ebd9"
+  },
+  {
+    "group": "09-maskgct",
+    "name": "VoiceMark-09-maskgct.zip",
+    "title": "MaskGCT 权重",
+    "files": 6,
+    "bytes": 6581017040,
+    "extracted_bytes": 6581015656,
+    "sha256": "45c2b4462c37b8784eb1b9bd9005b0d6e97b0b255c7940d56356531e778616b1",
+    "manifest_sha256": "3c222c817c1dc5295fcf0ef239d144d65d25362f75326bf8a5ead06f929e9b70"
+  },
+  {
+    "group": "10-w2v",
+    "name": "VoiceMark-10-w2v.zip",
+    "title": "W2V-BERT 权重",
+    "files": 3,
+    "bytes": 2322065338,
+    "extracted_bytes": 2322065885,
+    "sha256": "5aa8bfc5f7d084c2cc18ff9df6cf5719a56e20a07d3e809b73d3df9ec85a270a",
+    "manifest_sha256": "6843b27bc13cf7bbd0adc2e887a6869d4731d42549307acd1c03c416c94086c5"
+  },
+  {
+    "group": "11-baselines-whisper",
+    "name": "VoiceMark-11-baselines-whisper.zip",
+    "title": "基线与语音识别权重",
+    "files": 8,
+    "bytes": 520971821,
+    "extracted_bytes": 520977923,
+    "sha256": "90f4527615f7653f4512f2f0111a6ee17466c18f4092de10e81ca59f23401996",
+    "manifest_sha256": "3124b15826abe93bd41bf44bf59dbb59089c873d01a8598be26c69f292adf481"
+  },
+  {
+    "group": "12-cuda",
+    "name": "VoiceMark-12-cuda.zip",
+    "title": "Windows CUDA 加速环境",
+    "files": 11170,
+    "bytes": 5732304101,
+    "extracted_bytes": 5806957597,
+    "sha256": "127ba319ba8e044026db6dc30d9a3e01e940afc17f1eb5a7d0bd413cb88b7b0a",
+    "manifest_sha256": "85b9af01c3f9d9d91ed45863088d57d02f4dbda7d512d9d912f013376c8a33a2"
+  }
+]

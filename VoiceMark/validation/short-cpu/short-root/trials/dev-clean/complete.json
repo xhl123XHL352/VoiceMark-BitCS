@@ -1,0 +1,9 @@
+{
+  "count": 1,
+  "signals": 6,
+  "protocol_sha256": "0d0ab01fa1b611799ba05ce1548fc3938c66baf6eb9df70acbe00df2b101055a",
+  "table_sha256": "01d1dcff1e825dc1e201bc3ed7a491aa5a1f86601a7d5c08ba358a530153c670",
+  "this_invocation_started": "2026-12-24T10:59:24.580+00:00",
+  "ended": "2026-12-24T10:59:36.642+00:00",
+  "this_invocation_rows": 1
+}

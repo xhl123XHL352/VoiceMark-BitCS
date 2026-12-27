@@ -1,0 +1,9 @@
+﻿corpus,kind,n,target_ids,distinct,repeated,most,example,recovered,per_recording,per_text,difference_pp
+libri,marked,2600,1665,1665,671,6,Were i in the warm room with all the splendor and magnificence.,2017,0.7757692307692308,0.7770570570570571,0.12878262878263103
+vctk,marked,2000,1238,1110,542,9,Some have accepted it as a miracle without physical explanation.,1612,0.806,0.8091305591305591,0.3130559130559041
+dev-clean,unknown,400,247,247,109,5,The fact is she's feeling rather seedy poor child.,302,0.755,0.7530364372469636,-0.19635627530364408
+dev-clean,registered,400,247,247,109,5,The fact is she's feeling rather seedy poor child.,321,0.8025,0.8101214574898785,0.7621457489878525
+dev-other,unknown,330,216,216,83,6,I am lord said he and i have met with much trouble and received wounds unsupportable.,237,0.7181818181818181,0.7070216049382716,-1.1160213243546546
+dev-other,registered,330,216,216,83,6,I am lord said he and i have met with much trouble and received wounds unsupportable.,243,0.7363636363636363,0.7403549382716049,0.3991301907968592
+mandarin,unknown,200,129,129,52,4,现年 53 岁的库莫（Cuomo）从今年年初开始担任州长，并于上个月签署了一项将同性婚姻合法化的法案。,171,0.855,0.8708010335917312,1.580103359173124
+mandarin,registered,200,129,129,52,4,现年 53 岁的库莫（Cuomo）从今年年初开始担任州长，并于上个月签署了一项将同性婚姻合法化的法案。,189,0.945,0.9341085271317829,-1.0891472868217011

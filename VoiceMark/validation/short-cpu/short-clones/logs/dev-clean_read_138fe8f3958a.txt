@@ -1,0 +1,6 @@
+{'device': 'cpu', 'python': '3.10.9', 'system': 'Windows-10-10.0.26300-SP0', 'architecture': 'AMD64', 'torch': '2.5.1+cpu', 'torchaudio': '2.5.1+cpu', 'numpy': '1.26.4', 'soundfile': '0.13.1', 'threads': 2, 'cuda_runtime': None, 'torch_cuda_available': False, 'gpu': None, 'gpu_memory': None, 'cpu': 'Intel64 Family 6 Model 183 Stepping 1, GenuineIntel', 'cudnn': None}
+2026-12-24T11:08:32.308+00:00 dev-clean read 3 cpu
+2026-12-24T11:08:35.333+00:00 dev-clean read 1 3 1272-141231-0000_clean 3.03 s for 1
+2026-12-24T11:08:35.897+00:00 dev-clean read 2 3 1272-141231-0000_unknown 3.59 s for 2
+2026-12-24T11:08:36.509+00:00 dev-clean read 3 3 1272-141231-0000_registered 4.2 s for 3
+2026-12-24T11:08:36.513+00:00 Complete dev-clean read 3 ae648665c3344ac971e265e1b7372d76604595b76c47a08f23e8cfd978223861

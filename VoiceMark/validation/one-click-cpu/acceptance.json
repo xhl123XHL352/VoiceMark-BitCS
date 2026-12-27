@@ -1,0 +1,19 @@
+{
+  "start": "2026-12-24T12:24:26.439+00:00",
+  "server_pid": 19892,
+  "server_stopped": "2026-12-24T12:24:47.714+00:00",
+  "reader_pid": 22652,
+  "detect": [
+    "detect",
+    "http/write-marked.wav",
+    "--device",
+    "cpu",
+    "--out",
+    "recheck"
+  ],
+  "detect_exit": 0,
+  "end": "2026-12-24T12:24:57.961+00:00",
+  "script": "2f24c8394bdb4d747dc378dd61a8a3dbf8d06679f2c8d33d00ff4d3bd36ceb64",
+  "http_index": "c7523d43513e92adf0d96bd14da562e85b108cbd4e2f6e7e6759ab80899e3b11",
+  "receipt": "3c8c497d4b0a790a23338631ecf32ac9eb9878981627506ab19c6f9d3ab88150"
+}

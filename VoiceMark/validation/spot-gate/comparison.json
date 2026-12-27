@@ -1,0 +1,49 @@
+{
+  "plan": "1bccac4fded54a5067cb7f6a019031f2d99c2cd4064bf8ff049427300c9eb333",
+  "blind": "99cdef8e0857cbd4fb759e529a9298f4976faa3e0e4f3ef506f1096b8f48a3e8",
+  "device": "cpu",
+  "rows": [
+    {
+      "row": 23336,
+      "bucket": "expanded",
+      "corpus": "vctk",
+      "id": "p293_132",
+      "kind": "marked",
+      "file": "scale/vctk/synth/audio/p293_132_marked.wav",
+      "truth": "0010100000000001",
+      "wav": "001.wav",
+      "sha256": "2291f6df80b3c8b68f46e805d25932544fe465418cf2c55825cd91acb6500e5a",
+      "published": "0010100000000001",
+      "read": "0010100000000001",
+      "published_score": 0.0003669462166726589,
+      "score": 0.00037260347744449973,
+      "score_delta": 5.657260771840811e-06,
+      "gate_same": true,
+      "changed_positions": [],
+      "errors_against_truth": []
+    },
+    {
+      "row": 26510,
+      "bucket": "expanded",
+      "corpus": "vctk",
+      "id": "p339_249",
+      "kind": "marked",
+      "file": "scale/vctk/synth/audio/p339_249_marked.wav",
+      "truth": "0101101011101011",
+      "wav": "002.wav",
+      "sha256": "00edd64388ab3440f8437c6394bd9f9a8760a4f1c1d00fed8e240fe388ab9965",
+      "published": "0101101011101011",
+      "read": "0101101011101011",
+      "published_score": 0.0029537975788116455,
+      "score": 0.0029614255763590336,
+      "score_delta": 7.627997547388077e-06,
+      "gate_same": true,
+      "changed_positions": [],
+      "errors_against_truth": []
+    }
+  ],
+  "n": 2,
+  "same": 2,
+  "gate_same": 2,
+  "maximum_score_change": 7.627997547388077e-06
+}

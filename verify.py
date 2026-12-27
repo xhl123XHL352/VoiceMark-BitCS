@@ -10,6 +10,15 @@ sys.path.insert(0, str(CODE))
 from scale_report import validate, stats, read, read_jsonl, digest
 from vmkit.assets import verify
 
+def run_course_script(name, *args):
+    # The isolated portable Python supplied with the workbench uses its own ._pth.
+    loader = ("import sys,runpy;from pathlib import Path;"
+              "sys.path.insert(0,str(Path.cwd()));sys.argv=sys.argv[1:];"
+              "runpy.run_path(sys.argv[0],run_name='__main__')")
+    subprocess.run([sys.executable, '-B', '-X', 'utf8', '-c', loader, name, *args],
+                   cwd=CODE, check=True)
+
+
 def verify_files():
     for line in (ROOT/'SHA256SUMS').read_text(encoding='utf8').splitlines():
         sha, name = line.split('  ', 1)
@@ -19,7 +28,7 @@ def verify_files():
     for item in read(CODE/'configs/assets.lock.json')['voicemark']['files']:
         if not item['path'].endswith(('.pt', '.pth')):
             assert verify(model/item['path'],item), item['path']
-    subprocess.run([sys.executable,'-B','compact.py','verify'],cwd=CODE,check=True)
+    run_course_script('compact.py', 'verify')
 
 def verify_scale():
     report = read(RESULTS/'summary.json')
@@ -106,7 +115,7 @@ def main():
         assert y['embed']['correct']==y['detect']['correct']==16
     print('Saved inference records: 3/3 methods verified. See smoke_live.py to rerun.')
     report=verify_scale()
-    subprocess.run([sys.executable,'-B','check_submission.py',str(ROOT)],cwd=CODE,check=True)
+    run_course_script('check_submission.py', str(ROOT))
     demo=Path(sys.argv[1]) if len(sys.argv)==2 else ROOT/'02_VoiceMark_Demo.html'
     if len(sys.argv)==2 or demo.exists():
         verify_demo(demo,report)

@@ -1,0 +1,4 @@
+{"path":"labpack/voice/f5/F5TTS_Base/model_1200000.safetensors","bytes":1348645281,"sha256":"4180310f91d592cee4bc14998cd37c781f779cf105e8ca8744d9bd48ca7046ae"}
+{"path":"labpack/voice/f5/F5TTS_Base/vocab.txt","bytes":13800,"sha256":"2a05f992e00af9b0bd3800a8d23e78d520dbd705284ed2eedb5f4bd29398fa3c"}
+{"path":"labpack/voice/vocos/config.yaml","bytes":461,"sha256":"da9033922f969a47f0c160010226919e59f27761fd5066f3828d46de6650b0fc"}
+{"path":"labpack/voice/vocos/pytorch_model.bin","bytes":54365991,"sha256":"97ec976ad1fd67a33ab2682d29c0ac7df85234fae875aefcc5fb215681a91b2a"}

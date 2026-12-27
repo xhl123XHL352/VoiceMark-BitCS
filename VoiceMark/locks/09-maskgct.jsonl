@@ -1,0 +1,6 @@
+{"path":"labpack/voice/mask/acoustic_codec/model.safetensors","bytes":170172536,"sha256":"2be0eb4c6a526c666584cb0c6ad9dce96e7b29752a39e113249a7e65e17d97d9"}
+{"path":"labpack/voice/mask/acoustic_codec/model_1.safetensors","bytes":512832144,"sha256":"9dbacf8050a4b0d7948eb4224fdc7c61dfe9cb7876d8f32560b93727358256a5"}
+{"path":"labpack/voice/mask/s2a_model/s2a_model_1layer/model.safetensors","bytes":1321418200,"sha256":"4d5880e467cb82cac502c6122df2b1242c721c46b8f769161d5f64cf65d9e71c"}
+{"path":"labpack/voice/mask/s2a_model/s2a_model_full/model.safetensors","bytes":1413786096,"sha256":"27518b0ffae8afdeec8d9b6102868ced38d2a93477eb992d381c188383e78cfa"}
+{"path":"labpack/voice/mask/semantic_codec/model.safetensors","bytes":177183712,"sha256":"ec947271175d8cad75ec37e83aa487e27c97a0f72a303393772da5ffa84bddf2"}
+{"path":"labpack/voice/mask/t2s_model/model.safetensors","bytes":2985622968,"sha256":"543156edd53f533572b751ca2e179c498b51fe96bb8a181e82e31b5ef455230e"}

@@ -1,0 +1,128 @@
+{
+  "channel": "chrome",
+  "time": "2026-12-24T11:52:43.500Z",
+  "actions": [
+    {
+      "action": "embed",
+      "source": "3d63f01a67b524514d7bee6b966b58d4b6f18f6cfa1f92c847353b824593ee8c",
+      "target": "e4e68f2a5652cb299716a7b97f2a04c3269986990456137b049443fe0b6a4e75",
+      "bits": "0010100011001111",
+      "score": 0.766563892364502,
+      "seconds": 0.6197736000031
+    },
+    {
+      "action": "detect",
+      "source": "e4e68f2a5652cb299716a7b97f2a04c3269986990456137b049443fe0b6a4e75",
+      "target": "e4e68f2a5652cb299716a7b97f2a04c3269986990456137b049443fe0b6a4e75",
+      "bits": "0010100011001111",
+      "score": 0.766563892364502,
+      "seconds": 0.18739490000007208
+    },
+    {
+      "action": "edit",
+      "source": "e4e68f2a5652cb299716a7b97f2a04c3269986990456137b049443fe0b6a4e75",
+      "target": "f08cb6ab933ef47731cb720d03e4fe44542eddece016f7c0ebf3a8ab89ea6895",
+      "bits": "0010100000010001",
+      "score": 0.04425983130931854,
+      "seconds": 0.35834910000266973
+    },
+    {
+      "action": "detect",
+      "source": "f08cb6ab933ef47731cb720d03e4fe44542eddece016f7c0ebf3a8ab89ea6895",
+      "target": "f08cb6ab933ef47731cb720d03e4fe44542eddece016f7c0ebf3a8ab89ea6895",
+      "bits": "0010100000010001",
+      "score": 0.04425983130931854,
+      "seconds": 0.19781089999014512
+    },
+    {
+      "action": "embed",
+      "source": "19a02450b736b1378f4b540e1491b3af26d7818ff96db94de60b3327c4d038f4",
+      "target": "04cf8fee7bf985e1ca0a12421654571d5f08ff6d60fd12151a4eee75d4cf3417",
+      "bits": "1000010101010011",
+      "score": 0.14706449210643768,
+      "seconds": 0.7585344999970403
+    },
+    {
+      "action": "pair",
+      "source": "3d63f01a67b524514d7bee6b966b58d4b6f18f6cfa1f92c847353b824593ee8c",
+      "target": "095814814c5d45d34edcab5484e5a13494eb87d72ed35ad1f88132b94d343733",
+      "bits": "1000010101010011",
+      "score": 0.6840915679931641,
+      "seconds": 1.0018261999939568
+    },
+    {
+      "action": "clone",
+      "source": "dda49b3e4f87f895ff5bfdd01a7f3376eeff8f442e6d2b491d428eccbc3f3ee9",
+      "target": "efd4f9d8eac0a55bfbfd4d02f3873f8a0758e520ffdb003e5845e277b26e74aa",
+      "bits": "1000010101010011",
+      "score": 0.7505829930305481,
+      "seconds": 40.11135680000007
+    },
+    {
+      "action": "detect",
+      "source": "efd4f9d8eac0a55bfbfd4d02f3873f8a0758e520ffdb003e5845e277b26e74aa",
+      "target": "efd4f9d8eac0a55bfbfd4d02f3873f8a0758e520ffdb003e5845e277b26e74aa",
+      "bits": "1000010101010011",
+      "score": 0.7505829930305481,
+      "seconds": 0.08504829999583308
+    },
+    {
+      "action": "clone",
+      "source": "19a02450b736b1378f4b540e1491b3af26d7818ff96db94de60b3327c4d038f4",
+      "target": "9f9dc2e120185b8e6d7e06b269c894fc4de45470571f941b0f2ae0687bd44925",
+      "bits": "1000010101011111",
+      "score": 0.21758660674095154,
+      "seconds": 32.881494399989606
+    },
+    {
+      "action": "detect",
+      "source": "9f9dc2e120185b8e6d7e06b269c894fc4de45470571f941b0f2ae0687bd44925",
+      "target": "9f9dc2e120185b8e6d7e06b269c894fc4de45470571f941b0f2ae0687bd44925",
+      "bits": "1000010101011111",
+      "score": 0.21758660674095154,
+      "seconds": 0.14868670000578277
+    }
+  ],
+  "checks": [
+    "first real waveform",
+    "unseen file submitted byte-for-byte",
+    "16-bit leading zeros",
+    "separate dry and protected tracks",
+    "view spec",
+    "view frames",
+    "view wave",
+    "audio playback",
+    "download bytes",
+    "100-label lookup",
+    "same scores without new inference",
+    "duplicate library rejected",
+    "local label resolved",
+    "blind detection used downloaded bytes",
+    "same result without truth",
+    "actual resampling",
+    "resampled roundtrip",
+    "bad ID disabled",
+    "random code format",
+    "session history entries",
+    "hardware details",
+    "Mandarin processed on mobile layout",
+    "mobile width",
+    "pair preset uses the held-out FLAC",
+    "fresh unknown is independently encoded and compared",
+    "decision rationale comes from the measured distances",
+    "mobile preset width",
+    "both decisions visible side by side",
+    "F5 generated distinct waveform",
+    "live all-capitals policy matches the measured protocol",
+    "unprompted speech checks use the exact returned audio",
+    "ASR in result",
+    "downloaded en F5 output is byte-identical",
+    "blind read of F5 output",
+    "Mandarin raw transcript belongs to the synthesized WAV",
+    "both Mandarin edit distances shown",
+    "downloaded zh F5 output is byte-identical",
+    "blind read of Mandarin F5 waveform"
+  ],
+  "version": "159.0.8154.113",
+  "completed": "2026-12-24T11:54:09.132Z"
+}

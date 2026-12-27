@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VoiceMark · 语音水印工作台</title>
+<link rel="icon" type="image/svg+xml" href="/logo.svg"><link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="mast">
+ <div class="wrap mast-inner">
+  <a class="brand" href="#studio" aria-label="返回工作台"><img src="/logo.svg" alt="">VoiceMark</a>
+  <nav aria-label="功能导航">
+   <a href="#studio" data-tab="studio" class="current"><i data-i="wave"></i>水印工作台</a>
+   <a href="#clone" data-tab="clone"><i data-i="layers"></i>克隆对照</a>
+   <a href="#attribution" data-tab="attribution"><i data-i="branch"></i>归属实验</a>
+   <a href="#records" data-tab="records"><i data-i="db"></i>数据检索</a>
+  </nav>
+  <div class="mast-tools">
+   <button id="device" title="查看当前设备与模型版本" class="chip"><span class="status-dot"></span><span id="deviceText">正在连接</span></button>
+   <button id="help" class="circle plain" aria-label="使用说明" title="使用说明"><i data-i="help"></i></button>
+  </div>
+ </div>
+</header>
+<main class="wrap" id="main">
+ <section id="studio" data-page>
+  <div class="heading">
+   <div><h1>语音水印工作台</h1><p>上传或录制语音，写入并读回 16 位编号。</p></div>
+   <div class="head-end"><button class="link" id="history"><i data-i="history"></i>本次记录 <span id="historyCount">0</span></button></div>
+  </div>
+  <div class="workspace">
+   <aside class="panel controls">
+    <fieldset id="controlSet">
+     <legend class="cap">选择操作</legend>
+     <div class="modes" id="modes">
+      <button data-act="embed" class="chosen" aria-pressed="true"><i data-i="write"></i>写入水印</button>
+      <button data-act="detect" aria-pressed="false"><i data-i="scan"></i>独立检测</button>
+      <button data-act="edit" aria-pressed="false"><i data-i="sliders"></i>音频处理</button>
+      <button data-act="clone" aria-pressed="false"><i data-i="mic2"></i>现场克隆</button>
+      <button data-act="pair" aria-pressed="false"><i data-i="branch"></i>三路归属对照</button>
+      <button data-act="layers" aria-pressed="false"><i data-i="layers"></i>分层对照</button>
+     </div>
+     <div class="cut"></div>
+     <div class="spread"><label class="cap" for="file">输入语音</label><button id="record" class="link"><i data-i="mic"></i><span>录音</span></button></div>
+     <div id="drop" class="drop" tabindex="0" role="button" aria-label="上传语音文件">
+      <input type="file" id="file" hidden accept="audio/*,.wav,.mp3,.flac,.ogg,.aif,.aiff">
+      <div class="up-symbol"><i data-i="upload"></i></div>
+      <div><strong>点击上传或拖入音频</strong><small>WAV / FLAC / MP3 等 · 至多 30 秒</small></div>
+     </div>
+     <div class="example-row"><span>试用样例</span><div id="examples"></div></div>
+     <div class="cut"></div>
+     <div id="effectBlock" hidden>
+      <label class="cap" for="effect">处理方式</label><select class="input" id="effect"></select>
+      <p class="hint">对当前输入进行处理，对比处理前后的读数。可先写入，再将生成的音频送到这里。</p>
+     </div>
+     <div id="payloadBlock">
+      <div class="spread"><label for="labelSelect" id="labelCaption" class="cap">水印编号</label><button id="random" class="link" title="生成未登记编号"><i data-i="shuffle"></i>随机</button></div>
+      <select class="input" id="labelSelect" aria-label="来源标签"></select>
+     </div>
+     <div id="blindBlock" hidden>
+      <label class="checkline"><input type="checkbox" id="hasExpected">对照已知编号<span class="small">可选</span></label>
+      <p class="hint" id="blindHint">只提交音频就能解码。对照编号仅用于统计位错，不参与模型推理。</p>
+     </div>
+     <div id="bitBlock">
+      <div class="bits-input"><input id="bits" type="text" inputmode="numeric" autocomplete="off" spellcheck="false" aria-label="16 位二进制编号"><button class="plain" id="copy" aria-label="复制编号" title="复制编号"><i data-i="copy"></i></button></div>
+      <div class="hint spread"><span id="bitHelp">可直接修改 16 位二进制编号</span><b id="bitsLen"></b></div>
+     </div>
+     <div id="pairBlock" hidden>
+      <div class="spread"><label for="unknown" class="cap">未登记编号</label><button id="pairRandom" class="link"><i data-i="shuffle"></i>随机</button></div>
+      <div class="bits-input"><input id="unknown" type="text" inputmode="numeric" autocomplete="off" spellcheck="false" aria-label="未登记的 16 位编号"></div>
+      <p class="hint" id="unknownHelp"></p>
+      <button id="loadAcceptance" type="button" class="link" disabled><i data-i="branch"></i>载入验收录音与编号</button>
+      <label class="checkline" id="pairOpusLabel"><input type="checkbox" id="pairOpus">同时测试 Opus 24 kb/s</label>
+     </div>
+     <div id="layersBlock" hidden>
+      <div class="spread"><label for="layerPreset" class="cap">写入位置</label><span class="small" id="layerCount"></span></div>
+      <select id="layerPreset" class="input">
+       <option value="01110000">前 3 个声学层</option>
+       <option value="00000111">后 3 个声学层</option>
+       <option value="10000000">仅语义层</option>
+       <option value="01000000">首个声学层</option>
+       <option value="00000001">末个声学层</option>
+       <option value="01111111">全部声学层（标准）</option>
+       <option value="00000000">只重建</option>
+       <option value="custom">自选组合</option>
+      </select>
+      <div class="rvq-switch" role="group" aria-label="从左到右选择第 1 至 8 层" id="layerSwitch"></div>
+      <p class="hint" id="layerHint" aria-live="polite"></p>
+      <button type="button" class="link" id="loadLayerExample" disabled><i data-i="layers"></i>载入分层验收录音与编号</button>
+     </div>
+     <div id="cloneBlock" hidden>
+      <div class="cut"></div>
+      <label for="refText" class="cap">原录音文字</label>
+      <textarea class="input" id="refText" maxlength="160" rows="2" placeholder="请输入准确转写"></textarea>
+      <label for="targetText" class="cap">合成新句</label>
+      <textarea class="input" id="targetText" maxlength="160" rows="2" placeholder="请输入与原句不同、长度相近的新句"></textarea>
+      <label for="cloneAudit" class="cap">转写与音色复核</label>
+      <select id="cloneAudit" class="input"><option value="auto">自动选择英文或普通话</option><option value="en">英文 · WER</option><option value="zh">普通话 · CER</option><option value="off">仅做水印检测</option></select>
+      <label class="checkline"><input id="formatClone" type="checkbox" checked> 整理全大写英文句子</label>
+      <p class="hint">请使用 2 至 10 秒的授权录音。勾选时，全大写英文句子改为句首大写并按需补句号。复核结果及导出记录含自动转写。CPU 合成可能需要数分钟。</p>
+     </div>
+     <div id="notice" role="alert" hidden></div>
+     <button id="execute" class="primary full" disabled><i data-i="write"></i><span>写入并检测</span><i data-i="right"></i></button>
+    </fieldset>
+    <p class="privacy"><i data-i="lock"></i>仅在本机推理，音频不上传至云端</p>
+   </aside>
+   <section class="bench">
+    <div id="wavepanel" class="wavepanel">
+     <div class="spread audio-head"><div><div class="eyebrow" id="audioKind">输入音频</div><h2 id="audioTitle">载入录音</h2></div>
+      <div class="seg dark" id="plots"><button class="active" data-plot="wave">波形</button><button data-plot="spec">频谱</button><button data-plot="frames">逐帧分数</button></div>
+     </div>
+     <div id="tracks" class="track-tabs" hidden></div>
+     <div class="plotwrap" id="plotWrap">
+      <canvas id="wave" role="slider" tabindex="0" aria-label="播放位置" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></canvas>
+      <div class="cursor" id="cursor"></div><span id="hoverTag" hidden></span>
+      <span id="plotMessage" hidden></span>
+     </div>
+     <div class="ticks mono" id="ticks"></div>
+     <div class="playbar">
+      <button class="play" id="play" aria-label="播放"><i data-i="play"></i></button>
+      <div class="mono clock"><span id="pos">00:00.0</span><em>/</em><span id="dur">--:--</span></div>
+      <span id="format" class="format"></span>
+      <button class="plain on-dark" id="saveAudio" title="下载当前音频"><i data-i="download"></i><span>下载</span></button>
+     </div>
+     <audio id="audio" preload="metadata"></audio>
+    </div>
+    <article class="panel results" id="results" aria-live="polite">
+     <div class="spread"><h2>解码结果</h2><span class="badge pale">等待运行</span></div>
+     <div class="empty-seq" aria-hidden="true"></div>
+     <p class="muted">模型读出的 16 位编号、存在分数和来源匹配会显示在这里。</p>
+    </article>
+   </section>
+  </div>
+ </section>
+ <section id="clone" data-page hidden></section>
+ <section id="attribution" data-page hidden></section>
+ <section id="records" data-page hidden></section>
+ <footer class="spread"><span>VoiceMark <span class="foot-sep">/</span> 语音识别与合成</span><span>Interspeech 2025 <span class="foot-sep">·</span> 本地实验系统</span></footer>
+</main>
+<div id="toast" role="status" hidden></div>
+<dialog id="modal"><div class="spread"><h2 id="modalTitle"></h2><button id="dismiss" class="circle plain" aria-label="关闭"><i data-i="close"></i></button></div><div id="modalContent"></div></dialog>
+<script type="module" src="/app.js"></script>
+</body></html>

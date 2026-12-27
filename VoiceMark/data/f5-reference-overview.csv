@@ -1,0 +1,9 @@
+﻿corpus,kind,pair_clipped,n,speakers,units,edits,alt_edits
+libri,clean,False,2199,41,35033,2049,2048
+libri,clean,True,401,39,14154,5156,5040
+libri,marked,False,2199,41,35033,1795,2040
+libri,marked,True,401,39,14154,4968,5105
+vctk,clean,False,1995,109,14368,331,358
+vctk,clean,True,5,5,106,28,29
+vctk,marked,False,1995,109,14368,302,330
+vctk,marked,True,5,5,106,31,27

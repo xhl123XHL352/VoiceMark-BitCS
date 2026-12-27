@@ -1,0 +1,5 @@
+﻿bucket,split,n,speakers,correct,total,exact,recovered,clean_over,marked_over
+direct,test-clean,2513,40,39760,40208,2318,2318,908,2513
+direct,test-other,87,1,1391,1392,86,86,21,87
+expanded,test-clean,2513,40,38797,40208,1944,1944,653,2513
+expanded,test-other,87,1,1353,1392,73,73,8,87

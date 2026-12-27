@@ -1,2 +1,7 @@
-# Preserve byte-identical upstream sources, line endings and CSV digests.
+# Keep experimental data and Windows scripts byte-identical on checkout.
 * -text
+*.png binary
+*.wav binary
+*.flac binary
+*.svg -text
+*.npz binary

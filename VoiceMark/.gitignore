@@ -1,0 +1,32 @@
+# Large resources are separate local packs
+/runtime/
+/accelerator/
+/labpack/
+/records/
+/dataset/
+/core/assets/voicemark/voicemark.pth
+/core/assets/voicemark/speechtokenizer/pretrained_model/SpeechTokenizer.pt
+# Keep new runs and personal audio outside the evidence set
+/runs/
+/scratch/
+/out/
+/demo-recordings/
+/tmp/
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.tmp
+node_modules/
+*.log
+*.zip
+*.bundle
+*.pem
+*.key
+.env
+.env.*
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/

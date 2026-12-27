@@ -1,0 +1,85 @@
+{
+  "id": "1272-141231-0000",
+  "speaker": "1272",
+  "input_sha256": "adb240047a1e0732c96b029b7dbd7c81a17c853cbd30aec0ee0d9c4e59fe720a",
+  "duration": 4.65,
+  "audio": "dev-clean/1272-141231-0000.flac",
+  "index": 0,
+  "corpus": "dev-clean",
+  "started": "2026-12-24T10:59:24.581+00:00",
+  "traces": [
+    {
+      "kind": "clean",
+      "truth": null,
+      "score": 0.37837091088294983,
+      "pred": "1110011101111000",
+      "samples": 74400,
+      "file": "audio/1272-141231-0000/clean.wav",
+      "file_sha256": "7c205d4d1e9446847b15425be3180b139455ed18cc221461127e69792813bcac"
+    },
+    {
+      "kind": "unknown",
+      "truth": "0000000011110000",
+      "score": 0.9099081754684448,
+      "pred": "0000000011110000",
+      "samples": 74400,
+      "file": "audio/1272-141231-0000/unknown.wav",
+      "file_sha256": "42c6b0e25adefa95480228a14936a5a8e40a0307818c64dd45666d4d97044c2b",
+      "clip_fraction": 0.0,
+      "errors": 0,
+      "si_snr_db": 1.4828873447028512
+    },
+    {
+      "kind": "registered",
+      "truth": "1000010101010011",
+      "score": 0.7493911981582642,
+      "pred": "1000010101010011",
+      "samples": 74400,
+      "file": "audio/1272-141231-0000/registered.wav",
+      "file_sha256": "58e6133b2b5474af64c4e59cd4a407a889893bd61e2c6e4fcb0b2b919487e972",
+      "clip_fraction": 0.0,
+      "errors": 0,
+      "si_snr_db": 1.2694253456021063
+    },
+    {
+      "kind": "opus_clean",
+      "truth": null,
+      "score": 0.2929336428642273,
+      "pred": "1110101001111000",
+      "samples": 74400,
+      "file": "audio/1272-141231-0000/opus_clean.wav",
+      "file_sha256": "2994e17ff85ad639d1d3d59dcf36ebf426de809937eaa753637381028f25063a",
+      "opus": "audio/1272-141231-0000/clean.opus",
+      "opus_sha256": "bb9898cd91bf0213613585668099146678300b4f31bdf08b892456c4aa69439d",
+      "si_snr_db": 5.227572697681283
+    },
+    {
+      "kind": "opus_unknown",
+      "truth": "0000000011110000",
+      "score": 0.7819236516952515,
+      "pred": "0000000011110000",
+      "samples": 74400,
+      "file": "audio/1272-141231-0000/opus_unknown.wav",
+      "file_sha256": "ebb597356b1e04f1e0e5bf7de3c8499f32560cb252689362f79a04a70b836090",
+      "opus": "audio/1272-141231-0000/unknown.opus",
+      "opus_sha256": "244cffac9e5900ea1a2917d50e052c78041d15baad0c3274c2845dd2da4d5acd",
+      "errors": 0,
+      "si_snr_db": -0.7166287154915252
+    },
+    {
+      "kind": "opus_registered",
+      "truth": "1000010101010011",
+      "score": 0.5956560969352722,
+      "pred": "1000010101010011",
+      "samples": 74400,
+      "file": "audio/1272-141231-0000/opus_registered.wav",
+      "file_sha256": "de12bbcbe5bcd342e878878e5b949b650b024d9d0d95fd66c17af60a9a126a29",
+      "opus": "audio/1272-141231-0000/registered.opus",
+      "opus_sha256": "44ac278ae64f08280ce8e8e431b73c0184169a5b18d06c4630a602bebd889b8f",
+      "errors": 0,
+      "si_snr_db": -0.5142712502470195
+    }
+  ],
+  "seconds": 12.042120300000533,
+  "ended": "2026-12-24T10:59:36.624+00:00"
+}

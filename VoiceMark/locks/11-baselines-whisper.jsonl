@@ -1,0 +1,8 @@
+{"path":"labpack/extra/detector_base.pth","bytes":34667641,"sha256":"8a78e8a83584113523e161fc599fcab10fd0e94c04d2eb9d2fa1e9ec91ab69d9"}
+{"path":"labpack/extra/encodec_24khz-d7cc33bc.th","bytes":93171529,"sha256":"d7cc33bcf1aad7f2dad9836f36431530744abeace3ca033005e3290ed4fa47bf"}
+{"path":"labpack/extra/generator_base.pth","bytes":58805980,"sha256":"7a845b5fbe9364a63a3909d8ab3fe064d13a76ae4c2e983573e08c69b7b51748"}
+{"path":"labpack/extra/step59000_snr39.99_pesq4.35_BERP_none0.30_mean1.81_std1.81.model.pkl","bytes":10019039,"sha256":"7a3d873d115c2c644685fb4cf109bdb299718296b88c871d3cf1c8e4cbc13144"}
+{"path":"labpack/extra/watermarking_model/model/blocks.py","bytes":10199,"sha256":"2a30d2d17fcb36344720d03b3082c277eaed04b1c396374a630365ba12d6fd69"}
+{"path":"labpack/extra/watermarking_model/results/ckpt/pth/compressed_none-conv2_ep_20_2023-01-17_23_01_01.pth.tar","bytes":33778945,"sha256":"5a52dad52607ca7e00c6498c142fbeb3d450acb3dbcbe5fba08962fd2114eaf4"}
+{"path":"labpack/base.en.pt","bytes":145261783,"sha256":"25a8566e1d0c1e2231d1c762132cd20e0f96a85d16145c3a00adf5d1ac670ead"}
+{"path":"labpack/base.pt","bytes":145262807,"sha256":"ed3a0b6b1c0edf879ad9b11b1af5a0e6ab5db9205f891f668f8b0e6c6326e34e"}

@@ -1,0 +1,92 @@
+/* Optional Playwright probe for live, user-controlled RVQ intervention. */
+const {chromium}=require('playwright'),assert=require('node:assert/strict'),path=require('node:path'),fs=require('node:fs'),crypto=require('node:crypto')
+const [url,output,channel='chrome']=process.argv.slice(2)
+if(!url||!/^http:\/\/127\.0\.0\.1:\d+\/$/.test(url)||!output)throw Error('node tests/layers.cjs http://127.0.0.1:7860/ <new-output-dir> [chrome|msedge]')
+const fresh=path.resolve(__dirname,'fixtures/fresh.flac')
+const sha=b=>crypto.createHash('sha256').update(b).digest('hex')
+const out=f=>path.join(output,f)
+const bits='1000010001011100'
+fs.mkdirSync(output)
+;(async()=>{
+ const browser=await chromium.launch({headless:true,channel,args:['--mute-audio','--disable-background-networking','--no-first-run']})
+ const checks={channel,version:browser.version(),start:new Date().toISOString(),actions:[]}
+ try{
+  const ctx=await browser.newContext({viewport:{width:1440,height:940},acceptDownloads:true})
+  const p=await ctx.newPage()
+  p.setDefaultTimeout(180000)
+  const errors=[]
+  p.on('pageerror',e=>errors.push(String(e)))
+  await p.route('**/*',r=>r.request().url().startsWith(url)?r.continue():r.abort())
+  const click=s=>p.locator(s).click()
+  const mask=()=>p.locator('#layerSwitch button').evaluateAll(btn=>btn.map(x=>x.getAttribute('aria-pressed')==='true'?'1':'0').join(''))
+  async function download(button,name){
+   const next=p.waitForEvent('download')
+   await click(button)
+   await (await next).saveAs(out(name))
+   return fs.readFileSync(out(name))
+  }
+  async function send(action,prefix,button='#execute'){
+   const req=p.waitForResponse(r=>r.url().startsWith(url+'api/'+action+'?')&&r.request().method()==='POST')
+   await click(button)
+   assert.equal((await req).status(),202)
+   await p.waitForFunction(()=>!!document.querySelector('.result-grid')||!document.querySelector('#notice').hidden)
+   if(await p.locator('#notice').isVisible())throw Error(await p.locator('#notice').textContent())
+   const r=JSON.parse(await download('[data-use="json"]',prefix+'.json'))
+   assert.equal(r.action,action)
+   checks.actions.push({action,id:r.id,prefix,hash:r.source.sha256})
+   console.log('OK',prefix,r.id,r.elapsed,r.tracks.at(-1).prediction)
+   return r
+  }
+  await p.goto(url)
+  await p.waitForSelector('#execute:enabled')
+  await click('[data-act=layers]')
+  assert.equal(await mask(),'01110000')
+  await p.selectOption('#layerPreset','00000111')
+  await click('#loadLayerExample')
+  await p.waitForFunction(()=>document.querySelector('#audioTitle').textContent.includes('验收录音'))
+  assert.equal((await p.locator('#bits').inputValue()).replace(/\s/g,''),bits)
+  assert.equal(await mask(),'01110000')
+  const base=await send('layers','early3')
+  assert.equal(base.source.sha256,sha(fs.readFileSync(fresh)))
+  assert.deepEqual(base.write_indices,[1,2,10,3])
+  assert.equal(await p.locator('#rvqTable tbody tr').count(),4)
+  for(const [i,v] of base.tracks.entries()){
+   await click('[data-rvq="'+i+'"]')
+   assert.equal(await p.locator('[data-track].active').getAttribute('data-track'),String(i))
+   assert.equal(sha(await download('#saveAudio','early3-'+v.kind+'.wav')),v.sha256)
+   assert.equal((await p.locator('#rvqTable tbody tr').nth(i).locator('td').nth(1).innerText()).replace(/\s/g,''),v.prediction)
+  }
+  await click('#rvqTrace summary')
+  assert.equal(await p.locator('.rvq-line svg').count(),8)
+  const measured=base.intervention
+  assert.equal(measured.mask,'01110000')
+  assert.equal(measured.reference.standard_sha256,base.tracks[2].sha256)
+  assert(measured.layers.every(v=>v.update_by_frame.length===measured.shape[2]))
+  await p.locator('.rvq-result').screenshot({path:out('layers.png')})
+  for(const width of [390,320,780,1040,1440]){
+   await p.setViewportSize({width,height:940})
+   assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'width '+width)
+   if(width===390)await p.locator('.rvq-result').screenshot({path:out('narrow.png')})
+  }
+  await p.selectOption('#layerPreset','00000111')
+  assert.equal(await mask(),'00000111')
+  await p.selectOption('#layerPreset','00000000')
+  await p.locator('#layerSwitch button').first().click()
+  assert.equal(await mask(),'10000000')
+  const semantic=await send('layers','semantic')
+  assert.equal(semantic.intervention.mask,'10000000')
+  assert.equal(sha(await download('#saveAudio','semantic-selected.wav')),semantic.tracks[3].sha256)
+  const blind=await send('detect','blind','[data-use="blind"]')
+  assert(!blind.tracks[0].check)
+  assert.equal(blind.source.sha256,semantic.tracks[3].sha256)
+  await click('#history')
+  await click('[data-show="2"]')
+  await p.waitForSelector('#rvqTable tbody tr')
+  assert.equal(await mask(),'01110000')
+  assert.equal(await p.locator('#rvqTable tbody tr').count(),4)
+  assert.deepEqual(errors,[])
+  checks.completed=new Date().toISOString()
+  fs.writeFileSync(out('browser.json'),JSON.stringify(checks,null,2))
+  console.log('OK all four waveforms, per-layer traces, five layouts, blind recheck, history')
+ }finally{await browser.close()}
+})().catch(err=>{console.error(err);process.exitCode=1})

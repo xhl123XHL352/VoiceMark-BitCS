@@ -1,0 +1,13 @@
+﻿chain,rule,n,clean_false,unknown_false,known_hit,known_wrong,known_reject
+raw,demo,1000,84,994,986,14,0
+raw,nearest,1000,47,608,997,2,1
+raw,bit0,1000,0,0,977,0,23
+raw,bit1,1000,5,36,984,0,16
+raw,bit2,1000,24,209,989,2,9
+raw,adaptive,1000,5,36,984,0,16
+opus,demo,1000,57,994,970,29,1
+opus,nearest,1000,38,614,990,5,5
+opus,bit0,1000,0,0,942,0,58
+opus,bit1,1000,3,39,962,1,37
+opus,bit2,1000,19,204,986,4,10
+opus,adaptive,1000,3,39,962,1,37

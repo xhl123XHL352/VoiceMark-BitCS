@@ -1,184 +1,97 @@
-# VoiceMark · 零样本语音克隆后的水印与来源核验
+# VoiceMark ｜零样本语音克隆后的水印与来源核验
 
-课程项目 A021。复现 Interspeech 2025 的 VoiceMark 推理与评测，补充配对克隆、编辑、客观音质和模拟录音登记场景。根目录中的 `02_VoiceMark_Demo.html` 保留了原演示全部八页，增加了录音处理与误报对照。报告由小组另行提交。
+《语音识别与合成》课程项目 A021 · 辛宏磊、于瀚博 · Interspeech 2025
 
-[下载离线 Demo（约 38 MB）](https://raw.githubusercontent.com/xhl123XHL352/VoiceMark-BitCS/main/02_VoiceMark_Demo.html) · [下载完整项目](https://github.com/xhl123XHL352/VoiceMark-BitCS/archive/refs/heads/main.zip) · [分阶段实验](code/GUIDE.md) · [部署指南](DEPLOY.md)
+给一段录音写入 16 位编号，让克隆模型用同一音色朗读新句子，再检查新录音能否恢复原编号。工作台把这一步和来源核验分开，便于观察什么时候能检出水印、读对编号，却仍然需要人工确认来源。
 
-仅试听和查看实验结果时，可将 Demo 链接另存为 HTML 文件，再用浏览器打开。运行实验时，下载完整项目并解压，或执行以下命令。
+[论文原文](https://www.isca-archive.org/interspeech_2025/li25g_interspeech.pdf) · [课程成果 PR #39](https://github.com/lym-lab/algorithm_research_frontend/pull/39) · [原版八页 Demo](02_VoiceMark_Demo.html) · [工作台图文指南](VoiceMark/README.md) · [实验复现](VoiceMark/docs/REPRODUCE.md) · [华为云记录](DEPLOY.md) · [数据和模型来源](VoiceMark/docs/SOURCES.md)
 
-```bash
-git clone https://github.com/xhl123XHL352/VoiceMark-BitCS.git
-cd VoiceMark-BitCS
-python -B verify.py
-```
+## 从哪里开始
 
-## 华为云部署与实测
-
-2026 年 12 月 23 日，我们在华为云 ECS 上完成了 VoiceMark 的写入、回读和独立检测。实例使用 2 个虚拟 CPU、4 GiB 内存、Ubuntu 22.04.5 LTS 和 Python 3.10.12。
-
-[课程前端](https://github.com/xhl123XHL352/algorithm_research_frontend/tree/voicemark_submission)选用 LibriSpeech 录音 `2300-131720-0041`。测试脚本通过课程接口写入编号，再把下载的 `marked.wav` 提交给八页 Demo 的检测接口。两次读数均与写入值完全一致。
-
-| 验证步骤 | 实测结果 |
+| 目标 | 操作 |
 | --- | --- |
-| 课程接口写入并回读 | `0000100001000001`，16/16 位正确，唯一匹配登记表第 2 行 |
-| Demo 接口独立检测 | `0000100001000001`，16/16 位正确 |
-| 脚本检查 | `A021_CHECK_PASS` |
+| 不装环境，直接试听 | 下载仓库并解压，浏览器打开 [02_VoiceMark_Demo.html](02_VoiceMark_Demo.html)。八页演示内含 99 段音频和原报告的来源核验实验。 |
+| 给自己的录音写入水印 | 按下方步骤安装，运行 [启动工作台.cmd](启动工作台.cmd)。选择「写入水印」，下载 WAV，切到「独立检测」重新上传。 |
+| 按课程平台验收 | 安装后双击 [启动课程演示.cmd](启动课程演示.cmd)。课程前端和八页 Demo 共用一个本机推理服务。 |
+| 核对实验数值 | 在本仓库根目录用 Python 3.10 或 3.11 运行 `python -B verify.py` 与 `python -B VoiceMark/run.py verify`。这两条命令只核对已保存结果，无需模型。 |
 
-![华为云实例 ecs-2a36 上的 VoiceMark 验证输出，写入回读和独立检测均为 16/16](results/huawei-cloud-inference.png)
+请使用自有或获授权的语音。服务仅监听 `127.0.0.1`，按 Ctrl+C 停止。课程接口适合 2–30 秒的 WAV，建议第一次先用内置样例。
 
-从提交写入请求到取回水印音频和检测报告用时 **4.28 秒**，后续独立检测另计。这是单条样例的功能验证。批量实验的准确率见下文。
+## 安装与模型权重
 
-云端通过 SSH 端口转发访问，未提供公开网址。课程平台使用根路径 `/`，本组八页演示使用 `/demo`。[部署方式与复核步骤](DEPLOY.md#华为云实测)
+**[下载工作台资源包 · 百度网盘](https://pan.baidu.com/s/1ozKwF1zpKbVXbvZ5ReEwKw?pwd=8181)　提取码 `8181`**。基础推理只需 A 组。每个包的文件名、大小和 SHA-256 见 [资源清单](VoiceMark/locks/packs.json)。仓库已包含源码，无需寻找 01 包。
 
-## 三个入口
+### Windows x64 便携安装
 
-| 需要做什么 | 在仓库根目录执行 | 预期 |
-|---|---|---|
-| 先看实验 | 直接用浏览器打开 `02_VoiceMark_Demo.html` | 离线回放和 4,600 对误报实验，无需联网或权重 |
-| 检查数字 | `python -B verify.py` | Python 3.10+ 标准库，重算并校验统计、登记试验、音频，最后显示 PASS |
-| 对新音频实际推理 | 准备下方的环境和权重后执行 `python -B code/live.py` | 从终端显示的地址访问，进入“上传录音 · 写入与检测” |
+1. 克隆或下载源码，完整解压到短目录，例如 `D:\A021`。进入能看到 `install.py` 的目录。仓库外层可以改名，保留内部 `VoiceMark/`、`code/`、`course/` 和 `results/`。
+2. 从网盘 A 组取出 `VoiceMark-02-core.zip` 和 `VoiceMark-03-cpu.zip`，保持原名与压缩状态。可直接放在根目录新建的 `packages\` 下，也可以保留网盘的 A 至 E 分组。
+3. 双击 [安装资源.cmd](安装资源.cmd)，如有提示，粘贴资源目录并选择 1。安装程序先核对源码及所选压缩包，再逐文件检查内容。基础权重和便携环境会存入 `VoiceMark/` 内的对应目录。
+4. 双击 [启动工作台.cmd](启动工作台.cmd) 或 [启动课程演示.cmd](启动课程演示.cmd)。窗口显示本机地址。首次载入模型可能需要几分钟。安装好的工作台可直接使用，建议保留资源 ZIP 供后续增装或核验。
 
-### 权重与下载
+### 已有 Python 或只下载核心权重
 
-**[从百度网盘下载 VoiceMark_Weights.zip](https://pan.baidu.com/s/1bi6N4wtAlURyDBjS18BMrg?pwd=j8rj)**（约 672 MB），提取码 `j8rj`。
+在仓库根目录运行。建议使用 64 位 Python 3.10。Windows PowerShell 示例使用独立虚拟环境，首次安装依赖需要联网。将 A 组的 02 包放在 `packages`，此路径无需下载 03 包。
 
-下载后无需解压。将 ZIP 放在项目文件夹的上一级目录，安装下方运行环境后，在项目根目录执行 `python -B code/prepare.py --all --archive ../VoiceMark_Weights.zip`。也可以按下方步骤直接从上游下载权重。
+```powershell
+py -3.10 -m venv VoiceMark\.venv
+$py = '.\VoiceMark\.venv\Scripts\python.exe'
+& $py -m pip install torch==2.5.1 torchaudio==2.5.1 --index-url https://download.pytorch.org/whl/cpu
+& $py -m pip install -r VoiceMark/requirements.txt
+& $py -B -X utf8 install.py --kit core --packages packages --deep
+& $py -B -X utf8 check_cpu.py
+& $py -B -X utf8 VoiceMark/run.py serve --device cpu --open
+```
 
-归档大小为 671,831,411 字节，SHA-256 为 `e5d21da5cb4b2992fae3d0b80e8bf7f2f6c30cc8884852be2231f0f8cc0327b3`。
-
-离线权重包涵盖 VoiceMark、AudioSeal 和 WavMark 的网页推理权重。批量语音克隆所需的权重请按 [分阶段指南](code/GUIDE.md) 另行获取。
-
-| 功能 | 上游权重与完整性依据 |
-|---|---|
-| VoiceMark | [voicemark.pth](https://huggingface.co/spaces/haiyunli/VoiceMark/resolve/a22fdf3a853d75ef0b7ca0096c90a5cd8ffef274/voicemark.pth) 和 [SpeechTokenizer.pt](https://huggingface.co/spaces/haiyunli/VoiceMark/resolve/a22fdf3a853d75ef0b7ca0096c90a5cd8ffef274/speechtokenizer/pretrained_model/SpeechTokenizer.pt)，见 [assets.lock.json](code/configs/assets.lock.json) |
-| AudioSeal | [写入器](https://huggingface.co/facebook/audioseal/resolve/3c19eba53390776cf2cc9ed5f6c9ac67ce72ecba/generator_base.pth) 和 [检测器](https://huggingface.co/facebook/audioseal/resolve/3c19eba53390776cf2cc9ed5f6c9ac67ce72ecba/detector_base.pth) |
-| WavMark | [16 位载荷模型](https://huggingface.co/M4869/WavMark/resolve/0ad3c7b74f641bddb61f6b85cdf2de0d93a5bfef/step59000_snr39.99_pesq4.35_BERP_none0.30_mean1.81_std1.81.model.pkl)，与 AudioSeal 的摘要均在 [compare.py](code/compare.py) |
-
-### 新录音运行步骤
-
-在含有 `verify.py` 的仓库根目录执行，使用 64 位 Python 3.10。建议从空虚拟环境开始。Windows 的本地功能测试采用 PyTorch 2.5.1 CPU。权重文件只从已知上游取得，核对完摘要才加载。
+Linux x86_64 使用相同的核心包和依赖。以下命令在仓库根目录运行。
 
 ```bash
-python -m venv .live
-source .live/bin/activate  # Windows PowerShell 改用 .\.live\Scripts\Activate.ps1
+python3.10 -m venv VoiceMark/.venv
+source VoiceMark/.venv/bin/activate
 python -m pip install torch==2.5.1 torchaudio==2.5.1 --index-url https://download.pytorch.org/whl/cpu
-python -m pip install -r code/requirements-live.txt
-python -B code/prepare.py --all
-python -B code/live.py
+python -m pip install -r VoiceMark/requirements.txt
+python -B install.py --kit core --packages packages --deep
+python -B check_cpu.py
+python -B VoiceMark/run.py serve --device cpu
 ```
 
-上面的命令从固定的上游版本下载权重。如果已有本组离线包，请将它放到仓库目录的上一级，把安装权重这一步换成 `python -B code/prepare.py --all --archive ../VoiceMark_Weights.zip`。只用 VoiceMark 时，安装 `code/requirements-core.txt` 代替 live 依赖，准备权重时去掉 `--all`。也可以在安装后用 `python -B code/prepare.py --check --all` 单独检查。Windows 若未激活环境，可用 `.live\Scripts\python.exe` 替代后续命令中的 python。
+已有 [课程版 VoiceMark_Weights.zip](https://pan.baidu.com/s/1bi6N4wtAlURyDBjS18BMrg?pwd=j8rj)（提取码 `j8rj`）时，可以用同一 Python 环境执行 `python -B prepare_from_course.py ../VoiceMark_Weights.zip` 代替上面的 `install.py`。也可用 `python -B VoiceMark/run.py weights` 从作者的固定版本获取模型。三条路径任选其一，都会校验 VoiceMark 和 SpeechTokenizer 的文件摘要。两种 ZIP 的内部目录不同，不能互相改名代用。
 
-1. 在同一机器打开 [本机页面](http://127.0.0.1:7860/)。双击 HTML 只提供离线分析，上传需从服务地址进入。
-2. 首页点“上传录音 · 写入与检测”。使用“随附的 5 秒样音”，或上传获得授权的 2–30 秒、最大 8 MiB 的单声道或双声道 WAV。采样率支持 8、12、16、22.05、24、32、44.1 和 48 kHz。按作者接口取第一声道并转为 16 kHz。
-3. 输入 16 位二进制编号，点“写入并回读”。服务返回水印音频，可试听并下载。点“把输出作为新输入”后再点“仅检测输入”，独立复核同一文件。单独检测未知录音时可清空对照编号。
-4. 测试来源时可展开 VoiceMark 登记表，每行一个编号。试填 `1000010001011100` 和 `0111100111100001`。若第一行重复两次应拒绝匹配。AudioSeal、WavMark 各用自己的解码器，分数不可横比。
-5. 本地服务一次只处理一个请求，推理结束后清除临时录音。慢速 CPU 首次加载和 WavMark 可能需要数分钟。请等待页面状态变化。终端按 Ctrl+C 结束。建议用短语音做第一次测试。
+## 三个验收入口
 
-## 复查新实验
+| 入口 | 启动与观察 |
+| --- | --- |
+| 工作台 | 在安装好依赖的环境执行 `python -B VoiceMark/run.py serve --device cpu --open`。选英语短句并输入 `0010100011001111`，下载后重新上传且留空对照编号。该样例应读对 16 位。编号没有登记时，来源可显示拒绝。 |
+| 课程前端 | 执行 `python -B run_course.py --open course`，进入 [方法页](http://127.0.0.1:17861/#/methods/voicemark_a021)。第一条样例回读 16/16，登记表第 2 行唯一匹配。第二条回读 14/16，转人工复核。 |
+| 八页演示 | 启动课程前端后访问 [本机 Demo](http://127.0.0.1:17861/demo)。首页可以上传录音，历史实验可逐段试听。与课程接口共用 VoiceMark。 |
 
-首页点“4,600 对 · 误报实验”，切换语料和判据。两套语料分别有 2,600 与 2,000 对，原音及其水印版同组。按清单顺序，以每 100 条模拟一个登记项目。原音没有可接受的来源。逐条决定时只看模型分数、读出的编号和候选表。仅评估阶段使用真实行号。与检测页中每条另配 99 个随机候选的 FAR 定义分开计算。
+在另一终端用同一 Python 环境运行 `python -B check_service.py`。它会从课程页面取样，调用 `/process` 写入，再把下载的 WAV 交给 `/api/process` 独立检测。两次读数均应为 `0000100001000001`，最后显示 `A021_CHECK_PASS`。如用自定义端口 18001，服务命令增加 `--port 18001`，检查改为 `python -B check_service.py 18001`。
 
-| 判据 | 原音误收 / 4,600 | 水印通过 / 4,600 | 其中正确来源 | 其中错误来源 | 拒绝水印 |
-|---|---:|---:|---:|---:|---:|
-| 平均分 ≥ 0.01 | 1,108 | 4,600 | 不分配 | 不分配 | 0 |
-| 平均分 ≥ 0.50 | 92 | 2,985 | 不分配 | 不分配 | 1,615 |
-| ≥ 0.01 且唯一全匹配 | 0 | 4,368 | 4,368 | 0 | 232 |
-| ≥ 0.01 且唯一最近、至多错一位 | 21 | 4,424 | 4,417 | 7 | 176 |
+课程页面来自 [PR #39 的前端源码](https://github.com/xhl123XHL352/algorithm_research_frontend/tree/1ab8718bd4244af4c8b4d9fc6e2dfb819ce8f4fb)。[接入说明](course/README.md)列出独立启动、前端构建和测试方法。工作台接口与课程表单分别见[工作台 API](VoiceMark/docs/API.md)和[课程服务](course/voicemark_a021/server.py)。
 
-对照作者公开示例的完整判据时，保留 10 个预设编号，对过线读数按四个十六进制数值的绝对差之和寻找首个最小值，最小值小于 10 才返回结果。4,600 条原音误收 483 条，使用相同预设表要求唯一全匹配后误收 1 条。这组为负样本专测。另用模拟项目各 100 条的同一登记表，作者匹配规则误收 1,082 条原音，水印音认对 4,491 条、误归 109 条。严格规则少认对 123 条，同时消除了本次固定分组中的 109 次误归。详见报告表 16。
+## 扩展功能与资源
 
-对每个语料内部以种子 2025–2054 重排 30 次，严格规则误收 0–6 条。固定分组下 232 条拒绝包括 222 个错码和 10 次同组重号。允许拒绝归属无法恢复 CosyVoice 丢掉的编号。样本是模拟登记场景，不能推断任意规模的线上误报率。
+| 安装菜单 | 网盘分组 | ZIP 合计 | 支持的功能 |
+| --- | --- | ---: | --- |
+| 1 · base | A | 1.68 GiB | CPU 写入、盲检、课程前端、精选试听和归属对照 |
+| 2 · live | A、B | 6.26 GiB | 增加 F5-TTS 现场克隆、转写、音色比较和音频处理 |
+| 3 · demo | A、B、C | 14.78 GiB | 增加全部实测音频回放 |
+| 4 · full | A 至 E | 29.23 GiB | 全部语料、模型、实验记录和 Windows CUDA 环境 |
+| 5 · cpu | A 至 D | 23.89 GiB | 完整实验资源，省去 CUDA 环境 |
 
-```bash
-python -B code/registry_eval.py
-python -B code/app_rules.py
-python -B code/smoke_live.py
-```
+扩展包面向 Windows x64。保留足够空间同时存放 ZIP 和解压文件。已有 Python 时，可从根目录执行 `python -B install.py --packages packages --kit base --check-only --deep`，只核对下载内容。可将 `base` 替换为表中其他组合，去掉 `--check-only` 即执行安装。手动安装只用权重时选 `--kit core`。完整核验 `python -B VoiceMark/run.py verify --full` 需要 02 至 12 全部资源。
 
-第一条用已保存预测重建逐条决策、重排记录与克隆对照，写入 `rebuilt/registry/`，不改原始结果。第二条重放公开示例的判定，输出 app_rules.json 与 app_rules.csv。第三条需要本机三种权重的服务正在运行，对一条样音执行写入、下载、检测及输入错误检查。已测结果见 [live_check.json](results/live_check.json)。在实验环境中安装 pytest，进入 `code` 后运行 `python -B -m pytest -q -p no:cacheprovider tests`。Linux 专用的显卡空闲检查另用 `python -B test_guard.py` 测试，依赖系统模块 `fcntl`。
+## 如何读两组实验结果
 
-[接口、华为云 ECS 运行步骤与排错](DEPLOY.md)　·　[分阶段的全部评测流程](code/GUIDE.md)　·　[登记实验记录](results/registry/summary.json)
+| 实验 | 统计单位与结论 | 可复核材料 |
+| --- | --- | --- |
+| 报告第 7 章 · 项目录音 | 4,600 对原音和水印音，分成 46 张登记表。固定分组要求唯一全匹配后，原音误收从 1,082 降至 0，水印错归从 109 降至 0，232 条转人工复核。30 次重新分组中，每轮仍有 0–6 条原音误收。 | [四组消融](results/registry/paired_rules.json) · [逐轮结果](results/registry/paired_seeds.csv) · [实验细节](COURSE.md) |
+| 工作台 · 固定标签 | 73 名说话人的 730 组英语验证录音，使用 10 个登记标签。允许半径为 2 的唯一最近匹配后，未登记水印被误分配从 307 降至 21，正确归属从 712 降至 707，错归从 5 降至 0，拒绝从 13 增至 23。 | [逐组计数](VoiceMark/data/attribution.csv) · [置信区间](VoiceMark/data/intervals.csv) · [决策规则](VoiceMark/studio/decision.py) |
 
-### 为什么会误认其他项目的录音
+工作台保存 35,830 条主要观测，覆盖直接写入、归属、模型对照、分层干预、F5 扩展与百标签登记。多种条件可能来自同一段录音。两组实验的负样本定义和登记表不同，分别统计。项目使用论文公开预训练模型开展推理与评测。
 
-报告第 7.6–7.7 节用相同的 4,600 对预测记录做了两组对照。以 LibriSpeech 原音 `8455-210777-0039` 为例，四段读数分别为 2、10、7、1，而第 14 张登记表第 65 行的编号为 3、10、6、5。两者差 3 位，但四段绝对差之和仅为 6，满足公开示例的“小于 10”条件。要求唯一全匹配后，这条录音转入复核。
+## 课程提交与实验记录
 
-| 固定分组，每列分母均为 4,600 | 误收原音 | 正确归属 | 错误归属 | 水印音转复核 | 查询其他项目时误认 |
-|---|---:|---:|---:|---:|---:|
-| 距离小于 10，并列取首行 | 1,082 | 4,491 | 109 | 0 | 4,519 |
-| 距离小于 10，并列转复核 | 836 | 4,476 | 75 | 49 | 3,501 |
-| 完全一致，并列取首行 | 0 | 4,373 | 5 | 222 | 10 |
-| 完全一致，并列转复核 | 0 | 4,368 | 0 | 232 | 10 |
-
-最后一列单独测试查错项目的情况。每条水印音查询同一语料内的下一张表，末表回到首表，原记录一定缺席。严格规则下的 10 条误认全部来自不同表间重复使用编号。这里的来源是登记记录，不能据此断定说话人身份。
-
-在 30 轮配对重排中，与同轮的公开示例匹配规则相比，唯一全匹配每轮少误收 1,076–1,092 条原音，少归错 99–119 条水印音，查错项目时少误认 4,491–4,530 条。代价是每轮也少认对 111–130 条。重排使用同一批预测，不增加独立样本量。
-
-在仓库根目录执行 `python -B code/paired_rules.py` 即可从原始预测重建 [固定分组与样本明细](results/registry/paired_rules.json) 和 [逐轮对照表](results/registry/paired_seeds.csv)。生成的副本写入 `rebuilt/registry/`，`verify.py` 会重新计算并逐字节比对。无需安装推理依赖或下载权重。
-
-## 如何核对原始记录
-
-进入含有 `verify.py` 的仓库根目录，用 Python 3.10 或更高版本执行下面的命令。根目录 README 允许补入分享地址，不计入代码摘要。只需标准库，核验期间无需联网、安装推理环境或启动显卡。
-
-```bash
-python -B verify.py
-```
-
-程序检查文件摘要、样本来源与逐条 CSV 记录，逐条重算 4,600 个水印编号的错误位和候选归属，核对 176 行客观质量记录及三种克隆器的解码结果。程序还会核对 4 条跨设备对照，不将它们再次计数。默认校验根目录中的演示与统计表。若要核对另存到仓库上一级目录的独立演示文件，可显式指定网页路径。
-
-```bash
-python -B verify.py "../02_VoiceMark_Demo.html"
-```
-
-## 浏览配对录音
-
-用 Chrome 或 Edge 打开本目录的 `02_VoiceMark_Demo.html`。所有示例声音、频谱和逐帧分数都已嵌入网页。网页回放本次模型输出，现场不需要服务器。按 F 全屏，左右方向键切页，空格播放或暂停。
-
-1. 在“从原音听到克隆”页选择同一名说话人。按 1 至 4 顺序比较原音、水印原句、普通克隆和带水印提示生成的克隆。
-2. 在 F5-TTS 与 CosyVoice 之间切换，观察真实编号、预测编号和自动转写。两种模型分别读对 128/128 位和 64/128 位。朗读正确与编号正确是两个需要分别核对的问题。
-3. 在“三个问题，三个分数”页改变阈值，再到频谱页拖动时间轴，查看同一句话在不同方法下的差异。
-
-## 对照报告查找代码与记录
-
-| 报告内容 | 源码入口，均在 code/ 下 | 本次输出，均在 results/ 下 |
-|---|---|---|
-| 第 2 章　嵌入与解码 | `assets/voicemark/models.py`、`vmkit/model.py` | `official_check.json` |
-| 第 3 章　汉明距离与候选归属 | `vmkit/metrics.py`、`vmkit/evaluate.py` | `runs/libri32/candidates/` |
-| 第 4 章　直接检测 | `scale_data.py`、`scale_eval.py`、`scale_report.py` | `scale_snapshot.csv`、`gpu_check.json` |
-| 第 5 章　克隆与句式对照 | `vmkit/clone.py`、`other_models.py`、`mask_staged.py`、`clone_audit.py` | `predictions.csv`、`clone_audit.json`、`sentences/` |
-| 第 6 章　编辑与客观音质 | `compare.py`、`objective.py`、`figure3.py` | `quality.csv`、`figure3.json` |
-| 第 7 章　来源核验 | `registry_eval.py`、`paired_rules.py`、`registry_plots.py`、`live.py` | `registry/`、`live_check.json` |
-| 第 8 章　论文对照 | `paper_grid.py`、`configs/paper_targets.json` | `paper_comparison.csv` |
-| 演示与插图 | `show.py`、`showcase.html`、`report_plots.py` | `runs/summary.json`、`runs/figure3.json` |
-
-`results/` 顶层提供报告对应的表格，`results/runs/` 与 `results/scale/` 保留绘图和生成报告所用的原始数值记录及清单。逐位编号有前导零，导入表格软件时请指定文本类型。重跑模型会写入 `code/runs/`，与本次记录分开。
-
-## 重画报告插图或重建 Word
-
-以下命令在仓库根目录执行。公开版封面将姓名留空。若需填写，可在本地通过环境变量 `VM_LEAD` 和 `VM_MEMBER` 分别指定组长和组员的署名。使用独立的报告环境，安装宋体、黑体和 Times New Roman。已附 5 幅引用图与 12 幅实测图。两项绘图程序分别生成 10 张主实验图和 2 张登记实验图，Word 程序直接读取已附图片。
-
-```bash
-python -m pip install python-docx==1.2.0 matplotlib==3.9.2 numpy==1.26.4
-python -B code/report_plots.py results/runs rebuilt/figures
-python -B code/registry_plots.py
-python -B code/paper_report.py results/runs rebuilt/VoiceMark_Report.docx
-```
-
-## 重新生成批量实验结果
-
-在 Linux 独立实验目录中进入 `code/`，使用 Python 3.10，准备好 ffmpeg、GCC、G++、Git 与 venv。首次安装及获取模型需要联网。阶段 00 安装基础环境并校验模型，01 使用作者的 5 条样例，02 处理项目附带的 LibriSpeech 和 VCTK 小样本。
-
-```bash
-cd code
-bash run.sh 00
-bash run.sh 01
-bash run.sh 02
-```
-
-克隆器、编辑、诊断实验、重建网页与扩展检测的先后顺序见 [分阶段指南](code/GUIDE.md)。重新生成演示依赖合成波形。可按指南完成配对实验再执行阶段 07。随附的 HTML 可直接播放。共享机器只使用已分配且空闲的 GPU，监测到其他任务后停止。默认不会自动申请显卡。
-
-## 数据与公开来源
-
-- [Li 等，Interspeech 2025](https://www.isca-archive.org/interspeech_2025/li25g_interspeech.pdf) 提供复现目标和报告的论文插图。
-- 语料来源、署名和抽样细节见 [SCALE.md](code/SCALE.md)。代码包含小样本、全部扩展清单与预测，未打包 4,600 条原音、全部中间 WAV、虚拟环境及大型权重。阶段 15 可重新获取并校验扩展集。完整波形按指南重算，打包的前端已经包含本组演示所用音频。
+- **A021**　[辛宏磊](https://github.com/xhl123XHL352)负责水印写入与检测、音频编辑、来源核验与系统部署。[于瀚博](https://github.com/Hamburger-yhb)负责语音克隆、句式对照和音质评测。
+- [华为云 ECS 实测](DEPLOY.md#华为云实测)记录 2026 年 12 月 23 日课程版本在 2 vCPU、4 GiB 内存、Ubuntu 22.04 上的验证，课程接口及 Demo 各读对 16/16 位。[终端截图](results/huawei-cloud-inference.png)保留当时的输出。本次新增工作台的验证在本机完成。
+- [课程版完整实验说明](COURSE.md)保留原有阶段、AudioSeal 和 WavMark 实测方式、论文表格与代码的对应关系。[发布检查](RELEASE.md)说明文件组织、运行范围和检查命令。
+- [模型来源与许可](VoiceMark/docs/SOURCES.md)及[原始语料署名](code/SCALE.md)列出第三方来源。原始音频、模型和依赖各自的使用条件继续适用。大型权重和运行环境与源码分开保存。

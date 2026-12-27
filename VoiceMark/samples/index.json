@@ -1,0 +1,46 @@
+[
+  {
+    "key": "mandarin",
+    "label": "普通话",
+    "id": "zh-8788773255683751695",
+    "duration": 6.54,
+    "ref": "植物能制造人类吸入的氧气，吸收人类呼出的二氧化碳。",
+    "target": "这段声音带有水印，我们一起来听听新的句子。",
+    "source": "mandarin",
+    "sha256": "19a02450b736b1378f4b540e1491b3af26d7818ff96db94de60b3327c4d038f4",
+    "input_sha256": "4b205b442b4fc52be84e23f7db40b74e8f62ea444cd82c53049812274bb5b33a"
+  },
+  {
+    "key": "libri",
+    "label": "英语短句",
+    "id": "2300-131720-0041",
+    "duration": 3.75,
+    "ref": "WE HAD METERS IN WHICH THERE WERE TWO BOTTLES OF LIQUID",
+    "target": "A short walk by the river.",
+    "source": "LibriSpeech-test-clean-subset",
+    "sha256": "dda49b3e4f87f895ff5bfdd01a7f3376eeff8f442e6d2b491d428eccbc3f3ee9",
+    "input_sha256": "4ede50e44cbe5dfb258311f80fd68b7efe2e080265efa5e6bc07aea531a22e28"
+  },
+  {
+    "key": "case4507",
+    "label": "英语长句",
+    "id": "4507-16021-0051",
+    "duration": 6.17,
+    "ref": "IN THIS WORLD EVIDENTLY THE VESTIBULE OF ANOTHER THERE ARE NO FORTUNATE",
+    "target": "BUT NOW HERE IS A SUBJECT OF WHICH YOU WILL WONDER AT FIRST WHY TURNER DREW IT AT ALL",
+    "source": "LibriSpeech-test-clean-subset",
+    "sha256": "309a30432a9bc315743a0ae13c442f306c674a444c356be3e1b18af6edb71363",
+    "input_sha256": "dc499f883aaa8b9c12474d169dcfad8e08022da27644f55011dc3b1a3d4e3444"
+  },
+  {
+    "key": "british",
+    "label": "英语对照",
+    "id": "p281_319",
+    "duration": 3.0683125,
+    "ref": "This may be perfectly innocent.",
+    "target": "Behind him was his brother.",
+    "source": "VCTK-0.92-mic1-subset",
+    "sha256": "de39332e5b5c4b0f1667ade70a44af4d2116d94025289156b70ac875f8696c9a",
+    "input_sha256": "d7b3d42980055826bd3c37ae6e0dc063ef0b2ee9b4dab2d55d9b4a5edce0ed9e"
+  }
+]
